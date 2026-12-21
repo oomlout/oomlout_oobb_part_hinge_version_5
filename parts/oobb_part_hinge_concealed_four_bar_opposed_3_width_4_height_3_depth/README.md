@@ -7,6 +7,8 @@ Two facing 3×4 plates and two separate links. The fixed screws go back into the
 
 [![Blender render of FoldFlat 90](installed.jpg)](installed.jpg)
 
+[Open lab](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/labs/fold-flat/) · [Watch motion](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/motion/fold-flat/)
+
 For backing directly behind the door. The plates face each other across a 25 mm closed depth. A 1.25 mm side gap leaves just 0.28 mm during opening.
 
 > This is an entirely AI-generated coding project. The source code is largely unreadable by humans, but usable generated files are included. It is published so others can use their own AI tools to understand, modify and regenerate the design.
@@ -19,7 +21,7 @@ AI-generated CAD images and instructions. Errors possible.
 
 ## 3D Print
 
-[Offline configurator](hinge.html) · [Print set · 3MF](working.3mf) · [Print set · STL](3dpr.stl) · [Print layout · SCAD](3dpr.scad) · [Bed positions](plates.yaml) · [Assembly view](assembly.png) · [Assembled](assembled.scad) · [Exploded](exploded.scad) · [Animate](animation.scad) · [Interference test](test.scad) · [Corner access](clearance.scad) · [Assembly · GLB](assembly.glb) · [OOBB motion](oobb.svg) · [Plate outlines](plates.svg)
+[Print set · 3MF](working.3mf) · [Print set · STL](3dpr.stl) · [Print layout · SCAD](3dpr.scad) · [Bed positions](plates.yaml) · [Assembly view](assembly.png) · [Assembled](assembled.scad) · [Exploded](exploded.scad) · [Animate](animation.scad) · [Interference test](test.scad) · [Corner access](clearance.scad) · [Assembly · GLB](assembly.glb) · [Plate outlines](plates.svg)
 
 PETG proposed at 0.2 mm layers. Print the mounting faces down and arms flat as supplied. Review support under the horizontal bores, hex recesses and seats. Clear the 4.6 mm slots before assembly. There is no mid-print nut insertion.
 

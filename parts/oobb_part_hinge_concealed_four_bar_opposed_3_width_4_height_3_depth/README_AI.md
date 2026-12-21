@@ -31,7 +31,7 @@ Edit `hinge.assembly_book` in the source definition. Repopulate and run `python 
 
 The approved FoldFlat 90 side-view study defines the four pivot centres and nominal plate limits. The general four-bar hood hinge reference illustrates a similar two-link topology. Dimensions here were developed for OOBB independently.
 
-[Original motion study](../../concepts/fold_flat_90.svg) · [Four-bar reference](https://patents.google.com/patent/JP2004161076A/en)
+[Original motion study](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/concepts/fold_flat_90.svg) · [Four-bar reference](https://patents.google.com/patent/JP2004161076A/en)
 
 All lengths in mm and angles in degrees. Look down the pivot axes. X runs along the 44 mm backing plate, Y points towards the door and Z along the 59 mm height. A and B are measured from the left edge of the backing at its mating surface. F and G are local to the moving surface with origin at (0,25) when closed. The moving plate spans X=2.5 to 43.5 when closed. Grid centres on each face are U=-15,0,15 and V=-22.5,-7.5,7.5,22.5 relative to the plate centre. M3 candidates use the intermediate 7.5 mm lattice. Omit roots and stop lands. Exact populated holes are recorded in fit_check.json. Stops are tangent to the AF link at A when closed and F when open, over the given local X ranges. Extend each stop 0.3 mm into the fork cheeks for a solid union. Flush abutment altered a corner in the mesh conversion.
 

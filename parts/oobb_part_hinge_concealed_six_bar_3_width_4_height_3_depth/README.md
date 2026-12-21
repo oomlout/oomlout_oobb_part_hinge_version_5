@@ -7,6 +7,8 @@ Eight-piece 3×4 OOBB hinge prototype with seven M3 screw pivots and four beam c
 
 [![Blender render of Six-bar corner mount](installed.jpg)](installed.jpg)
 
+[Open lab](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/labs/six-bar/) · [Watch motion](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/motion/six-bar/) · [ClearSwing motion](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/motion/clearswing/)
+
 For a door on a cabinet side. The smallest gap is 1.25 mm at closure with the default 12 mm door.
 
 > This is an entirely AI-generated coding project. The source code is largely unreadable by humans, but usable generated files are included. It is published so others can use their own AI tools to understand, modify and regenerate the design.
@@ -19,7 +21,7 @@ AI-generated CAD images and instructions. Errors possible.
 
 ## 3D Print
 
-[Offline configurator](hinge.html) · [Print set · 3MF](working.3mf) · [Print set · STL](3dpr.stl) · [Print layout · SCAD](3dpr.scad) · [Bed positions](plates.yaml) · [Assembly view](assembly.png) · [Assembled](assembled.scad) · [Exploded](exploded.scad) · [Animate](animation.scad) · [Interference test](test.scad) · [Corner access](clearance.scad) · [Assembly · GLB](assembly.glb) · [Pivot sections](pivots.svg) · [Reference motion](clearswing.svg) · [OOBB motion](oobb.svg) · [Plate outlines](plates.svg) · [Measured centres](measured_centres.csv)
+[Print set · 3MF](working.3mf) · [Print set · STL](3dpr.stl) · [Print layout · SCAD](3dpr.scad) · [Bed positions](plates.yaml) · [Assembly view](assembly.png) · [Assembled](assembled.scad) · [Exploded](exploded.scad) · [Animate](animation.scad) · [Interference test](test.scad) · [Corner access](clearance.scad) · [Assembly · GLB](assembly.glb) · [Pivot sections](pivots.svg) · [Plate outlines](plates.svg) · [Measured centres](measured_centres.csv)
 
 **Set the slicer pause before printing the lower arms.**
 

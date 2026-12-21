@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import yaml
+from presentation.scripts.stage_pages import PAGES, slug
 
 ROOT = Path(__file__).resolve().parent
 START = "<!-- oomp:readme:start -->"
@@ -47,10 +48,14 @@ def inspiration(hinge):
 
 def guide_links(folder):
     base = f"parts/{folder.name}/assembly/assembly_instructions"
-    web = "https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/"
     raw = "https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/"
-    return (f"[Open guide]({web}{base}.html)", f"[Download PDF]({raw}{base}.pdf)",
+    return (f"[Open guide]({PAGES}{base}.html)", f"[Download PDF]({raw}{base}.pdf)",
             f"[Offline HTML]({raw}{base}.html)")
+
+
+def demo_links(hinge):
+    name = slug(hinge)
+    return f"[Open lab]({PAGES}labs/{name}/) · [Watch motion]({PAGES}motion/{name}/)"
 
 
 def catalogue(root, designs):
@@ -61,8 +66,8 @@ def catalogue(root, designs):
     sections = [inspiration(hinge)]
     if (primary/"clearswing.svg").exists():
         p = primary.relative_to(root).as_posix()
-        sections.append(f"Compare the [ClearSwing motion]({p}/clearswing.svg) with "
-                        f"[the OOBB six-bar]({p}/oobb.svg) or inspect the [measured pivots]({p}/measured_centres.csv).")
+        sections.append(f"Compare the [ClearSwing motion]({PAGES}motion/clearswing/) with "
+                        f"[the OOBB six-bar]({PAGES}motion/{slug(hinge)}/) or inspect the [measured pivots]({p}/measured_centres.csv).")
     photo = (root/SOURCE).is_file()
     src = SOURCE if photo else primary.relative_to(root)/"installed.jpg"
     alt = "Workshop photo" if photo else f"Blender render of the {hinge['catalogue']['label']} on an open door"
@@ -73,7 +78,7 @@ def catalogue(root, designs):
         sections.append("[Editable Blender scenes](presentation/hinges.blend) · "
                         "The installed views are renders of the printable parts and modelled hardware.")
     sections.extend([ORIGIN, "## Choose a hinge"])
-    rows = ["| Installed view | Mounting and clearance | Files |", "| --- | --- | --- |"]
+    rows = ["| Installed view | Mounting and clearance | Try it and build it |", "| --- | --- | --- |"]
     kits = []
     guides = ["| Hinge and written steps | Browser | Print | Offline |", "| --- | --- | --- | --- |"]
     for folder, design in designs:
@@ -82,8 +87,9 @@ def catalogue(root, designs):
         label = plain(detail["label"])
         thumb = "installed.jpg" if (folder/"installed.jpg").exists() else "assembly.png"
         image = f'[<img src="{rel}{thumb}" width="200" alt="{label}">]({rel})' if (folder/thumb).exists() else ""
-        files = links(root, [("Offline lab", detail["lab"]), ("Motion", rel+"oobb.svg"),
-                             ("OpenSCAD", rel+"animation.scad")])
+        files = demo_links(design)
+        if (folder/"animation.scad").is_file():
+            files += f" · [OpenSCAD]({rel}animation.scad)"
         if (folder/"assembly/assembly_instructions.html").is_file():
             online, pdf, offline = guide_links(folder)
             files += f" · {online} · {pdf}"
@@ -140,15 +146,17 @@ def part_pages(folder, source, data):
         if hero:
             human.append(f"[![Blender render of {title}]({hero})]({hero})")
         shot = hinge["installation"]
-        human.extend([plain(hinge["catalogue"]["fit"]), ORIGIN, "AI-generated CAD images and instructions. Errors possible.",
+        demos = demo_links(hinge)
+        if (folder/"clearswing.svg").is_file():
+            demos += f" · [ClearSwing motion]({PAGES}motion/clearswing/)"
+        human.extend([demos, plain(hinge["catalogue"]["fit"]), ORIGIN, "AI-generated CAD images and instructions. Errors possible.",
                       "[Project overview](../../README.md) · [Blender scenes](../../presentation/hinges.blend) · "
                       "[AI notes](README_AI.md)", "## 3D Print"])
         tech.extend(["## Installation render", f"Open **{shot['title']}** at {shot['angle']}° in the "
                      f"[Blender file](../../presentation/hinges.blend). {plain(shot['note'])}",
                      "Run `python working_lifestyle.py` after generating the meshes. "
                      "Then run `python action_generate_readmes.py`."])
-        human.append(links(folder, [("Offline configurator", "hinge.html"),
-                                    ("Print set · 3MF", "working.3mf"),
+        human.append(links(folder, [("Print set · 3MF", "working.3mf"),
                                     ("Print set · STL", "3dpr.stl"),
                                     ("Print layout · SCAD", "3dpr.scad"),
                                     ("Bed positions", "plates.yaml"),
@@ -160,8 +168,7 @@ def part_pages(folder, source, data):
                                     ("Corner access", "clearance.scad"),
                                     ("Assembly · GLB", "assembly.glb"),
                                     ("Pivot sections", "pivots.svg"),
-                                    ("Reference motion", "clearswing.svg"),
-                                    ("OOBB motion", "oobb.svg"), ("Plate outlines", "plates.svg"),
+                                    ("Plate outlines", "plates.svg"),
                                     ("Measured centres", "measured_centres.csv")]))
         opposed = hinge.get("mechanism") == "opposed_four_bar"
         if not opposed:
@@ -194,7 +201,7 @@ def part_pages(folder, source, data):
             human.extend(["## Fit", plain(hardware["fit_notes"]), plain(hinge["results"]),
                           plain(hinge["assumptions"])])
             tech.extend(["## Opposed four-bar", plain(hinge["evidence"]),
-                         f"[Original motion study](../../{hinge['concept']}) · "
+                         f"[Original motion study]({PAGES}{hinge['concept']}) · "
                          f"[Four-bar reference]({hinge['reference']})",
                          plain(hinge["coordinates"]), plain(hinge["results"]),plain(hinge["assumptions"]),
                          links(folder, [("Fit report","fit_check.json")]),

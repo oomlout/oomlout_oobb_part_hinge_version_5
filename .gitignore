@@ -175,3 +175,6 @@ cython_debug/
 # Download original ClearSwing archives and guide from Printables.
 /source_file/hidden_source_cuplcompg_clear_swing_*/
 *.blend1
+
+# Local GitHub Pages preview
+/_assembly_site/

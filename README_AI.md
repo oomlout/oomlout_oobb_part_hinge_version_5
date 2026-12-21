@@ -8,7 +8,7 @@ This project is largely AI-generated and intended for reuse by AI assistants and
 
 The corner hinge adapts [ClearSwing 90 – Concealed Multi-Link Hinge](https://www.printables.com/model/1908262-clearswing-90-concealed-multi-link-hinge) by Cuplcompg. The attribution evidence is recorded under `hinge.credit` in each source definition. The supplied assembly guide credits ClearSwing 3D in its PDF metadata. Keep the attribution and the link to the main Printables project visible when regenerating the project.
 
-The [ClearSwing animation](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/clearswing.svg) uses measurements from the supplied files. The [OOBB adaptation](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/oobb.svg) retains the AB and FG spans and changes the remaining links, plates and screw joints. FoldFlat uses a separate four-bar construction.
+The [ClearSwing animation](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/motion/clearswing/) uses measurements from the supplied files. The [OOBB adaptation](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/motion/six-bar/) retains the AB and FG spans and changes the remaining links, plates and screw joints. FoldFlat uses a separate four-bar construction.
 
 The upstream PDF and 3MF archives stay local. Normal builds use the measurements in the [six-bar definition](config/part_details/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/working.yaml). To repeat the measurement check, place the three downloads at the paths under `hinge.archives` and the guide at `hinge.guide`. Run `python hinge/measure.py` from this checkout. Check the original listing for current terms before reusing upstream files.
 
@@ -20,7 +20,7 @@ Edit `hinge.assembly_book` in the corresponding source YAML. Populate adds the p
 
 [working_assembly.py](working_assembly.py) reuses the installed pose and the shared Blender worker. The cache checks the worker, mesh bytes and view settings. [The composer](hinge/book.py) uses the OOBB v5 [page plan and sheet layouts](https://github.com/oomlout/oomlout_oobb_version_5/tree/main/presentation/scripts), the official unshaded Oomlout symbol and the wave-drive viewer adapter. Inventory codes come from the parent print index and the corresponding OOMP hardware records. The early M3 nut record supplies its original four words. Identifiers are printed without individual part links. The links on the introductory sheets lead to this project and ClearSwing.
 
-Use Python with Pillow, ReportLab, svglib, PyMuPDF and the CAD dependencies below. Run `python working_assembly.py` on current populated records with the STLs, assembled SCAD and thumbnails in place. Then run `python action_generate_readmes.py`. A complete rebuild uses `python action_make_all.py`. The GitHub Pages workflow publishes the two standalone viewers when their HTML changes on main. The worksheets assume a supported door and illustrative M3 mounting screws. Select suitable threads for the substrate and check driver access before making a loaded installation.
+Use Python with Pillow, ReportLab, svglib, PyMuPDF and the CAD dependencies below. Run `python working_assembly.py` on current populated records with the STLs, assembled SCAD and thumbnails in place. Then run `python action_generate_readmes.py`. A complete rebuild uses `python action_make_all.py`. The GitHub Pages workflow runs `python presentation/scripts/stage_pages.py` to publish the labs, motion examples and guides from main. The lab routes serve the original standalone HTML. Each motion page displays the generated animated SVG. Preview locally with `python -m http.server --directory _assembly_site` after staging. The worksheets assume a supported door and illustrative M3 mounting screws. Select suitable threads for the substrate and check driver access before making a loaded installation.
 
 ## Installed views
 
@@ -39,7 +39,7 @@ The README stage uses the [OOBB v5 image sizes](https://github.com/oomlout/oomlo
 
 ## FoldFlat 90 · Opposed four-bar
 
-The [part definition](config/part_details/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/working.yaml) records the accepted [sketch](concepts/fold_flat_90.svg), coordinates and fabrication details. The [assembly guide](parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/README.md) covers the four prints. The hinge has its own [standalone panel fit lab](fold_flat_lab.html). The original six-bar lab is separate.
+The [part definition](config/part_details/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/working.yaml) records the accepted [sketch](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/concepts/fold_flat_90.svg), coordinates and fabrication details. The [assembly guide](parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/README.md) covers the four prints. The hinge has its own [standalone panel fit lab](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/labs/fold-flat/). The original six-bar lab is separate.
 
 Use the dependencies below. Run `python action_make_all.py` to build both designs. For a focused build, use the commands below with `oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth` as the OOMP ID and filter for every stage. Run `python tests/test_fold.py` for the four-bar regression tests.
 
@@ -47,7 +47,7 @@ The four-bar solver intersects two circles to place F after subtracting the rota
 
 ## Rebuild the hinge study
 
-The portable release is [hinge_lab.html](hinge_lab.html). All controls, geometry, styles and the animated preview are embedded. The builder also publishes identical copies at the previous lab and part paths. Edit `hinge/lab.html.in` and the JavaScript sources in `hinge/` before rebuilding. Opening the finished HTML needs only a browser. If scripting is blocked the file displays an animated preview.
+The [six-bar lab](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/labs/six-bar/) uses the standalone file `hinge_lab.html`. All controls, geometry, styles and the animated preview are embedded. The builder also publishes identical copies at the previous lab and part paths. Edit `hinge/lab.html.in` and the JavaScript sources in `hinge/` before rebuilding. Opening the finished HTML needs only a browser. If scripting is blocked the file displays an animated preview.
 
 The [source definition](config/part_details/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/working.yaml) records the input archives, SHA-256 digests, mesh sections, pivot names, hardware, grid and assumptions. The local guide's second page identifies the layout at 0°, 45° and 90°. The print bed layout is unrelated to these poses.
 
