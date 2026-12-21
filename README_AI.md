@@ -1,12 +1,91 @@
-# OOMP projects · AI guide
+# OOBB concealed hinge lab · AI guide
 
 [Overview](README.md) · [Part definitions](config/part_details/README.md) · [CAD options](CAD_BUILDING.md) · [Helper gallery](helper/README.md)
 
 This project is largely AI-generated and intended for reuse by AI assistants and their users. Check each design against its actual application and record what remains uncertain.
 
-## Start a project
+## Credit and provenance
 
-Give the root README a project-specific title, one sentence about its purpose and a representative example when available. Keep the AI disclosure near the title. Record setup requirements, design assumptions, provenance, build commands and validation limits here.
+The corner hinge adapts [ClearSwing 90 – Concealed Multi-Link Hinge](https://www.printables.com/model/1908262-clearswing-90-concealed-multi-link-hinge) by Cuplcompg. The attribution evidence is recorded under `hinge.credit` in each source definition. The supplied assembly guide credits ClearSwing 3D in its PDF metadata. Keep the attribution and the link to the main Printables project visible when regenerating the project.
+
+The [ClearSwing animation](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/clearswing.svg) uses measurements from the supplied files. The [OOBB adaptation](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/oobb.svg) retains the AB and FG spans and changes the remaining links, plates and screw joints. FoldFlat uses a separate four-bar construction.
+
+The upstream PDF and 3MF archives stay local. Normal builds use the measurements in the [six-bar definition](config/part_details/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/working.yaml). To repeat the measurement check, place the three downloads at the paths under `hinge.archives` and the guide at `hinge.guide`. Run `python hinge/measure.py` from this checkout. Check the original listing for current terms before reusing upstream files.
+
+## Installed views
+
+[Download the editable Blender scene](presentation/hinges.blend) and use the scene selector for **Six-bar corner mount** (54°) or **FoldFlat 90** (72°). Each shows the exported parts and the assembly hardware on a 12 mm door. The workshop, panel finishes and lighting are illustrative. A render does not establish screw holding strength, load capacity or real clearances.
+
+[working_lifestyle.py](working_lifestyle.py) places each print mesh using the lab solver. [The Blender script](presentation/scripts/installed.py) builds the cabinet, materials and cameras, then saves both scenes in one file. Camera position, opening angle and example panel dimensions come from `oobb_details.hinge.installation` and the mechanism geometry. Distances are in millimetres. The model uses 0.01 Blender units per mm with a scene unit scale of 0.1.
+
+With the generated meshes and records available, put Blender on PATH (tested with Blender 5.2.2), install Pillow and run the following from the project root. The first command replaces the generated Blender file. Save hand edits separately.
+
+```powershell
+python working_lifestyle.py
+python action_generate_readmes.py
+```
+
+The README stage uses the [OOBB v5 image sizes](https://github.com/oomlout/oomlout_oobb_version_5/blob/main/README_GUIDELINES.md) and prefers a workshop photograph at `source_file/image_main/working.jpg` if one becomes available. Link the full-resolution image and retain the render credit for the two installation views.
+
+## FoldFlat 90 · Opposed four-bar
+
+The [part definition](config/part_details/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/working.yaml) records the accepted [sketch](concepts/fold_flat_90.svg), coordinates and fabrication details. The [assembly guide](parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/README.md) covers the four prints. The hinge has its own [standalone panel fit lab](fold_flat_lab.html). The original six-bar lab is separate.
+
+Use the dependencies below. Run `python action_make_all.py` to build both designs. For a focused build, use the commands below with `oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth` as the OOMP ID and filter for every stage. Run `python tests/test_fold.py` for the four-bar regression tests.
+
+The four-bar solver intersects two circles to place F after subtracting the rotated FG offset from B. The chosen branch matches the closed pose. The generator compares SCAD, Python and browser coordinates at half-degree intervals. It checks printed mesh intersections, the projected tool paths and overtravel into the AF stops. The side gap uses a separate 0.01° sweep of the two panel extremes. View [the report](parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/fit_check.json). These are nominal checks. Confirm printer fit, the required side margin, the stops and mounting hardware on a prototype.
+
+## Rebuild the hinge study
+
+The portable release is [hinge_lab.html](hinge_lab.html). All controls, geometry, styles and the animated preview are embedded. The builder also publishes identical copies at the previous lab and part paths. Edit `hinge/lab.html.in` and the JavaScript sources in `hinge/` before rebuilding. Opening the finished HTML needs only a browser. If scripting is blocked the file displays an animated preview.
+
+The [source definition](config/part_details/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/working.yaml) records the input archives, SHA-256 digests, mesh sections, pivot names, hardware, grid and assumptions. The local guide's second page identifies the layout at 0°, 45° and 90°. The print bed layout is unrelated to these poses.
+
+Use the project Python environment with the OOMP modules, PyYAML, NumPy, manifold3d, Shapely, trimesh and lxml. The build also uses Node.js (tested with 24), OpenSCAD with the Manifold backend, the shared OOBB and OPSC Python modules and Blender on PATH. The page runs offline. To regenerate both designs from the project root, run
+
+```powershell
+python working_oomp_populate.py
+python -c "import working_oomp; working_oomp.main(filter='oobb_part_hinge_', wait_for_completion=True)"
+python -c "import working_scad; working_scad.main(typ='all', filter='oobb_part_hinge_')"
+python working_hinge.py
+python working_lifestyle.py
+python action_generate_readmes.py
+python -m unittest discover -s tests
+```
+
+The full `python action_make_all.py` includes the hinge, Blender installation and README stages. The browser regression test uses Playwright and Chromium. To verify the input archives independently, install SciPy and run `python hinge/measure.py`. Only use `--write` to refresh the marked measurement block after reviewing the source. The paired lower links share the upper links' centres. The backing plate has no moving pin.
+
+The hinge stage consumes `oobb_details.hinge` and uses the same arm routes, pivot positions and plate layouts as the browser. The compact preset drives the eight STLs, print-only 3MF and assembled GLB. Each piece sits directly beside the parent record. The 3MF has no slicer pause or hardware. See [assembly notes](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/README.md) before printing. The build checks 38 solids at 45°, then sweeps same-layer outlines, plate faces and side hex envelopes through 181 positions. The build reserves Ø15 mm access cylinders at all four corners of each plate and compares the seven SCAD pivot positions with the browser at every sample. The assembly shows four M3×12 screws through the countersunk outer rows of each plate at U = ±7.5 and V = ±22.5 mm. The other M3 holes have straight bores. See `clearance.scad` for the alternative M6 nuts and a 15 mm segment of each cylinder. Results are in [fit_check.json](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/fit_check.json).
+
+## OpenSCAD and fit tests
+
+Populate declares one seven-field OOMP ID per kit. The corner hinge has eight print roles and FoldFlat has four. Each kit keeps its indexed pieces together in its own folder. Width and height count grid units. Depth is the 3 mm attachment plate. See the [shared workflow](https://github.com/oomlout/oomlout_oobb_version_5/blob/main/PROJECT_WORKFLOW.md). The 44 × 59 × 3 mm six-bar plates use 15 mm centres. The frame has 8 M6 and 18 M3 holes. The door has 12 M6 and 20 M3 holes. Each plate has R7 corners, R1.5 on the front and a square mating edge. The shared nut primitive adds two bridge steps on each side of the hex cavity.
+
+The SCAD stage compiles OOBB components and [the motion model](hinge/mechanism.scad) into self-contained files. Use View → Animate in `animation.scad` with 24 FPS and 144 steps. In `test.scad`, change `open_angle` from 0 to 90. F5 shows the assembly in context. F6 leaves only intersections, so an empty object is a pass. A 0.01 mm display relief separates intended hardware contacts. Set `contact_relief=0` to inspect those faces. The full build also checks the nominal assembly at 45° without relief. Edit the YAML and regenerate to change link lengths and the corresponding printable outlines together.
+
+## Closed footprint and clamps
+
+The comparator uses the X and Y extrema of all eight printed meshes at 0°. The earlier assembly measured 64.690 × 54.421 mm. The close-fit model measures 55.876 × 57.470 mm, an 8.78% reduction in rectangular plan area. The lab reports the same dimensions from the plate and arm outlines. The metric excludes the cabinet panels.
+
+Each EF and CDG lower half has two integral Ø6.4 × 7.2 mm cylindrical spacers with Ø3.6 mm bores. Their top faces bear directly on the upper half. Four M3 clamp screws set the separation, while seven M3 pivot screws pass through plain clearance bores. There are no separate pins or sleeves. Positive offsets are perpendicular to the span in its local XY plane. Negative insets put the inner clamps beyond E and C. The other two clamp centres sit 5.50 mm and 4.45 mm off the EF and DG span lines near F and G. Check the specific screw stock and free movement in a print.
+
+## Equal beam layers
+
+The upper and lower EF and CDG cheeks and the middle AC and BDE links are each 6.8 mm thick. The two 0.2 mm running gaps bring the stack to 20.8 mm. The frame has 8 mm upper ears, 7.6 mm openings and 5.4 mm guides. Use M3×20 countersunk screws throughout. The buried nut pause remains at Z = 4.4 mm.
+
+The corner centres are 45 mm apart along the pivot axes. Reserving Ø15 mm at each end leaves 30 mm. The moving stack clears those cylinders by 4.6 mm on each side. The upper frame ear sets the minimum axial clearance at 3.2 mm. A thicker middle layer would soon consume the 0.85 mm web between the door tabs and neighbouring M6 bores.
+
+## Matching ClearSwing movement
+
+AB and FG match the source centres. The other six spans and two turns allow room for the larger screw seats and printed spacers. Compare G displacement at matching door angles after subtracting the closed G position for each design. At 10° it has pulled back 5.558 mm against 5.786 mm in the reference. The largest two-dimensional displacement difference is 1.211 mm through 90°. The reference mounting offsets are assumptions.
+
+The previous 19.69 mm closed gap narrowed to 1.61 mm near 71°. The new minimum occurs at closure and is 1.25 mm on the default 12 mm door. The lab starts closed. Editing **Clearance → Closed gap** sets the overhang to the frame offset minus the closed G coordinate and the requested gap. The linkage remains fixed. Recheck the minimum if changing door thickness.
+
+## Kinematics and limits
+
+Coordinates use A as origin with B below it. The solver sweeps the deflection of CD relative to DB, obtains C from the triangle ABC and locates D on the guide branch. The fixed turns at D set E and G. Circle intersection locates F. Bisection inverts the longest continuous increasing door-angle segment in 0–90°. The 181 samples give door gap and same-layer outline separation. The door gap uses the frame plane extended indefinitely. The displayed panel length is illustrative. Full travel describes the linkage only.
+
+The [measured centres](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/measured_centres.csv) are source X,Z positions on each part. For assembled positions use the page's pivot CSV export. The edited link outlines are deformed once to suit the new centres and move rigidly thereafter. Extreme inputs can distort them. Verify travel, plate support, offsets, stack spacing, screw fit, material and load independently before manufacturing.
 
 ## Work on a part
 

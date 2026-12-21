@@ -1,0 +1,42 @@
+plate_3dpr_contents:
+  arm_AC: 1
+  arm_BDE: 1
+  arm_CDG_bottom: 1
+  arm_CDG_top: 1
+  arm_EF_bottom: 1
+  arm_EF_top: 1
+  door_FG: 1
+  frame_AB: 1
+origins_mm:
+  frame_AB:
+  - 35.5
+  - 28.0
+  - 0
+  door_FG:
+  - 93.0
+  - 35.5
+  - 0
+  arm_AC:
+  - 9.5
+  - 74.5
+  - 0
+  arm_BDE:
+  - 40.8
+  - 81.69801277719549
+  - 0
+  arm_EF_top:
+  - 18.9
+  - 95.69801277719549
+  - 0
+  arm_EF_bottom:
+  - 73.60000000000001
+  - 95.69801277719549
+  - 0
+  arm_CDG_top:
+  - 18.84
+  - 116.19801277719549
+  - 0
+  arm_CDG_bottom:
+  - 77.2876966725146
+  - 116.19801277719549
+  - 0

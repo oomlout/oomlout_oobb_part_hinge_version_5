@@ -1,0 +1,709 @@
+bip_39_2_word_array:
+- gym
+- promote
+bip_39_2_word_no_space: gympromote
+bip_39_2_word_space: gym promote
+bip_39_2_word_underscore: gym_promote
+bip_39_3_word_array:
+- gym
+- promote
+- hard
+bip_39_3_word_no_space: gympromotehard
+bip_39_3_word_space: gym promote hard
+bip_39_3_word_underscore: gym_promote_hard
+bip_39_4_word_array:
+- gym
+- promote
+- hard
+- security
+bip_39_4_word_no_space: gympromotehardsecurity
+bip_39_4_word_space: gym promote hard security
+bip_39_4_word_underscore: gym_promote_hard_security
+bip_39_full_array:
+- gym
+- promote
+- hard
+- security
+- leaf
+- soul
+- area
+- submit
+- eye
+- elevator
+- day
+- direct
+bip_39_full_no_space: gympromotehardsecurityleafsoulareasubmiteyeelevatordaydirect
+bip_39_full_space: gym promote hard security leaf soul area submit eye elevator day
+    direct
+bip_39_full_underscore: gym_promote_hard_security_leaf_soul_area_submit_eye_elevator_day_direct
+depth: 3
+directory: parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
+filter: oobb_part_hinge_
+height: 4
+hinge: &id001
+    assumptions: "A 360 \xD7 12 mm door overhangs the fixed plate by 4 mm at the hinge\
+        \ edge. The example has 1.25 mm free on either side. The 25 mm separation\
+        \ is measured between the two mounting surfaces with 19 mm clear between plate\
+        \ faces. \xD815 tool cylinders extend 15 mm inwards from each face. The opposite\
+        \ plate limits driver access. No load rating. Print accuracy, stiffness, wear,\
+        \ stop strength, hardware fit and installation tolerances need physical validation.\n"
+    catalogue:
+        fit: For backing directly behind the door. The plates face each other across
+            a 25 mm closed depth. A 1.25 mm side gap leaves just 0.28 mm during opening.
+        lab: fold_flat_lab.html
+        label: FoldFlat 90
+        printing: No pause needed. Fit the four pivot nuts through the open forks
+            after printing.
+    concept: concepts/fold_flat_90.svg
+    coordinates: 'All lengths in mm and angles in degrees. Look down the pivot axes.
+        X runs along the 44 mm backing plate, Y points towards the door and Z along
+        the 59 mm height. A and B are measured from the left edge of the backing at
+        its mating surface. F and G are local to the moving surface with origin at
+        (0,25) when closed. The moving plate spans X=2.5 to 43.5 when closed. Grid
+        centres on each face are U=-15,0,15 and V=-22.5,-7.5,7.5,22.5 relative to
+        the plate centre. M3 candidates use the intermediate 7.5 mm lattice. Omit
+        roots and stop lands. Exact populated holes are recorded in fit_check.json.
+        Stops are tangent to the AF link at A when closed and F when open, over the
+        given local X ranges. Extend each stop 0.3 mm into the fork cheeks for a solid
+        union. Flush abutment altered a corner in the mesh conversion.
+
+        '
+    credit:
+        attribution_evidence: 'The supplied assembly guide credits ClearSwing 3D in
+            its PDF metadata. The Printables listing indexed at https://www.3dfinder.io/model/printables/1908262-clearswing-90-concealed-multi-link-hinge
+            identifies Cuplcompg. Obtain the original guide and files on Printables.
+
+            '
+        creator: Cuplcompg
+        guide_author: ClearSwing 3D
+        page: https://www.printables.com/model/1908262-clearswing-90-concealed-multi-link-hinge
+        profile: https://www.printables.com/@Cuplcompg
+        project: "ClearSwing 90 \u2013 Concealed Multi-Link Hinge"
+        relation: 'ClearSwing 90 inspired the original six-bar project in this collection.
+            FoldFlat uses a separate four-bar mechanism with opposing mounting plates.
+            Its dimensions do not come from the ClearSwing files.
+
+            '
+    evidence: 'The approved FoldFlat 90 side-view study defines the four pivot centres
+        and nominal plate limits. The general four-bar hood hinge reference illustrates
+        a similar two-link topology. Dimensions here were developed for OOBB independently.
+
+        '
+    fabrication:
+        assembly: 'Mount the two plates separately with the forks facing one another.
+            Seat each M3 nut from the open side of its fork. Hold with a dab of removable
+            putty if needed. Put the longer link between A and F and the shorter between
+            B and G. Insert each screw from its outer countersink through the captive
+            nut, the link and into the thin guide. Tighten against the thick ear only.
+            Check that the door moves freely between stops without forcing the links.
+
+            '
+        dimensions:
+            armR: 3.5
+            bore: 6.5
+            cornerAF: 10
+            cornerBore: 6
+            cornerCylinder: 15
+            cornerDepth: 5
+            ear: 5.8
+            guide: 3
+            head: 7.2
+            headDepth: 1.9
+            headMetal: 5.8
+            headMetalDepth: 1.7
+            lane: 6
+            layer: 4.2
+            lugR: 4.3
+            nutAF: 5.5
+            nutAngle: 30
+            nutHeight: 2.4
+            pin: 3
+            screwLength: 12
+            slot: 4.6
+            small: 3.6
+            socketAF: 2
+            socketDepth: 1.2
+            toolDepth: 15
+            trapAF: 6
+            trapHeight: 2.8
+            web: 0.8
+        explode_mm: 18
+        fasteners: "Four M3\xD712 countersunk pivot screws including head and four\
+            \ M3 nuts (5.5 mm across flats, 2.4 mm thick). OOBB \xD83.6 running holes\
+            \ and 6 mm AF by 2.8 mm inside nut recesses with overhang relief. Pivot\
+            \ heads face out on opposite sides. Use the exposed M3 countersinks to\
+            \ mount both plates from the inside. The assembly shows four more M3\xD7\
+            12 per plate at U=\xB17.5, V=\xB122.5 mm with 9 mm nominal penetration.\
+            \ Choose length and thread for the actual substrate. The M6 corner nuts\
+            \ in the clearance view are an alternative to adjacent M3 screws.\n"
+        fit_notes: 'Nominal 0.4 mm total axial and 0.6 mm diametral running clearance.
+            The 12 mm screw reaches 1.6 mm into the guide. The two arms run on opposite
+            sides of the centre plane. Mounting choices near a lug may compete for
+            head space. Fit the mounting screws before joining the plates.
+
+            '
+        overhang: true
+        overhang_step_mm: 0.3
+        print_notes: 'PETG proposed at 0.2 mm layers. Print the mounting faces down
+            and arms flat as supplied. Review support under the horizontal bores,
+            hex recesses and seats. Clear the 4.6 mm slots before assembly. There
+            is no mid-print nut insertion.
+
+            '
+        print_spacing_mm: 6
+        scad_facets: 72
+    initial_angle: 45
+    installation:
+        angle: 72
+        backing_depth: 18
+        eye:
+        - -1
+        - 0.72
+        - 0.58
+        field: 153
+        note: An open 12 mm panel in front of a fixed birch backing. Dimensions in
+            mm and angle in degrees. Illustrative installation only.
+        target:
+        - 21
+        - 28
+        - -6
+        title: FoldFlat 90
+    layout:
+        A:
+        - 5
+        - 15.5
+        B:
+        - 20
+        - 8
+        F:
+        - 32.5
+        - -8
+        G:
+        - 39.5
+        - -14
+        closedStop:
+        - 9
+        - 14
+        doorDepth: 12
+        doorWidth: 360
+        edgeRadius: 1.5
+        faceGap: 25
+        limit: 90
+        mounting:
+        -   - -7.5
+            - -22.5
+        -   - 7.5
+            - -22.5
+        -   - -7.5
+            - 22.5
+        -   - 7.5
+            - 22.5
+        openStop:
+        - 35
+        - 39
+        overhang: 4
+        pitch: 15
+        plateRadius: 7
+        reveal: 1.25
+        slideInset: 2.5
+        slideWidth: 41
+        stopOverlap: 0.3
+        trim: 1
+    mechanism: opposed_four_bar
+    reference: https://patents.google.com/patent/JP2004161076A/en
+    results: "The 44 \xD7 59 mm backing has 10 M6 and 15 countersunk M3 positions.\
+        \ The 41 \xD7 59 mm moving plate has 10 M6 and 17 countersunk M3 positions.\
+        \ Both use R7 corners, a 1.5 mm exposed edge round and square mating edges.\
+        \ Local U runs right. Looking down on the print bed, local V runs up. The\
+        \ fixed plate mounts with increasing V towards negative assembly Z. AF centres\
+        \ are 27.54088 mm apart and BG centres are 19.72942 mm apart. The link centres\
+        \ are 6 mm either side of the axial midplane, with 4.2 mm arms in 4.6 mm slots.\
+        \ Each fork has a 5.8 mm locking ear and a 3 mm guide. The 30\xB0 nut orientation\
+        \ puts a flat toward the narrow outer wall at G. The 181-pose STL sweep places\
+        \ moving plastic between X=0.969 and 43.550 mm, with 0.9 mm axial separation\
+        \ from the \xD815 corner cylinders. Independent 0.01 degree panel sampling\
+        \ gives 0.280 mm minimum at about 8.6 degrees on the hinge side. A 1.75 mm\
+        \ side gap would raise it to 0.780 mm.\n"
+hinge_pieces: &id002
+-   body: AB
+    index: 1
+    role: back_AB
+-   body: FG
+    index: 2
+    role: door_FG
+-   body: AF
+    index: 3
+    role: arm_AF
+-   body: BG
+    index: 4
+    role: arm_BG
+id: oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
+id_no_class: oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
+id_no_size: oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
+id_no_type: oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
+link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
+link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
+link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
+md5: 681585a4e167eb9f42d6c05128fce01f
+md5_10: 681585a4e1
+md5_10_upper: 681585A4E1
+md5_5: '68158'
+md5_5_upper: '68158'
+md5_6: '681585'
+md5_6_alpha: 427b9r
+md5_6_alpha_legacy: 427b9
+md5_6_alpha_upper: 427B9R
+md5_6_upper: '681585'
+name: Oobb Part Hinge Concealed Four Bar Opposed 3 Width 4 Height 3 Depth
+name_no_class: Oobb Part Hinge Concealed Four Bar Opposed 3 Width 4 Height 3 Depth
+name_no_size: Oobb Part Hinge Concealed Four Bar Opposed 3 Width 4 Height 3 Depth
+name_no_type: Oobb Part Hinge Concealed Four Bar Opposed 3 Width 4 Height 3 Depth
+name_proper: Oobb Part Hinge Concealed Four Bar Opposed 3 Width 4 Height 3 Depth
+name_space: oobb part hinge concealed four bar opposed 3 width 4 height 3 depth
+name_upper: OOBB PART HINGE CONCEALED FOUR BAR OPPOSED 3 WIDTH 4 HEIGHT 3 DEPTH
+oobb_details:
+    depth: 3
+    height: 4
+    hinge: *id001
+    hinge_pieces: *id002
+    oobb_name: concealed_four_bar_opposed
+    oobb_type: hinge
+    plate_3dpr_contents: &id006
+        arm_AF: 1
+        arm_BG: 1
+        back_AB: 1
+        door_FG: 1
+    run_scad: true
+    run_solidcraft: false
+    taxonomy_1: oobb
+    taxonomy_2: part
+    taxonomy_3: hinge
+    taxonomy_4: concealed_four_bar_opposed
+    taxonomy_5: 3_width
+    taxonomy_6: 4_height
+    taxonomy_7: 3_depth
+    title: "FoldFlat 90 \xB7 Opposed four-bar hinge"
+    variant: "Two facing 3\xD74 plates and two separate links. The fixed screws go\
+        \ back into the backing and the moving screws go forward into the door. Prototype\
+        \ for fit testing."
+    width: 3
+oobb_name: concealed_four_bar_opposed
+oobb_type: hinge
+oomlout_ai_roboclick_1:
+    action_name: step_0_jinja_template_label_oomp.svg
+    actions:
+    -   command: text_jinja_template
+        convert_to_pdf: false
+        convert_to_png: false
+        dict_data:
+            bip_39_4_word_space: gym promote hard security
+            bip_39_4_word_underscore: gym_promote_hard_security
+            depth: 3
+            directory: parts\oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
+            height: 4
+            hinge: &id003
+                assumptions: "A 360 \xD7 12 mm door overhangs the fixed plate by 4\
+                    \ mm at the hinge edge. The example has 1.25 mm free on either\
+                    \ side. The 25 mm separation is measured between the two mounting\
+                    \ surfaces with 19 mm clear between plate faces. \xD815 tool cylinders\
+                    \ extend 15 mm inwards from each face. The opposite plate limits\
+                    \ driver access. No load rating. Print accuracy, stiffness, wear,\
+                    \ stop strength, hardware fit and installation tolerances need\
+                    \ physical validation.\n"
+                catalogue:
+                    fit: For backing directly behind the door. The plates face each
+                        other across a 25 mm closed depth. A 1.25 mm side gap leaves
+                        just 0.28 mm during opening.
+                    lab: fold_flat_lab.html
+                    label: FoldFlat 90
+                    printing: No pause needed. Fit the four pivot nuts through the
+                        open forks after printing.
+                concept: concepts/fold_flat_90.svg
+                coordinates: 'All lengths in mm and angles in degrees. Look down the
+                    pivot axes. X runs along the 44 mm backing plate, Y points towards
+                    the door and Z along the 59 mm height. A and B are measured from
+                    the left edge of the backing at its mating surface. F and G are
+                    local to the moving surface with origin at (0,25) when closed.
+                    The moving plate spans X=2.5 to 43.5 when closed. Grid centres
+                    on each face are U=-15,0,15 and V=-22.5,-7.5,7.5,22.5 relative
+                    to the plate centre. M3 candidates use the intermediate 7.5 mm
+                    lattice. Omit roots and stop lands. Exact populated holes are
+                    recorded in fit_check.json. Stops are tangent to the AF link at
+                    A when closed and F when open, over the given local X ranges.
+                    Extend each stop 0.3 mm into the fork cheeks for a solid union.
+                    Flush abutment altered a corner in the mesh conversion.
+
+                    '
+                credit:
+                    attribution_evidence: 'The supplied assembly guide credits ClearSwing
+                        3D in its PDF metadata. The Printables listing indexed at
+                        https://www.3dfinder.io/model/printables/1908262-clearswing-90-concealed-multi-link-hinge
+                        identifies Cuplcompg. Obtain the original guide and files
+                        on Printables.
+
+                        '
+                    creator: Cuplcompg
+                    guide_author: ClearSwing 3D
+                    page: https://www.printables.com/model/1908262-clearswing-90-concealed-multi-link-hinge
+                    profile: https://www.printables.com/@Cuplcompg
+                    project: "ClearSwing 90 \u2013 Concealed Multi-Link Hinge"
+                    relation: 'ClearSwing 90 inspired the original six-bar project
+                        in this collection. FoldFlat uses a separate four-bar mechanism
+                        with opposing mounting plates. Its dimensions do not come
+                        from the ClearSwing files.
+
+                        '
+                evidence: 'The approved FoldFlat 90 side-view study defines the four
+                    pivot centres and nominal plate limits. The general four-bar hood
+                    hinge reference illustrates a similar two-link topology. Dimensions
+                    here were developed for OOBB independently.
+
+                    '
+                fabrication:
+                    assembly: 'Mount the two plates separately with the forks facing
+                        one another. Seat each M3 nut from the open side of its fork.
+                        Hold with a dab of removable putty if needed. Put the longer
+                        link between A and F and the shorter between B and G. Insert
+                        each screw from its outer countersink through the captive
+                        nut, the link and into the thin guide. Tighten against the
+                        thick ear only. Check that the door moves freely between stops
+                        without forcing the links.
+
+                        '
+                    dimensions:
+                        armR: 3.5
+                        bore: 6.5
+                        cornerAF: 10
+                        cornerBore: 6
+                        cornerCylinder: 15
+                        cornerDepth: 5
+                        ear: 5.8
+                        guide: 3
+                        head: 7.2
+                        headDepth: 1.9
+                        headMetal: 5.8
+                        headMetalDepth: 1.7
+                        lane: 6
+                        layer: 4.2
+                        lugR: 4.3
+                        nutAF: 5.5
+                        nutAngle: 30
+                        nutHeight: 2.4
+                        pin: 3
+                        screwLength: 12
+                        slot: 4.6
+                        small: 3.6
+                        socketAF: 2
+                        socketDepth: 1.2
+                        toolDepth: 15
+                        trapAF: 6
+                        trapHeight: 2.8
+                        web: 0.8
+                    explode_mm: 18
+                    fasteners: "Four M3\xD712 countersunk pivot screws including head\
+                        \ and four M3 nuts (5.5 mm across flats, 2.4 mm thick). OOBB\
+                        \ \xD83.6 running holes and 6 mm AF by 2.8 mm inside nut recesses\
+                        \ with overhang relief. Pivot heads face out on opposite sides.\
+                        \ Use the exposed M3 countersinks to mount both plates from\
+                        \ the inside. The assembly shows four more M3\xD712 per plate\
+                        \ at U=\xB17.5, V=\xB122.5 mm with 9 mm nominal penetration.\
+                        \ Choose length and thread for the actual substrate. The M6\
+                        \ corner nuts in the clearance view are an alternative to\
+                        \ adjacent M3 screws.\n"
+                    fit_notes: 'Nominal 0.4 mm total axial and 0.6 mm diametral running
+                        clearance. The 12 mm screw reaches 1.6 mm into the guide.
+                        The two arms run on opposite sides of the centre plane. Mounting
+                        choices near a lug may compete for head space. Fit the mounting
+                        screws before joining the plates.
+
+                        '
+                    overhang: true
+                    overhang_step_mm: 0.3
+                    print_notes: 'PETG proposed at 0.2 mm layers. Print the mounting
+                        faces down and arms flat as supplied. Review support under
+                        the horizontal bores, hex recesses and seats. Clear the 4.6
+                        mm slots before assembly. There is no mid-print nut insertion.
+
+                        '
+                    print_spacing_mm: 6
+                    scad_facets: 72
+                initial_angle: 45
+                installation:
+                    angle: 72
+                    backing_depth: 18
+                    eye:
+                    - -1
+                    - 0.72
+                    - 0.58
+                    field: 153
+                    note: An open 12 mm panel in front of a fixed birch backing. Dimensions
+                        in mm and angle in degrees. Illustrative installation only.
+                    target:
+                    - 21
+                    - 28
+                    - -6
+                    title: FoldFlat 90
+                layout:
+                    A:
+                    - 5
+                    - 15.5
+                    B:
+                    - 20
+                    - 8
+                    F:
+                    - 32.5
+                    - -8
+                    G:
+                    - 39.5
+                    - -14
+                    closedStop:
+                    - 9
+                    - 14
+                    doorDepth: 12
+                    doorWidth: 360
+                    edgeRadius: 1.5
+                    faceGap: 25
+                    limit: 90
+                    mounting:
+                    -   - -7.5
+                        - -22.5
+                    -   - 7.5
+                        - -22.5
+                    -   - -7.5
+                        - 22.5
+                    -   - 7.5
+                        - 22.5
+                    openStop:
+                    - 35
+                    - 39
+                    overhang: 4
+                    pitch: 15
+                    plateRadius: 7
+                    reveal: 1.25
+                    slideInset: 2.5
+                    slideWidth: 41
+                    stopOverlap: 0.3
+                    trim: 1
+                mechanism: opposed_four_bar
+                reference: https://patents.google.com/patent/JP2004161076A/en
+                results: "The 44 \xD7 59 mm backing has 10 M6 and 15 countersunk M3\
+                    \ positions. The 41 \xD7 59 mm moving plate has 10 M6 and 17 countersunk\
+                    \ M3 positions. Both use R7 corners, a 1.5 mm exposed edge round\
+                    \ and square mating edges. Local U runs right. Looking down on\
+                    \ the print bed, local V runs up. The fixed plate mounts with\
+                    \ increasing V towards negative assembly Z. AF centres are 27.54088\
+                    \ mm apart and BG centres are 19.72942 mm apart. The link centres\
+                    \ are 6 mm either side of the axial midplane, with 4.2 mm arms\
+                    \ in 4.6 mm slots. Each fork has a 5.8 mm locking ear and a 3\
+                    \ mm guide. The 30\xB0 nut orientation puts a flat toward the\
+                    \ narrow outer wall at G. The 181-pose STL sweep places moving\
+                    \ plastic between X=0.969 and 43.550 mm, with 0.9 mm axial separation\
+                    \ from the \xD815 corner cylinders. Independent 0.01 degree panel\
+                    \ sampling gives 0.280 mm minimum at about 8.6 degrees on the\
+                    \ hinge side. A 1.75 mm side gap would raise it to 0.780 mm.\n"
+            hinge_pieces: &id004
+            -   body: AB
+                index: 1
+                role: back_AB
+            -   body: FG
+                index: 2
+                role: door_FG
+            -   body: AF
+                index: 3
+                role: arm_AF
+            -   body: BG
+                index: 4
+                role: arm_BG
+            md5: 681585a4e167eb9f42d6c05128fce01f
+            md5_6_alpha: 427b9r
+            md5_6_alpha_legacy: 427b9
+            md5_6_alpha_upper: 427B9R
+            name: oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
+            name_proper: Oobb Part Hinge Concealed Four Bar Opposed 3 Width 4 Height
+                3 Depth
+            name_space: oobb part hinge concealed four bar opposed 3 width 4 height
+                3 depth
+            name_upper: OOBB PART HINGE CONCEALED FOUR BAR OPPOSED 3 WIDTH 4 HEIGHT
+                3 DEPTH
+            oobb_details:
+                depth: 3
+                height: 4
+                hinge: *id003
+                hinge_pieces: *id004
+                oobb_name: concealed_four_bar_opposed
+                oobb_type: hinge
+                plate_3dpr_contents: &id005
+                    arm_AF: 1
+                    arm_BG: 1
+                    back_AB: 1
+                    door_FG: 1
+                run_scad: true
+                run_solidcraft: false
+                taxonomy_1: oobb
+                taxonomy_2: part
+                taxonomy_3: hinge
+                taxonomy_4: concealed_four_bar_opposed
+                taxonomy_5: 3_width
+                taxonomy_6: 4_height
+                taxonomy_7: 3_depth
+                title: "FoldFlat 90 \xB7 Opposed four-bar hinge"
+                variant: "Two facing 3\xD74 plates and two separate links. The fixed\
+                    \ screws go back into the backing and the moving screws go forward\
+                    \ into the door. Prototype for fit testing."
+                width: 3
+            oobb_name: concealed_four_bar_opposed
+            oobb_type: hinge
+            plate_3dpr_contents: *id005
+            run_scad: true
+            run_solidcraft: false
+            taxonomy_1: oobb
+            taxonomy_10: ''
+            taxonomy_11: ''
+            taxonomy_12: ''
+            taxonomy_13: ''
+            taxonomy_14: ''
+            taxonomy_15: ''
+            taxonomy_2: part
+            taxonomy_3: hinge
+            taxonomy_4: concealed_four_bar_opposed
+            taxonomy_5: 3_width
+            taxonomy_6: 4_height
+            taxonomy_7: 3_depth
+            taxonomy_8: ''
+            taxonomy_9: ''
+            title: "FoldFlat 90 \xB7 Opposed four-bar hinge"
+            url_chat: ''
+            variant: "Two facing 3\xD74 plates and two separate links. The fixed screws\
+                \ go back into the backing and the moving screws go forward into the\
+                \ door. Prototype for fit testing."
+            width: 3
+        dict_data_files: {}
+        dict_data_files_exists: {}
+        file_output: label_oomp.svg
+        file_template: C:\gh\oomlout_oobb_part_hinge_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
+        search_and_replace: []
+    file_test: label_oomp.pdf
+    retries_until_complete: 0
+oomp_key: oomp_oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
+plate_3dpr_contents: *id006
+run_scad: true
+run_solidcraft: false
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_1_capital: Oobb
+taxonomy_1_first_letter: o
+taxonomy_1_first_letter_upper: O
+taxonomy_1_length_1: o
+taxonomy_1_length_2: oo
+taxonomy_1_length_3: oob
+taxonomy_1_length_4: oobb
+taxonomy_1_length_5: oobb
+taxonomy_1_upper: OOBB
+taxonomy_1_upper_length_1: O
+taxonomy_1_upper_length_2: OO
+taxonomy_1_upper_length_3: OOB
+taxonomy_1_upper_length_4: OOBB
+taxonomy_1_upper_length_5: OOBB
+taxonomy_2: part
+taxonomy_2_capital: Part
+taxonomy_2_first_letter: p
+taxonomy_2_first_letter_upper: P
+taxonomy_2_length_1: p
+taxonomy_2_length_2: pa
+taxonomy_2_length_3: par
+taxonomy_2_length_4: part
+taxonomy_2_length_5: part
+taxonomy_2_upper: PART
+taxonomy_2_upper_length_1: P
+taxonomy_2_upper_length_2: PA
+taxonomy_2_upper_length_3: PAR
+taxonomy_2_upper_length_4: PART
+taxonomy_2_upper_length_5: PART
+taxonomy_3: hinge
+taxonomy_3_capital: Hinge
+taxonomy_3_first_letter: h
+taxonomy_3_first_letter_upper: H
+taxonomy_3_length_1: h
+taxonomy_3_length_2: hi
+taxonomy_3_length_3: hin
+taxonomy_3_length_4: hing
+taxonomy_3_length_5: hinge
+taxonomy_3_upper: HINGE
+taxonomy_3_upper_length_1: H
+taxonomy_3_upper_length_2: HI
+taxonomy_3_upper_length_3: HIN
+taxonomy_3_upper_length_4: HING
+taxonomy_3_upper_length_5: HINGE
+taxonomy_4: concealed_four_bar_opposed
+taxonomy_4_capital: Concealed Four Bar Opposed
+taxonomy_4_first_letter: c
+taxonomy_4_first_letter_upper: C
+taxonomy_4_length_1: c
+taxonomy_4_length_2: co
+taxonomy_4_length_3: con
+taxonomy_4_length_4: conc
+taxonomy_4_length_5: conce
+taxonomy_4_upper: CONCEALED_FOUR_BAR_OPPOSED
+taxonomy_4_upper_length_1: C
+taxonomy_4_upper_length_2: CO
+taxonomy_4_upper_length_3: CON
+taxonomy_4_upper_length_4: CONC
+taxonomy_4_upper_length_5: CONCE
+taxonomy_5: 3_width
+taxonomy_5_capital: 3 Width
+taxonomy_5_first_letter: '3'
+taxonomy_5_first_letter_upper: '3'
+taxonomy_5_length_1: '3'
+taxonomy_5_length_2: '3_'
+taxonomy_5_length_3: 3_w
+taxonomy_5_length_4: 3_wi
+taxonomy_5_length_5: 3_wid
+taxonomy_5_upper: 3_WIDTH
+taxonomy_5_upper_length_1: '3'
+taxonomy_5_upper_length_2: '3_'
+taxonomy_5_upper_length_3: 3_W
+taxonomy_5_upper_length_4: 3_WI
+taxonomy_5_upper_length_5: 3_WID
+taxonomy_6: 4_height
+taxonomy_6_capital: 4 Height
+taxonomy_6_first_letter: '4'
+taxonomy_6_first_letter_upper: '4'
+taxonomy_6_length_1: '4'
+taxonomy_6_length_2: '4_'
+taxonomy_6_length_3: 4_h
+taxonomy_6_length_4: 4_he
+taxonomy_6_length_5: 4_hei
+taxonomy_6_upper: 4_HEIGHT
+taxonomy_6_upper_length_1: '4'
+taxonomy_6_upper_length_2: '4_'
+taxonomy_6_upper_length_3: 4_H
+taxonomy_6_upper_length_4: 4_HE
+taxonomy_6_upper_length_5: 4_HEI
+taxonomy_7: 3_depth
+taxonomy_7_capital: 3 Depth
+taxonomy_7_first_letter: '3'
+taxonomy_7_first_letter_upper: '3'
+taxonomy_7_length_1: '3'
+taxonomy_7_length_2: '3_'
+taxonomy_7_length_3: 3_d
+taxonomy_7_length_4: 3_de
+taxonomy_7_length_5: 3_dep
+taxonomy_7_upper: 3_DEPTH
+taxonomy_7_upper_length_1: '3'
+taxonomy_7_upper_length_2: '3_'
+taxonomy_7_upper_length_3: 3_D
+taxonomy_7_upper_length_4: 3_DE
+taxonomy_7_upper_length_5: 3_DEP
+taxonomy_8: ''
+taxonomy_9: ''
+title: "FoldFlat 90 \xB7 Opposed four-bar hinge"
+url_chat: ''
+variant: "Two facing 3\xD74 plates and two separate links. The fixed screws go back\
+    \ into the backing and the moving screws go forward into the door. Prototype for\
+    \ fit testing."
+width: 3

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOBB · FoldFlat 90</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f6f5;color:#173740;font:15px/1.45 'Segoe UI',Arial,sans-serif}header{display:flex;align-items:center;gap:18px;padding:18px 5%;background:white;border-bottom:1px solid #d8e3e1}header b{font-size:20px;letter-spacing:2px;color:#007b78}header strong{font-size:20px}header span{margin-left:auto;color:#506868}
+main{margin:22px auto;width:min(1170px,95%);display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px;align-items:start}section,aside{border:1px solid #d6e3e1;border-radius:16px;background:white;overflow:hidden}aside{padding:22px}h2{font-size:18px;margin:0}p{color:#53696e;font-size:14px}button,input{font:inherit}button{padding:8px 14px;background:white;color:inherit;border:1px solid #cfdfdb;border-radius:8px;cursor:pointer}button:hover{border-color:#007d77}button.on,#play{background:#007d77;color:white}button:disabled{opacity:.45;cursor:default}.row{display:flex;align-items:center;gap:9px;padding:14px 18px;flex-wrap:wrap}input[type=range]{min-width:90px;flex:1;accent-color:#008681}#angle{min-width:55px;text-align:right;font-variant-numeric:tabular-nums}#art{height:clamp(400px,59vh,630px);background:radial-gradient(#dce7e5 .8px,transparent 1px) 0 0/14px 14px}#art svg{width:100%;height:100%}#art img{height:100%;width:100%;object-fit:contain}.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #dee7e6;padding:16px;gap:12px}.stats small{display:block;color:#587070}.stats b{font-size:19px;font-variant-numeric:tabular-nums}label{display:flex;align-items:center;justify-content:space-between;margin:11px 0}input[type=number]{width:100px;padding:7px;border:1px solid #cddcdb;border-radius:7px;text-align:right}#notice{border-radius:9px;background:#e4f6ef;padding:12px;color:#145947;font-size:14px}#notice.bad{color:#8c3714;background:#ffebd6}hr{border:0;border-top:1px solid #dce7e5;margin:20px 0}#caption{font-size:13px;color:#53696e;margin:0 18px 14px}#play{width:78px}[hidden]{display:none!important}@media(max-width:880px){main{grid-template-columns:1fr}header span{display:none}.stats b{font-size:16px}.row{padding:10px}#art{height:410px}}
+</style>
+<header><b>OOBB</b><strong>FoldFlat 90</strong><span>Opposed four-bar hinge · 3 × 4</span></header>
+<main><section>
+<div class="row"><button id="motion" class="on">Motion</button><button id="pattern">Plates</button><button id="preview">Assembly</button></div>
+<div id="art"></div>
+<div class="row" id="controls"><button id="play">Play</button><input type="range" aria-label="Opening angle" id="scrub" min="0" max="90" step=".1" value="0"><strong id="angle"></strong></div>
+<p id="caption"></p>
+<div class="stats"><div><small>Closed depth</small><b id="depth"></b></div><div><small>Live side gap</small><b id="live"></b></div><div><small>Minimum gap</small><b id="min"></b></div></div>
+</section><aside>
+<h2>Panel fit · mm</h2><p>Test a door against the printed hinge. The orange plate screws into the backing. The green plate screws into the door.</p>
+<div id="fields"></div>
+<p id="notice" role="status"></p><button id="reset">Reset</button>
+<hr><h2>Print geometry</h2><p id="sizes"></p><p>Check the two stops and running fit by hand. The drawing shows nominal positions. The arms cross in separate layers.</p>
+<button id="save">Motion SVG</button> <button id="cut">Plate SVG</button>
+</aside></main>
+<script>
+const model=__MODEL__;
+__FOLD__
+const $=id=>document.getElementById(id);
+let m,diagram,a=0,mode='motion',playing=false,prev,dir=1;
+for(const [key,label,min,max] of [['doorWidth','Door width',70,1500],['doorDepth','Thickness',4,35],['overhang','Edge overhang',0,22],['reveal','Side gap',0,10]]){
+ const el=document.createElement('label');
+ el.innerHTML=label+'<input type="number" required step="any" min="'+min+'" max="'+max+'" id="'+key+'">';
+ $('fields').append(el);
+ $(key).oninput=()=>{
+   if(!$(key).validity.valid){$('notice').className='bad';$('notice').textContent='Use '+min+' to '+max+' mm. Showing the last valid value.';return}
+   m[key]=$(key).valueAsNumber;refresh();
+ };
+ $(key).onblur=()=>{if(!$(key).validity.valid){$(key).value=m[key];refresh()}};
+}
+function draw(){
+ const p=mode==='motion'?diagram.update($('art'),a):pose(m,a);
+ $('scrub').value=a;$('angle').textContent=a.toFixed(1)+'°';$('live').textContent=p.gap.toFixed(2)+' mm';
+}
+function pause(){playing=false;$('play').textContent='Play'}
+function tick(t){
+ if(!playing)return;
+ a+=dir*Math.min(80,t-prev)*m.limit/3500;prev=t;
+ if(a>=m.limit||a<=0){a=Math.min(m.limit,Math.max(a,0));dir=a===0?1:-1}
+ draw();requestAnimationFrame(tick);
+}
+$('play').onclick=()=>{if(playing)return pause();playing=true;prev=performance.now();$('play').textContent='Pause';requestAnimationFrame(tick)};
+$('scrub').oninput=()=>{pause();a=+$('scrub').value;draw()};
+function refresh(){
+ pause();diagram=scene(m);
+ for(const k of ['motion','pattern','preview'])$(k).classList.toggle('on',mode===k);
+ $('controls').hidden=mode!=='motion';
+ $('art').innerHTML=mode==='motion'?diagram.source:mode==='pattern'?plates(m):'<img alt="Printed hinge at 45 degrees" src="data:image/png;base64,__RENDER__">';
+ $('caption').textContent=mode==='motion'?'Dashed lines mark the fixed plate width. The red line marks the edge of the opening.':mode==='pattern'?'Print orientation. Rings show Ø15 corner access. Coloured holes mark suggested mounting screws.':'Illustrative M3×12 screws extend 9 mm into each mounting surface.';
+ let worst=pose(m,0);
+ for(let i=1;i<=9000;i++){const p=pose(m,i*m.limit/9000);if(p.gap<worst.gap)worst=p}
+ $('min').textContent=worst.gap.toFixed(2)+' mm';
+ $('notice').className=worst.gap<.5||m.doorDepth<=m.screwLength-m.plate?'bad':'';
+ $('notice').textContent=(worst.gap<=0?'Door meets the opening. ':worst.gap<.5?'Tight fit. ':'')+'Smallest side gap at '+worst.a.toFixed(1)+'°. '+(m.doorDepth<=m.screwLength-m.plate?'Use shorter mounting screws.':'Allow for print and mounting tolerances.');
+ draw();
+}
+for(const k of ['motion','pattern','preview'])$(k).onclick=()=>{mode=k;refresh()};
+function reset(){
+ m={...model.m};a=0;dir=1;
+ for(const input of document.querySelectorAll('#fields input'))input.value=m[input.id];
+ $('depth').textContent=m.faceGap+' mm';
+ $('sizes').textContent='Back '+m.fixedWidth+' × '+m.plateHeight+' mm · Door '+m.slideWidth+' × '+m.plateHeight+' mm. Link centres AF '+m.AF.toFixed(2)+' mm and BG '+m.BG.toFixed(2)+' mm. Four M3 × '+m.screwLength+' pivot screws with recessed nuts.';
+ refresh();
+}
+$('reset').onclick=reset;
+function save(name,data){
+ const url=URL.createObjectURL(new Blob([data],{type:'image/svg+xml'})),link=document.createElement('a');
+ link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+$('save').onclick=()=>save('foldflat.svg',scene(m,true).source);
+$('cut').onclick=()=>save('plates.svg',plates(m,true));
+reset();
+</script></html>

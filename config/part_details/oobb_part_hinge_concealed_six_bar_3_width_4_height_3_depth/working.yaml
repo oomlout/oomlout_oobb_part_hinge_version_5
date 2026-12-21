@@ -1,0 +1,264 @@
+taxonomy_1: oobb
+taxonomy_2: part
+taxonomy_3: hinge
+taxonomy_4: concealed_six_bar
+taxonomy_5: 3_width
+taxonomy_6: 4_height
+taxonomy_7: 3_depth
+width: 3
+height: 4
+depth: 3
+title: OOBB concealed hinge lab
+variant: Eight-piece 3×4 OOBB hinge prototype with seven M3 screw pivots and four beam clamps. Dry-fit hardware before loading.
+oobb_type: hinge
+run_scad: true
+run_solidcraft: false
+hinge:
+  credit:
+    creator: Cuplcompg
+    profile: https://www.printables.com/@Cuplcompg
+    project: ClearSwing 90 – Concealed Multi-Link Hinge
+    page: https://www.printables.com/model/1908262-clearswing-90-concealed-multi-link-hinge
+    guide_author: ClearSwing 3D
+    attribution_evidence: >
+      The supplied assembly guide credits ClearSwing 3D in its PDF metadata.
+      The Printables listing indexed at https://www.3dfinder.io/model/printables/1908262-clearswing-90-concealed-multi-link-hinge
+      identifies Cuplcompg. Obtain the original guide and files on Printables.
+    relation: >
+      The six-bar design adapts the seven-pivot motion from ClearSwing 90.
+      The original guide and Light, Middle and Hard 3MF files informed our measurements.
+      The OOBB plates, split links, screw seats and nut recesses are new.
+  catalogue:
+    label: Six-bar corner mount
+    lab: hinge_lab.html
+    fit: For a door on a cabinet side. The smallest gap is 1.25 mm at closure with the default 12 mm door.
+    printing: Pause at Z = 4.4 mm before the pocket roofs. Fit five M3 nuts in CDG and four in EF.
+  installation:
+    title: Six-bar corner mount
+    angle: 54
+    front_setback: 5
+    backing_depth: 18
+    door_width: 360
+    target: [-9, 22, -5]
+    eye: [-1, -0.55, 0.51]
+    field: 169
+    note: An open birch plywood cabinet with a 12 mm door. Dimensions in mm and angle in degrees. Illustrative installation only.
+  reference: https://www.printables.com/model/1908262-clearswing-90-concealed-multi-link-hinge
+  guide: source_file/hidden_source_cuplcompg_clear_swing_normal/clearswing_90_assembly_guide.pdf
+  archives:
+    light: source_file/hidden_source_cuplcompg_clear_swing_normal/clearswing_90_original_project.3mf
+    middle: source_file/hidden_source_cuplcompg_clear_swing_medium/clearswing_90_middle.3mf
+    hard: source_file/hidden_source_cuplcompg_clear_swing_heavy/clearswing_90_heavy.3mf
+  units: Lengths and source coordinates in mm, turns in degrees, plate counts in grid units.
+  evidence: >
+    ClearSwing 90 assembly guide p.2 establishes adjacency and the folding branch. Source X,Z
+    sections cut normal to Y with Bambu source offsets restored are separate part coordinates,
+    independent of assembly placement. Circle centres from polygon bounds, rounded to 0.0001 mm.
+    Useful extraction precision is about 0.01 mm. Manufacturing tolerance remains unknown.
+  topology: {frame: AB, door: FG, "3": EF, "4": BDE, "5": CDG, "6": AC}
+  hardware: >
+    Guide p.1 specifies PETG, seven M3 pivot screws (10/16/25 mm for Light/Middle/Hard)
+    and four M5 x 12 mounts, with tapped holes. No rated load. See fabrication for OOBB hardware.
+    Mesh dimensions include pilots, clearance holes and slots.
+  profile_note: Link ends measure 7 mm across. Reflect profiles 3 and 4 into the guide view. Light outlines simplified at 0.045 mm. Suffix b identifies the paired lower link. Mount coordinates are XY for 1 and 2, XZ for back. Ear bores listed from negative to positive Y.
+  mounting: >
+    Source part 1 has two 8 x 10 slots, part 2 has diameter 6.5 holes, backing has
+    diameter 4.6 holes. Plate pitches measured along the pin axis. The lab substitutes
+    OOBB mounting faces even with reference links. Centre strip reserved for hinge lugs.
+  grid_source: oomlout_oobb_version_5/oobb_variables.py (osp, osp_minus, osp_hole, 6_3dpr)
+  grid: {pitch: 15, trim: 1, bore: 6.5, small: 3.6, plateRadius: 7, edgeRadius: 1.5, inset: 7.5}
+  proposed_rows: {light: 4, middle: 4, hard: 4}
+  # Reference mounting assumptions are independent of measured pivot spacing.
+  reference_mount: {frame: 20, door: 13, edge: 17, inset: 16}
+  fabrication:
+    material: PETG proposed, 0.2 mm layers. Check fit and bridge quality on the target printer.
+    process: >
+      Populate declares one hinge and eight physical pieces. working_scad builds production
+      solids with OOBB primitives. All M3 pockets have overhang enabled, with two 0.3 mm
+      bridge steps per face. EF and CDG each have a top countersunk cheek and a separate
+      bottom nut cheek. AC and BDE run between them.
+    print_spacing_mm: 6
+    explode_mm: 14
+    overhang: true
+    overhang_step_mm: 0.3
+    # Validate each piece and the packed binary STL after bed placement.
+    scad_facets: 72
+    dimensions:
+      head: 7.2
+      headDepth: 1.9
+      headMetal: 5.8
+      headMetalDepth: 1.7
+      socketAF: 2
+      socketDepth: 1.2
+      screwLength: 20
+      mountLength: 12
+      pegLength: 20
+      guideDepth: 5.4
+      pegBossDepth: 8
+      pegRadius: 4.3
+      nutAF: 5.5
+      nutHeight: 2.4
+      trapAF: 6
+      trapHeight: 2.8
+      trapFloor: 1.6
+      spacerRadius: 3.2
+      spacerHeight: 7.2
+      eSetback: -8.4
+      eOffset: 0
+      fSetback: 6.34
+      fOffset: 5.5
+      cSetback: -8.34
+      cOffset: 1.02
+      gSetback: 7.12
+      gOffset: 4.45
+      forkGap: 7.6
+      upper: 6.8
+      lower: 6.8
+      outerR: 4.5
+      innerR: 3.5
+      neckR: 3
+      hexAF: 10.25
+      hexDepth: 5.5
+      cornerAF: 10
+      cornerDepth: 5
+      cornerBore: 6
+      cornerCylinder: 15
+      clearancePreviewLength: 15
+      web: 0.8
+    bend_offsets: {AC: 0, BD: 0, DE: -1.85, CD: 0, DG: 5.8, EF: 4.5}
+    previous_closed_mm: [64.690, 54.421]
+    compactness: >
+      At 0 degrees the previous two-clamp hinge occupied 64.690 × 54.421 mm
+      including both plates, with 19.690 mm between the door and frame. Its
+      1.608 mm minimum gap occurred near 71 degrees. Prioritise early withdrawal
+      and a small reveal, then reduce the closed plan area. Preserve the measured
+      ClearSwing AB and FG spans. Adjust the other lengths, turns, web bends
+      and clamp positions for the widened bosses, Ø15 tool paths and M6 column.
+      The new layout is a prototype and may admit further improvement.
+    plates: >
+      Both 44 × 59 mm plates have 7 mm plan corner radii, a 1.5 mm exposed edge radius
+      and a square edge on the flat cabinet or door face. These values follow the shared
+      OOBB plate convention. U along A to B or F to G, V along the pivot screw axes.
+      Frame pivots A and B lie at U=-4.2842,+14.5. Door pivots F and G lie
+      at U=-3.1696,+14.5. Both plates have 7.5 mm end inset and a free M6
+      column at U=-15. Mounting pitch remains 15 mm independent of pivot spacing.
+      Each lug runs at full width from the plate to a semicircular nose. The
+      frame lugs are 8.6 mm wide and the door lugs are 7 mm wide. Frame AB has
+      8 M6 and 18 M3 holes. Door FG has 12 M6 and 20 M3. Omit positions with
+      less than 0.8 mm web to the roots. Countersink just the four outer-row
+      M3 positions on each exposed face, at U=±7.5 and V=±22.5. All other M3
+      plate holes remain straight. Neighbouring M3 and M6 holes are
+      alternatives where screw heads compete. Reserve a full Ø15 cylinder at each
+      corner normal to the exposed face, through the moving assembly. These are tool
+      spaces, not counterbores. Show a 15 mm segment in the clearance view. The
+      physical M6 nut proxies use 10 mm flats and are 5 mm thick. The separate side
+      row allowance uses the 10.25 AF by 5.5 deep OOBB M6 printed nut envelope.
+    fasteners: >
+      Use four M3 countersunk mounting screws per plate, driven from the hinge
+      side into the frame or door. The model shows M3×12 with 9 mm penetration
+      through a 3 mm plate. Select the actual thread and length for the substrate.
+      The clearance view shows the alternative M6 corner hardware. The linkage
+      uses eleven M3×20 countersunk screws measured including the head and eleven DIN 934
+      M3 nuts. The rotating parts have plain Ø3.6 OOBB M3 holes. The screws themselves
+      act as axles. No pins or sleeves are required. Stock OOBB M3 countersunk
+      primitives define the Ø3.6 printed bore, Ø7.2 × 1.9 cutter and Ø5.8 × 1.7
+      nominal head. Locate each cutter so the nominal screw seats flush at the bore
+      transition. Use a 6 AF pocket 2.8 deep. Check actual screws and a printed seat
+      before assembly. Head profiles and printer tolerances affect flushness.
+    sources:
+      screw: https://fullerfasteners.com/tech/din-7991-specifications-hex-socket-countersunk-head-cap-screws/
+      nut: https://www.westfieldfasteners.co.uk/Standards/Nut_Hex_M.html
+      grid: oomlout_oobb_version_5/components/oobb_holes/working.py both_holes and oobb_variables.py 3dpr sizes
+    joints: >
+      A/B lock to the 8 mm upper ear with a recessed nut on its underside. The shaft
+      enters the 5.4 mm lower guide by 4.4 mm. Tighten each pair of arm halves
+      against the two integral Ø6.4 × 7.2 mm printed spacers on its lower half.
+      E and C have negative insets extending past the inner pivots. From E
+      along EF the clamp is at (-8.4,0). From C along CD it is at (-8.34,+1.02).
+      The plate-side clamps lie on side tabs at (-6.34,+5.5) from F along EF
+      and (-7.12,+4.45) from G along DG. Positive transverse offsets point
+      left in local XY coordinates. The webs take independent midpoint offsets
+      along the same normals, including -1.85 on DE, +5.8 on DG and +4.5 on EF.
+      All three beam layers are 6.8 mm thick. The 7.2 mm spacers leave the
+      centre links and FG tabs 0.4 mm total axial play. There is 0.8 mm at
+      the frame fork. All rotating holes have 0.6 mm nominal diametral clearance.
+    print_notes: >
+      Print one of each piece. Use the supplied orientations with the plate backs flat.
+      Review supports on the horizontal lug bores and countersinks. Keep supports out of
+      the buried nut cavities. The 3MF contains meshes only. Set a manual pause in the
+      slicer after printing up to 4.4 mm and before the first roof layer. Insert five
+      M3 nuts into arm_CDG_bottom and four into arm_EF_bottom. Verify that each nut
+      sits below the nozzle path. Resume to enclose them. Leave the four printed
+      spacers on the lower arms intact. Check free rotation at all seven pivots.
+    fit_notes: >
+      The moving stack is 20.8 mm. Nominal screw tip recess is 0.8 mm in the paired
+      arms and 1 mm in the frame guides. Check seating, wear from the threaded
+      shafts, print tolerance, clamp torque and load capacity on a prototype.
+      Defer the tighter 3×3 version. The eight prints occupy 55.876 × 57.470 mm
+      in plan at 0 degrees. This reduces the previous rectangular area by 8.78%.
+      For a 12 mm panel, 17.5 mm frame offset, 10.5 mm door offset and 16.17 mm
+      from G to the door edge, the closed and minimum gaps are both 1.252 mm.
+      Across 181 half-degree samples the smallest EF to CDG gap is 0.782 mm
+      closed. The smallest spacer to link gap is 0.817 mm at 90 degrees.
+      The Ø15 corner paths clear the opposite mount envelopes by at least
+      0.922 mm. Values are nominal geometric estimates. Verify on printed parts.
+  assumptions: >
+    Frame and door offsets run from pin axes to mounting surfaces. Edge runs from G along FG
+    to the panel end. Frame is a half-plane. Panel gap is the minimum horizontal separation
+    across sampled angles. Excludes opposite jamb, tool access, print errors, stops and flex.
+    No load rating. The printed set follows compact. Only the reference presets use mesh outlines.
+  design_notes: >
+    The measured ClearSwing arm centres give the target motion. With the
+    comparison offsets above, the reference closes to 1.768 mm. Its G pivot
+    moves 5.786 mm away from the frame over the first 10 degrees. The OOBB
+    version moves 5.558 mm. Aligning G at 0 degrees, maximum displacement
+    difference is 1.211 mm through the 181 sampled angles. Retain AB and FG
+    exactly and use revised link lengths and turns to clear the M3 clamps.
+    The 45 mm separation between corner rows leaves 30 mm after allowing
+    for the Ø15 access cylinders. The centred 20.8 mm stack leaves 4.6 mm
+    each side. The upper frame ear extends to +11.8 mm and leaves 3.2 mm.
+    Equal 6.8 mm layers retain the previous plate patterns. On the door
+    plate there is 0.85 mm from the 6.8 mm tab root to a Ø6.5 bore at
+    V=±7.5 mm. A trial with 8.6 mm layers and 25 mm screws lost four M6
+    positions on FG and three M3 positions on AB at the 0.8 mm web limit.
+    The lab starts closed. CAD inspection and the assembly render start at 45 degrees.
+  defaults: {frame: 17.5, door: 10.5, edge: 16.17, panel: 12, layer: 6.8, pin: 3, margin: 0.5}
+  initial_angle: 45
+  lab_start_angle: 0
+  presets:
+    compact:
+      name: OOBB · Close fit · 3×4
+      values: {AB: 18.7842, FG: 17.6696, AC: 18.3, BD: 15.3, DE: 20.65, CD: 11.65, DG: 23.7, EF: 31.3, turn4: 20.4, turn5: 8.2}
+    long:
+      name: OOBB · Deeper mount · 3×4
+      values: {AB: 18.7842, FG: 17.6696, AC: 18.3, BD: 15.3, DE: 20.65, CD: 11.65, DG: 23.7, EF: 31.3, turn4: 20.4, turn5: 8.2, frame: 20, door: 13, edge: 18.17}
+  section_mm: {ear: 0.75, slot_z: -2.6, hole_z: -5.5, backing_y: 2}
+  # Measured below by hinge/measure.py
+  mesh_sets:
+    "light": {"sha256":"88e0537debfedffaba60ac1de84bea7f65bdfe4351f5c6a6c45b0bfa390ec7ab","extents_xyz":{"back":[40.7683,8.0,58.0],"1":[25.7842,44.0,14.5],"2":[24.6696,36.0,10.5],"3":[33.0643,4.0,14.6947],"3b":[33.0643,3.0,14.6947],"4":[29.4724,3.0,28.6455],"5":[23.4611,3.0,33.2337],"5b":[23.4612,4.0,33.2338],"6":[21.3757,3.0,17.5542]},"pin_diameters":{"1":[3.0,2.7],"2":[3.0],"3":[2.8],"3b":[3.0],"4":[3.0],"5":[3.0],"5b":[2.8],"6":[3.0]},"mounts":{"1":{"centres":[[-5.8921,-15.0],[-5.8921,15.0]],"size":[8.0,10.0],"pitch":30.0},"2":{"centres":[[-8.8348,-11.3636],[-8.8348,11.3636]],"size":[6.5,6.5],"pitch":22.7273},"back":{"centres":[[-21.8921,14.0],[-21.8921,44.0]],"size":[4.6,4.6],"pitch":30.0}}}
+    "middle": {"sha256":"861faec542ea6470e093374b1bd06b463d0776b427f2679ac4a842c9b6487fdd","extents_xyz":{"back":[40.7683,8.0,64.0],"1":[25.7842,50.0,14.5],"2":[24.6696,38.0,10.5],"3":[33.0643,6.0,14.6947],"3b":[33.0643,5.0,14.6947],"4":[29.4724,5.0,28.6455],"5":[23.4611,5.0,33.2337],"5b":[23.4612,6.0,33.2338],"6":[21.3757,5.0,17.5542]},"pin_diameters":{"1":[3.0,3.0],"2":[3.0],"3":[2.8],"3b":[3.0],"4":[3.0],"5":[3.0],"5b":[2.8],"6":[3.0]},"mounts":{"1":{"centres":[[-5.8921,-18.0],[-5.8921,18.0]],"size":[8.0,10.0],"pitch":36.0},"2":{"centres":[[-8.8348,-12.3636],[-8.8348,12.3636]],"size":[6.5,6.5],"pitch":24.7273},"back":{"centres":[[-21.8921,11.0],[-21.8921,47.0]],"size":[4.6,4.6],"pitch":36.0}}}
+    "hard": {"sha256":"1333f39b4bb4c5adbc61718778388994e8c4ef6c8646759eaa85935f8309a5a9","extents_xyz":{"back":[40.7683,8.0,73.0],"1":[25.7842,59.0,14.5],"2":[24.6696,41.0,10.5],"3":[33.0643,9.0,14.6947],"3b":[33.0643,8.0,14.6947],"4":[29.4724,8.0,28.6455],"5":[23.4611,8.0,33.2337],"5b":[23.4612,9.0,33.2338],"6":[21.3757,8.0,17.5542]},"pin_diameters":{"1":[3.0,2.7],"2":[3.0],"3":[2.8],"3b":[3.0],"4":[3.0],"5":[3.0],"5b":[2.8],"6":[3.0]},"mounts":{"1":{"centres":[[-5.8921,-22.5],[-5.8921,22.5]],"size":[8.0,10.0],"pitch":45.0},"2":{"centres":[[-8.8348,-13.8636],[-8.8348,13.8636]],"size":[6.5,6.5],"pitch":27.7273},"back":{"centres":[[-21.8921,6.5],[-21.8921,51.5]],"size":[4.6,4.6],"pitch":45.0}}}
+  centres_xz:
+    "AB": [[-15.2842,0.0],[3.5,0.0]]
+    "FG": [[-17.6696,0.0],[-0.0,0.0]]
+    "EF": [[-15.8853,8.3276],[10.179,15.9914]]
+    "BDE": [[0.4815,3.7641],[-7.5881,13.8119],[-21.9909,25.4096]]
+    "CDG": [[-21.6262,43.5],[-27.9264,35.6827],[-38.0874,17.2662]]
+    "AC": [[-15.7737,-7.3066],[-1.3979,3.2478]]
+  reference_core:
+    "AB": 18.7842
+    "FG": 17.6696
+    "EF": 27.1677
+    "BD": 12.8871
+    "DE": 18.4918
+    "turn4": 12.3889
+    "CD": 10.04
+    "DG": 21.0337
+    "turn5": 9.9796
+    "AC": 17.8342
+  profiles_xz:
+    "3": [[-7.035,4.802],[-15.959,4.828],[-16.566,4.894],[-17.208,5.087],[-17.853,5.433],[-18.369,5.862],[-18.794,6.381],[-19.112,6.972],[-19.311,7.612],[-19.385,8.279],[-19.33,8.948],[-19.126,9.651],[-18.673,10.444],[-18.078,11.056],[-17.353,11.505],[-16.481,11.777],[-15.873,11.828],[-7.325,11.797],[-6.697,11.856],[-6.086,12.012],[8.649,19.139],[9.337,19.389],[10.367,19.486],[11.438,19.257],[12.385,18.708],[13.117,17.893],[13.426,17.298],[13.616,16.654],[13.679,15.986],[13.601,15.259],[13.399,14.619],[13.043,13.98],[12.607,13.47],[12.081,13.053],[-3.1,5.664],[-4.933,5.072],[-5.882,4.899]]
+    "4": [[-19.53,27.898],[-19.153,27.458],[-18.868,26.989],[-15.834,20.735],[-15.405,20.106],[-14.865,19.569],[-14.171,19.112],[-13.464,18.827],[-6.422,17.112],[-5.613,16.702],[-4.898,16.051],[3.21,5.956],[3.606,5.34],[3.815,4.832],[3.949,4.237],[3.981,3.689],[3.915,3.082],[3.744,2.497],[3.506,2.002],[3.154,1.504],[2.72,1.074],[1.78,0.514],[0.773,0.276],[-0.32,0.357],[-1.333,0.771],[-1.779,1.092],[-2.209,1.525],[-8.857,9.802],[-9.426,10.347],[-9.937,10.671],[-10.497,10.902],[-15.479,12.113],[-17.018,12.672],[-17.988,13.174],[-19.046,13.884],[-19.878,14.591],[-20.75,15.519],[-21.404,16.394],[-21.963,17.333],[-25.167,23.94],[-25.44,24.812],[-25.477,25.725],[-25.255,26.674],[-24.78,27.524],[-24.089,28.211],[-23.178,28.702],[-22.224,28.902],[-21.253,28.831],[-20.338,28.495]]
+    "5": [[-26.699,26.667],[-26.906,30.589],[-26.757,31.37],[-26.436,32.098],[-26.042,32.643],[-25.201,33.486],[-18.863,41.352],[-18.532,41.864],[-18.295,42.426],[-18.151,43.082],[-18.14,43.813],[-18.264,44.473],[-18.511,45.096],[-18.873,45.661],[-19.336,46.147],[-19.936,46.565],[-20.552,46.831],[-21.451,46.996],[-22.421,46.908],[-23.277,46.586],[-24.019,46.054],[-30.449,38.13],[-31.577,36.94],[-32.318,35.902],[-32.849,34.946],[-33.213,34.11],[-33.553,33.07],[-33.782,32.001],[-33.914,30.185],[-33.715,27.14],[-33.789,26.514],[-33.986,25.841],[-34.411,25.036],[-34.957,24.396],[-40.361,19.927],[-41.072,19.095],[-41.321,18.605],[-41.504,18.023],[-41.571,16.93],[-41.297,15.87],[-41.039,15.385],[-40.668,14.901],[-39.863,14.25],[-38.845,13.849],[-37.812,13.777],[-36.748,14.033],[-35.908,14.527],[-30.095,19.339],[-29.321,20.127],[-28.529,21.144],[-27.953,22.087],[-27.411,23.256],[-27.017,24.483],[-26.801,25.567]]
+    "6": [[-16.983,-10.591],[-16.183,-10.783],[-15.391,-10.786],[-14.618,-10.61],[-13.904,-10.265],[0.911,0.618],[1.371,1.107],[1.729,1.674],[1.971,2.3],[2.095,3.021],[2.074,3.692],[1.925,4.346],[1.655,4.96],[1.232,5.557],[0.791,5.979],[0.284,6.317],[-0.275,6.563],[-0.807,6.698],[-1.415,6.748],[-1.963,6.702],[-2.554,6.551],[-3.056,6.33],[-18.083,-4.677],[-18.651,-5.313],[-19.069,-6.126],[-19.262,-7.019],[-19.217,-7.931],[-18.938,-8.801],[-18.444,-9.57],[-17.767,-10.184]]
+  # End measurements

@@ -39,7 +39,11 @@ def create_generic(**kwargs):
         #create it
         os.makedirs(directory_source)
     directories = os.listdir(directory_source)
-    for directory  in directories:
+    only_part = kwargs.pop("only_part", None)
+    selected = kwargs.get("filter") or ""
+    for directory in directories:
+        if selected not in directory or (only_part and directory != only_part):
+            continue
         directory_full = f"{directory_source}/{directory}"
         filenames = os.listdir(f"{directory_full}")
         for filename in filenames:

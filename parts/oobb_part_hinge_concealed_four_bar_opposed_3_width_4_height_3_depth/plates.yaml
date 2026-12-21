@@ -1,0 +1,18 @@
+plate_3dpr_contents:
+  arm_AF: 1
+  arm_BG: 1
+  back_AB: 1
+  door_FG: 1
+origins_mm:
+  back_AB:
+  - 28.0
+  - 35.5
+  door_FG:
+  - 76.5
+  - 35.5
+  arm_AF:
+  - 9.5
+  - 74.5
+  arm_BG:
+  - 50.04087870784082
+  - 74.5

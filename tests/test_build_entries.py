@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 PROJECT = Path(__file__).resolve().parents[1]
 BACKENDS = (
@@ -26,12 +26,27 @@ def run_entry(filename, **kwargs):
         return SimpleNamespace(main=lambda **options: calls.append((name, options)))
     modules = {name: record(name) for name in BACKENDS}
     modules["working"] = load("working.py")
+    for name in ("working_hinge", "working_lifestyle", "action_generate_readmes",
+                 "helper._framework.documentation"):
+        modules[name] = MagicMock()
     with patch.dict(sys.modules, modules):
         load(filename).main(**kwargs)
+        if filename == "action_make_all.py":
+            selected = kwargs.get("filter", "oobb_part_hinge_")
+            render = kwargs.get("render_blender", True)
+            modules["working_hinge"].main.assert_called_once_with(filter=selected, render=render)
+            if render:
+                modules["working_lifestyle"].main.assert_called_once_with(filter=selected)
+            else:
+                modules["working_lifestyle"].main.assert_not_called()
+            modules["action_generate_readmes"].generate.assert_called_once()
     return calls
 
 
 class BuildEntryTests(unittest.TestCase):
+    def test_skip_installation_render_for_mesh_only_build(self):
+        run_entry("action_make_all.py", render_blender=False, filter="concealed_six_bar")
+
     def test_make_all_runs_both_backends_after_population(self):
         calls = run_entry("action_make_all.py")
         self.assertEqual([name for name, _ in calls], list(BACKENDS))

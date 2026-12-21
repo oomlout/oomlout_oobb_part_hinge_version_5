@@ -1,0 +1,163 @@
+taxonomy_1: oobb
+taxonomy_2: part
+taxonomy_3: hinge
+taxonomy_4: concealed_four_bar_opposed
+taxonomy_5: 3_width
+taxonomy_6: 4_height
+taxonomy_7: 3_depth
+width: 3
+height: 4
+depth: 3
+title: FoldFlat 90 · Opposed four-bar hinge
+variant: Two facing 3×4 plates and two separate links. The fixed screws go back into the backing and the moving screws go forward into the door. Prototype for fit testing.
+oobb_type: hinge
+run_scad: true
+run_solidcraft: false
+hinge:
+  credit:
+    creator: Cuplcompg
+    profile: https://www.printables.com/@Cuplcompg
+    project: ClearSwing 90 – Concealed Multi-Link Hinge
+    page: https://www.printables.com/model/1908262-clearswing-90-concealed-multi-link-hinge
+    guide_author: ClearSwing 3D
+    attribution_evidence: >
+      The supplied assembly guide credits ClearSwing 3D in its PDF metadata.
+      The Printables listing indexed at https://www.3dfinder.io/model/printables/1908262-clearswing-90-concealed-multi-link-hinge
+      identifies Cuplcompg. Obtain the original guide and files on Printables.
+    relation: >
+      ClearSwing 90 inspired the original six-bar project in this collection.
+      FoldFlat uses a separate four-bar mechanism with opposing mounting plates.
+      Its dimensions do not come from the ClearSwing files.
+  catalogue:
+    label: FoldFlat 90
+    lab: fold_flat_lab.html
+    fit: For backing directly behind the door. The plates face each other across a 25 mm closed depth. A 1.25 mm side gap leaves just 0.28 mm during opening.
+    printing: No pause needed. Fit the four pivot nuts through the open forks after printing.
+  installation:
+    title: FoldFlat 90
+    angle: 72
+    backing_depth: 18
+    target: [21, 28, -6]
+    eye: [-1, 0.72, 0.58]
+    field: 153
+    note: An open 12 mm panel in front of a fixed birch backing. Dimensions in mm and angle in degrees. Illustrative installation only.
+  mechanism: opposed_four_bar
+  concept: concepts/fold_flat_90.svg
+  reference: https://patents.google.com/patent/JP2004161076A/en
+  evidence: >
+    The approved FoldFlat 90 side-view study defines the four pivot centres and nominal
+    plate limits. The general four-bar hood hinge reference illustrates a similar
+    two-link topology. Dimensions here were developed for OOBB independently.
+  initial_angle: 45
+  layout:
+    pitch: 15
+    trim: 1
+    plateRadius: 7
+    edgeRadius: 1.5
+    faceGap: 25
+    slideInset: 2.5
+    slideWidth: 41
+    A: [5, 15.5]
+    B: [20, 8]
+    F: [32.5, -8]
+    G: [39.5, -14]
+    limit: 90
+    closedStop: [9, 14]
+    openStop: [35, 39]
+    stopOverlap: 0.3
+    doorWidth: 360
+    doorDepth: 12
+    overhang: 4
+    reveal: 1.25
+    mounting: [[-7.5, -22.5], [7.5, -22.5], [-7.5, 22.5], [7.5, 22.5]]
+  coordinates: >
+    All lengths in mm and angles in degrees. Look down the pivot axes. X runs along
+    the 44 mm backing plate, Y points towards the door and Z along the 59 mm height.
+    A and B are measured from the left edge of the backing at its mating surface.
+    F and G are local to the moving surface with origin at (0,25) when closed.
+    The moving plate spans X=2.5 to 43.5 when closed. Grid centres on each face
+    are U=-15,0,15 and V=-22.5,-7.5,7.5,22.5 relative to the plate centre.
+    M3 candidates use the intermediate 7.5 mm lattice. Omit roots and stop lands.
+    Exact populated holes are recorded in fit_check.json. Stops are tangent to
+    the AF link at A when closed and F when open, over the given local X ranges. Extend each stop 0.3 mm into the fork cheeks
+    for a solid union. Flush abutment altered a corner in the mesh conversion.
+  fabrication:
+    print_spacing_mm: 6
+    scad_facets: 72
+    explode_mm: 18
+    overhang: true
+    overhang_step_mm: 0.3
+    dimensions:
+      head: 7.2
+      headDepth: 1.9
+      headMetal: 5.8
+      headMetalDepth: 1.7
+      socketAF: 2
+      socketDepth: 1.2
+      screwLength: 12
+      pin: 3
+      small: 3.6
+      bore: 6.5
+      nutAF: 5.5
+      nutHeight: 2.4
+      trapAF: 6
+      trapHeight: 2.8
+      nutAngle: 30
+      cornerAF: 10
+      cornerDepth: 5
+      cornerBore: 6
+      cornerCylinder: 15
+      toolDepth: 15
+      web: 0.8
+      lugR: 4.3
+      armR: 3.5
+      lane: 6
+      layer: 4.2
+      slot: 4.6
+      ear: 5.8
+      guide: 3
+    print_notes: >
+      PETG proposed at 0.2 mm layers. Print the mounting faces down and arms flat as
+      supplied. Review support under the horizontal bores, hex recesses and seats.
+      Clear the 4.6 mm slots before assembly. There is no mid-print nut insertion.
+    fasteners: >
+      Four M3×12 countersunk pivot screws including head and four M3 nuts (5.5 mm
+      across flats, 2.4 mm thick). OOBB Ø3.6 running holes and 6 mm AF by 2.8 mm
+      inside nut recesses with overhang relief. Pivot heads face out on opposite
+      sides. Use the exposed M3 countersinks to mount both plates from the inside.
+      The assembly shows four more M3×12 per plate at U=±7.5, V=±22.5 mm with
+      9 mm nominal penetration. Choose length and thread for the actual substrate.
+      The M6 corner nuts in the clearance view are an alternative to adjacent M3 screws.
+    assembly: >
+      Mount the two plates separately with the forks facing one another. Seat each
+      M3 nut from the open side of its fork. Hold with a dab of removable putty if
+      needed. Put the longer link between A and F and the shorter between B and G.
+      Insert each screw from its outer countersink through the captive nut, the
+      link and into the thin guide. Tighten against the thick ear only. Check that
+      the door moves freely between stops without forcing the links.
+    fit_notes: >
+      Nominal 0.4 mm total axial and 0.6 mm diametral running clearance. The
+      12 mm screw reaches 1.6 mm into the guide. The two arms run on opposite
+      sides of the centre plane. Mounting choices near a lug may compete for
+      head space. Fit the mounting screws before joining the plates.
+  results: >
+    The 44 × 59 mm backing has 10 M6 and 15 countersunk M3 positions. The
+    41 × 59 mm moving plate has 10 M6 and 17 countersunk M3 positions. Both
+    use R7 corners, a 1.5 mm exposed edge round and square mating edges.
+    Local U runs right. Looking down on the print bed, local V runs up.
+    The fixed plate mounts with increasing V towards negative assembly Z.
+    AF centres are 27.54088 mm apart and BG centres are 19.72942 mm apart.
+    The link centres are 6 mm either side of the axial midplane, with 4.2 mm
+    arms in 4.6 mm slots. Each fork has a 5.8 mm locking ear and a 3 mm guide.
+    The 30° nut orientation puts a flat toward the narrow outer wall at G.
+    The 181-pose STL sweep places moving plastic between X=0.969 and 43.550 mm,
+    with 0.9 mm axial separation from the Ø15 corner cylinders. Independent
+    0.01 degree panel sampling gives 0.280 mm minimum at about 8.6 degrees
+    on the hinge side. A 1.75 mm side gap would raise it to 0.780 mm.
+  assumptions: >
+    A 360 × 12 mm door overhangs the fixed plate by 4 mm at the hinge edge.
+    The example has 1.25 mm free on either side. The 25 mm separation is measured
+    between the two mounting surfaces with 19 mm clear between plate faces.
+    Ø15 tool cylinders extend 15 mm inwards from each face. The opposite plate
+    limits driver access. No load rating. Print accuracy, stiffness, wear, stop
+    strength, hardware fit and installation tolerances need physical validation.

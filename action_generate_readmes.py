@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parent
 START = "<!-- oomp:readme:start -->"
 END = "<!-- oomp:readme:end -->"
 NOTICE = "AI-generated reference, made primarily for reuse with AI tools. Check the details against the physical part."
+ORIGIN = ("> This is an entirely AI-generated coding project. The source code is largely unreadable by humans, "
+          "but usable generated files are included. It is published so others can use their own AI tools "
+          "to understand, modify and regenerate the design.")
 
 
 def update(path, body):
@@ -35,6 +38,53 @@ def plain(value):
     return escape(" ".join(str(value).split())).replace("[", "&#91;").replace("]", "&#93;")
 
 
+def inspiration(hinge):
+    c = hinge["credit"]
+    return (f"**Inspiration** · [{c['project']}]({c['page']}) by {c['creator']} "
+            f"on Printables. The original assembly guide "
+            f"credits {c['guide_author']}. {plain(c['relation'])}")
+
+
+def catalogue(root, designs):
+    from presentation.scripts.working_image_main import SOURCE, main_image_markdown
+
+    designs.sort(key=lambda item: item[1].get("mechanism") == "opposed_four_bar")
+    primary, hinge = designs[0]
+    sections = [inspiration(hinge)]
+    if (primary/"clearswing.svg").exists():
+        p = primary.relative_to(root).as_posix()
+        sections.append(f"Compare the [ClearSwing motion]({p}/clearswing.svg) with "
+                        f"[the OOBB six-bar]({p}/oobb.svg) or inspect the [measured pivots]({p}/measured_centres.csv).")
+    photo = (root/SOURCE).is_file()
+    src = SOURCE if photo else primary.relative_to(root)/"installed.jpg"
+    alt = "Workshop photo" if photo else f"Blender render of the {hinge['catalogue']['label']} on an open door"
+    hero = main_image_markdown(root=root, source=src, alt=alt)
+    if hero:
+        sections.append(hero)
+    if (root/"presentation/hinges.blend").is_file():
+        sections.append("[Editable Blender scenes](presentation/hinges.blend) · "
+                        "The installed views are renders of the printable parts and modelled hardware.")
+    sections.extend([ORIGIN, "## Choose a hinge"])
+    rows = ["| Installed view | Mounting and clearance | Files |", "| --- | --- | --- |"]
+    kits = []
+    for folder, design in designs:
+        detail = design["catalogue"]
+        rel = folder.relative_to(root).as_posix()+"/"
+        label = plain(detail["label"])
+        thumb = "installed.jpg" if (folder/"installed.jpg").exists() else "assembly.png"
+        image = f'[<img src="{rel}{thumb}" width="200" alt="{label}">]({rel})' if (folder/thumb).exists() else ""
+        files = links(root, [("Offline lab", detail["lab"]), ("Motion", rel+"oobb.svg"),
+                             ("OpenSCAD", rel+"animation.scad"), ("Assembly", rel+"README.md")])
+        rows.append(f"| {image} | **[{label}]({rel})** · {plain(detail['fit'])} | {files} |")
+        downloads = links(root, [("3MF", rel+"working.3mf"), ("STL", rel+"3dpr.stl"),
+                                 ("Bed layout", rel+"plates.yaml")])
+        kits.append(f"- **[{label}]({rel})** · {downloads}<br>{plain(detail['printing'])}")
+    sections.extend(["\n".join(rows), "## 3D Print",
+                     "Each 3MF contains an unsliced set of meshes. **Add the six-bar pause manually in your slicer.**",
+                     "\n".join(kits)])
+    return sections
+
+
 def part_pages(folder, source, data):
     title = plain(data.get("title") or data.get("name_proper") or folder.name.replace("_", " ").capitalize())
     norm = folder/"oomp_normalized"
@@ -43,7 +93,7 @@ def part_pages(folder, source, data):
     cad = prefix+"oomp/"
     hero = next((p for p in (pres+"contact_sheet.png", pres+"images/pcb_studio.png",
                               pres+"images/pcb_3d_populated.png", pres+"images/pcb_isometric.png",
-                              "true.png", "3dpr.png", "working.png") if (folder/p).is_file()), None)
+                              "true.png", "3dpr.png", "working.png", "assembly.png", "oobb.svg") if (folder/p).is_file()), None)
     human = [f"# {title}", NOTICE, "[AI notes](README_AI.md) · [Project overview](../../README.md)"]
     tech = [f"# {title} · AI notes", f"Part ID `{folder.name}`",
             "[Part overview](README.md) · [Project workflow](../../README_AI.md)"]
@@ -58,11 +108,94 @@ def part_pages(folder, source, data):
     if source.is_file() and marker.exists() and marker.read_text().strip() != sha256(source.read_bytes()).hexdigest():
         human.append("**The source changed after generation. Rebuild before using these files.**")
         tech.append("The source hash differs from the build record. Regenerate before relying on the outputs.")
-    if data.get("variant"):
+    if data.get("variant") and "hinge" not in data:
         human.append(plain(data["variant"]))
+    if "hinge" in data:
+        hinge = data["hinge"]
+        hardware = hinge["fabrication"]
+        record = yaml.safe_load((folder/"working.yaml").read_bytes())
+        pieces = record["hinge_pieces"]
+        title = plain(hinge["catalogue"]["label"])
+        human[:3] = [f"# {title}", plain(data["variant"]), inspiration(hinge)]
+        tech[0] = f"# {title} · AI notes"
+        tech.extend(["## Design credit", inspiration(hinge),
+                     "See `hinge.credit.attribution_evidence` in the source definition for the credit check."])
+        hero = "installed.jpg" if (folder/"installed.jpg").exists() else hero
+        if hero:
+            human.append(f"[![Blender render of {title}]({hero})]({hero})")
+        shot = hinge["installation"]
+        human.extend([plain(hinge["catalogue"]["fit"]), ORIGIN, "AI-generated CAD images and instructions. Errors possible.",
+                      "[Project overview](../../README.md) · [Blender scenes](../../presentation/hinges.blend) · "
+                      "[AI notes](README_AI.md)", "## 3D Print"])
+        tech.extend(["## Installation render", f"Open **{shot['title']}** at {shot['angle']}° in the "
+                     f"[Blender file](../../presentation/hinges.blend). {plain(shot['note'])}",
+                     "Run `python working_lifestyle.py` after generating the meshes. "
+                     "Then run `python action_generate_readmes.py`."])
+        human.append(links(folder, [("Offline configurator", "hinge.html"),
+                                    ("Print set · 3MF", "working.3mf"),
+                                    ("Print set · STL", "3dpr.stl"),
+                                    ("Print layout · SCAD", "3dpr.scad"),
+                                    ("Bed positions", "plates.yaml"),
+                                    ("Assembly view", "assembly.png"),
+                                    ("Assembled", "assembled.scad"),
+                                    ("Exploded", "exploded.scad"),
+                                    ("Animate", "animation.scad"),
+                                    ("Interference test", "test.scad"),
+                                    ("Corner access", "clearance.scad"),
+                                    ("Assembly · GLB", "assembly.glb"),
+                                    ("Pivot sections", "pivots.svg"),
+                                    ("Reference motion", "clearswing.svg"),
+                                    ("OOBB motion", "oobb.svg"), ("Plate outlines", "plates.svg"),
+                                    ("Measured centres", "measured_centres.csv")]))
+        opposed = hinge.get("mechanism") == "opposed_four_bar"
+        if not opposed:
+            human.append("**Set the slicer pause before printing the lower arms.**")
+        rows = ["| View | Piece | File name in this folder |", "| --- | --- | --- |"]
+        for piece in sorted(pieces, key=lambda item: item["index"]):
+            role = piece["role"]
+            name = role.replace("_", " ")
+            image = f'<img src="{role}.png" alt="{name}" width="84">' if (folder/(role+".png")).exists() else ""
+            rows.append(f"| {image} | {piece['index']}. {name} | `{role}.stl` |")
+        human.extend([plain(hardware["print_notes"]), "## Parts", "\n".join(rows),
+                      "## Assembly", plain(hardware["fasteners"])])
+        if opposed:
+            human.extend([plain(hardware["assembly"]),
+                          "## Fit", plain(hardware["fit_notes"]), plain(hinge["results"]),
+                          plain(hinge["assumptions"])])
+            tech.extend(["## Opposed four-bar", plain(hinge["evidence"]),
+                         f"[Original motion study](../../{hinge['concept']}) · "
+                         f"[Four-bar reference]({hinge['reference']})",
+                         plain(hinge["coordinates"]), plain(hinge["results"]),plain(hinge["assumptions"]),
+                         links(folder, [("Fit report","fit_check.json")]),
+                         "Run `python action_make_all.py` and `python tests/test_fold.py` from the project root. "
+                         "The SCAD test shows interference in red. The travel stops are checked by driving "
+                         "the geometry one degree beyond each limit."])
+        else:
+            human.extend([
+                          "1. Pair the EF cheeks around E on BDE and F on the door. Pair CDG around "
+                          "C on AC, D on BDE and G on the door. Align the plain M3 bores.\n"
+                          "2. Seat both upper arms on the four integral spacers. Install "
+                          "the four clamp screws into the buried nuts, then the five pivot screws. "
+                          "Tighten the clamps against the printed shoulders. Leave the pivots free to turn.\n"
+                          "3. Seat the remaining nuts in the underside pockets of the upper frame ears. "
+                          "Fit A and B between the ears. Pass each screw through its nut, "
+                          "the moving arm and into the lower guide. Avoid crushing the printed web.\n"
+                          "4. Test the full movement by hand before mounting. Check the M6 corner nuts "
+                          "and driver access. Neighbouring M3 and M6 positions may be alternatives.",
+                          plain(hardware["fit_notes"])])
+            tech.extend(["## Motion study",
+                         plain(hardware["joints"]),
+                         plain(hinge["evidence"]), plain(hinge["design_notes"]), plain(hinge["assumptions"]),
+                         "## Prototype", plain(hardware["process"]), plain(hardware["plates"]),
+                         plain(hardware["fit_notes"]), links(folder, [("Fit report", "fit_check.json")]),
+                         f"[Countersunk screw data]({hardware['sources']['screw']}) · "
+                         f"[Hex nut data]({hardware['sources']['nut']})",
+                         "Use `python action_make_all.py` for the full build. After changes to the setup, run "
+                         "`python tests/test_hinge.py` at the repository root. "
+                         "Run `python hinge/measure.py` to compare against the local 3MF archives."])
     if (norm/"oomp/interface.step").is_file():
         human.append("This model shows the board outline and headers only. Verify the mounting pattern and pinout on a sample before use.")
-    if hero:
+    if hero and "hinge" not in data:
         human.append(f"[![AI-generated view of {title}]({hero})]({hero})")
     for group in (
         [("Print A4", pres+"board_reference.pdf"), ("Full reference", pres+"contact_sheet.pdf"),
@@ -73,7 +206,8 @@ def part_pages(folder, source, data):
          ("Schematic", cad+"working.kicad_sch"), ("Package notes", prefix+"README.md")],
         [("STEP", "true.step"), ("STL", "3dpr.stl"), ("OpenSCAD", "3dpr.scad"), ("Drawing", "working.svg")],
     ):
-        human.append(links(folder, group))
+        if "hinge" not in data:
+            human.append(links(folder, group))
     if norm.is_dir():
         tech.extend(["## Source and build",
                      links(folder, [("Manifest", prefix+"original/source_manifest.yaml"),
@@ -115,6 +249,7 @@ def part_pages(folder, source, data):
 
 def generate(root=ROOT, only=None):
     entries = []
+    designs = []
     for path in sorted((root/"parts").glob("*/working.yaml")):
         folder = path.parent
         source = root/"config/part_details"/folder.name/"working.yaml"
@@ -127,13 +262,18 @@ def generate(root=ROOT, only=None):
             title = plain(data.get("title") or folder.name.replace("_"," "))
             hero = "oomp_normalized/presentation/contact_sheet.png"
         if (folder/"README.md").is_file():
-            entries.append((folder, title, hero))
+            if "hinge" in data:
+                designs.append((folder, data["hinge"]))
+            else:
+                entries.append((folder, title, hero))
     landing = root/"README.md"
     if landing.is_file() and START in landing.read_text(encoding="utf-8"):
-        overview = []
+        overview = catalogue(root, designs) if designs else []
         for folder, title, hero in entries:
             rel = "parts/"+quote(folder.name)+"/"
             line = f"[{title}]({rel}README.md)"
+            if (folder/"hinge.html").is_file():
+                line += f" · [Offline configurator]({rel}hinge.html)"
             if (folder/"oomp_normalized/presentation/board_reference.pdf").is_file():
                 line += f" · [Print A4]({rel}oomp_normalized/presentation/board_reference.pdf)"
             overview.append(line)

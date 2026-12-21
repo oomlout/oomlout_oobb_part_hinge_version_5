@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hinge lab · OOBB</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162b2c;--sub:#617172;--line:#dce2df;--a:#007c80;--soft:#e4f5f3;--paper:#f4f6f4}
+body{margin:0;background:var(--paper);font:14px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+header,nav,.row,.flex,button,.checks,label,summary{display:flex;align-items:center}
+.row,header,summary{justify-content:space-between}
+header{padding:0 3.5%;height:75px;background:white;border-bottom:1px solid var(--line)}
+h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:-.65px}h2{font-size:18px;letter-spacing:-.45px}
+.brand{gap:12px}.brand strong{letter-spacing:1px;font-size:17px;font-weight:850}.brand i{width:1px;height:22px;background:var(--line);margin:0 6px}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer;border:1px solid var(--line);background:white;border-radius:8px;font-weight:600}
+button{justify-content:center;gap:7px;min-height:35px;padding:7px 12px;font-size:13px;white-space:nowrap}
+button:hover,summary:hover,.plain:hover{background:#f0f5f4;color:var(--a)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #009b9c;outline-offset:2px}
+button svg,.icon{width:17px;height:17px;flex:none}
+.primary{background:var(--ink);border-color:transparent;color:white}.primary:hover{background:#264848;color:white}
+.plain{border:0;background:none;color:var(--sub);padding:6px 8px}
+nav{gap:9px}.menu{position:relative}
+#menu{position:absolute;z-index:8;right:0;top:43px;width:202px;border:1px solid var(--line);background:white;padding:5px;border-radius:10px;box-shadow:0 7px 22px #162b2c1c}
+#menu button{width:100%;justify-content:start;border:0}
+main{width:min(93%,1520px);margin:24px auto;display:grid;grid-template-columns:minmax(0,1fr) clamp(335px,29vw,404px);gap:20px;align-items:start}
+.card{background:white;border:1px solid #d8dfdc;border-radius:16px;box-shadow:0 2px 4px #1c353505;overflow:hidden}
+.stage{position:relative;isolation:isolate;background:#fcfdfb;min-height:440px;height:clamp(440px,calc(100vh - 348px),820px);overflow:hidden}
+#picture{position:absolute;inset:34px 20px 36px;touch-action:pan-y}
+#picture>svg{width:100%;height:100%;display:block;overflow:visible}
+#picture.no-labels .letters,#picture.no-path .trail{display:none}
+#picture [data-link].lit{filter:drop-shadow(0 0 .65px #fec601) drop-shadow(0 0 .25px #fec601)}
+#picture.show-clamps .clamp{fill:#ffdf71}
+#picture.show-clamps .clamp.lit{fill:#ffb623;stroke:#613c00;stroke-width:.6}
+#grid{position:absolute;inset:0;background-image:radial-gradient(#c3d1cc .85px,transparent .95px);background-position:center}
+.tools,.options{position:absolute;left:18px;right:18px;pointer-events:none}
+.tools{top:17px}.options{bottom:16px}
+.tools>*,.options>*{pointer-events:auto}
+.segment,.zoom{display:flex;border:1px solid var(--line);padding:3px;border-radius:10px;background:white;box-shadow:0 1px 2px #142e2d06}
+.segment button,.zoom button,.tabs button{border:0;color:var(--sub);font-size:13px;min-height:30px;padding:5px 11px;border-radius:6px}
+.segment [aria-pressed=true]{background:var(--soft);color:#00676b}
+.zoom button{padding:5px 7px}.zoom span{width:1px;background:var(--line);margin:5px 3px}
+#scale{font:11px Consolas,monospace;text-align:center;color:var(--sub);white-space:nowrap}
+#scale:after{content:"";display:block;border:1px solid #536866;border-top:0;height:5px;margin-top:3px}
+.checks{gap:14px;background:#fcfdfbec;padding:4px;border-radius:5px;font-size:12px;color:#475959;font-weight:550}
+label{cursor:pointer;gap:5px}
+input[type=checkbox]{margin:0;accent-color:var(--a);width:14px;height:14px}
+#plateNote{background:white;font-size:12px;color:var(--sub);padding:6px}
+#playbar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;border-top:1px solid var(--line);padding:18px 22px}
+#play{border:0;background:var(--a);color:white;height:45px;width:45px;border-radius:50%;padding:0}
+#play:hover{background:#00676b}#play svg{width:21px;height:21px}
+#angle{width:84px;font-size:27px;font-weight:650;letter-spacing:-1px;text-align:right}
+#scrub{appearance:none;width:100%;height:5px;border-radius:6px;margin:10px 0;display:block;cursor:pointer;background:linear-gradient(to right,var(--a) var(--fill),#dae3e0 var(--fill))}
+#scrub::-webkit-slider-thumb{appearance:none;border:3px solid white;background:var(--a);box-shadow:0 0 0 1px #007c80,0 1px 4px #00252340;width:16px;height:16px;border-radius:50%}
+.ticks button{font-size:11px;min-height:18px;padding:0 3px;margin:0 -3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:18px 0;border-top:1px solid var(--line)}
+.stats:has(>div:nth-child(4)){grid-template-columns:1.45fr 1fr 1fr 1fr}
+.stats:has(>div:nth-child(4)) div{padding:0 12px}
+@media(max-width:1080px){.stats:has(>div:nth-child(4)){grid-template-columns:1.2fr 1fr;row-gap:12px}.stats:has(>div:nth-child(4)) div:nth-child(even){border:0}}
+.stats div{padding:0 22px;border-right:1px solid var(--line)}.stats div:last-child{border:0}
+small,.sub{color:var(--sub);font-size:12px}small{font-weight:550;display:block;margin-bottom:3px}
+.stats b{font-size:19px;font-weight:620;letter-spacing:-.5px}
+.stats em{font-weight:500;font-style:normal;color:var(--sub);font-size:13px}
+aside{padding:16px 20px 20px}
+#preset{width:100%;background:#f7f9f8;height:43px;margin:13px 0 12px;padding:0 10px}
+#sourceInfo{font-size:12.5px;color:var(--sub);line-height:1.55;min-height:40px}
+.tabs{display:flex;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);gap:4px;margin-top:10px}
+.tabs button{border-radius:0;min-height:42px;padding:0 2px;border-bottom:2px solid transparent}
+.tabs [aria-pressed=true]{color:var(--a);border-bottom-color:var(--a)}
+.group{font-size:11px;text-transform:uppercase;letter-spacing:1.05px;font-weight:700;color:var(--sub);margin:18px 0 8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
+.field{display:flex;align-items:center;gap:6px;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:0 9px;height:41px}
+.field:focus-within{border-color:var(--a);box-shadow:0 0 0 2px var(--soft)}
+.field label{font-size:12px;font-weight:600;color:#425454}
+.field input{width:68px;min-width:0;flex:1;background:none;text-align:right;border:0;font-size:14px;font-weight:600;padding:5px 0;outline:none;font-variant-numeric:tabular-nums}
+.field input:invalid{color:#bc512d}.field input:focus-visible{outline:0}
+.field small{margin:0;font-size:11px;font-weight:400}
+.field:has(input:invalid){border-color:#bc512d}
+.chip{width:7px;height:7px;border-radius:50%;background:#303e40}
+.teal{background:#00adb2}.hint{font-size:12px;color:var(--sub);margin-top:14px;line-height:1.55}
+#status{display:flex;align-items:start;gap:9px;padding:12px 13px;margin-top:18px;border-radius:9px;color:#096457;background:#eaf6f0;font-size:12.5px}
+#status.warn{background:#fff2dc;color:#8e4707}#status b{font-size:13px;display:block;margin-bottom:2px}
+details{margin:14px 2px;color:#526563;font-size:12.5px;line-height:1.6}
+summary{font-weight:600;cursor:pointer;justify-content:start;gap:6px;width:fit-content}
+summary::after{content:'+'}details[open] summary::after{content:'−'}details p{max-width:82ch;margin-top:8px}
+a{color:var(--a)}[hidden]{display:none!important}
+#empty{position:absolute;top:45%;left:10%;right:10%;text-align:center;background:#fcfdfb;padding:14px}
+@media(max-width:1020px){main{width:96%;gap:12px}aside{padding:14px}.stats div{padding:0 12px}.stats b{font-size:17px}.stage{height:480px}#picture{inset:56px 8px 46px}}
+@media(max-width:780px){main{grid-template-columns:1fr;width:94%;margin:12px auto}header{height:62px}.brand{gap:7px}.brand i,.brand strong,nav .long{display:none}nav{gap:4px}nav button{padding:6px 9px}h1{font-size:18px}
+.stage{height:clamp(405px,64vh,545px);min-height:0}.tools,.options{left:10px;right:10px}.options{bottom:8px}.tools{top:10px}
+.stats div{padding:0 10px}.stats small{font-size:11px}.stats b{font-size:15px}.stats em{font-size:11px}
+#playbar{padding:12px;gap:12px}#play{width:37px;height:37px}#angle{font-size:21px;width:63px}
+.checks{gap:9px}.stats{padding:12px 0}.segment button,.zoom button{padding:4px 7px}.zoom span{margin:5px 0}
+details{margin:9px 3px}#sourceInfo{min-height:0}.group{margin-top:14px}.pair{gap:8px}#plateNote{font-size:11px}}
+.tabs{gap:12px}.tabs button{font-size:12px}
+details img{display:block;width:100%;margin-top:10px;border-radius:12px}
+@media(max-width:460px){.segment button svg{display:none}.segment button{font-size:12px;padding:4px 6px}.tabs{gap:8px}.zoom button{padding:4px}.checks{gap:5px}}
+</style>
+<header>
+  <div class="brand flex"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+    <path d="M7 27 17 8" stroke="#152b2d" stroke-width="12" stroke-linecap="round"/>
+    <path d="M17 8 29 25" stroke="#00b1b7" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="7" cy="27" r="2.4" fill="white"/><circle cx="17" cy="8" r="2.6" fill="white"/><circle cx="29" cy="25" r="2.5" fill="#152b2d"/>
+  </svg><strong>OOBB</strong><i></i><h1>Hinge lab</h1></div>
+  <nav hidden>
+    <button id="load"><span data-icon="upload"></span>Import<span class="long">JSON</span></button>
+    <input type="file" accept=".json,application/json" id="file" hidden>
+    <div class="menu"><button id="export" class="primary" aria-expanded="false" aria-controls="menu"><span data-icon="save"></span>Export<span data-icon="down"></span></button>
+    <div id="menu" hidden><button id="save">Design JSON</button><button id="movie">Animated SVG</button><button id="pattern">Plate outlines SVG · 1:1</button><button id="csv">Pivot positions CSV</button></div></div>
+  </nav>
+</header>
+<div id="preview" style="max-width:720px;margin:24px auto;padding:0 16px;text-align:center">
+  <p style="margin-bottom:16px">For interactive controls, open this HTML file directly in Edge, Chrome or Firefox with JavaScript enabled.</p>
+  <img alt="OOBB hinge moving through 90 degrees" style="width:100%;max-height:70vh" src="data:image/svg+xml;base64,__PREVIEW__">
+</div>
+<main hidden>
+ <section>
+  <div class="card">
+   <div class="stage">
+    <div id="grid"></div><div id="picture" role="img" aria-label="Top view of the six-bar hinge"></div>
+    <p id="empty" hidden></p>
+    <div class="row tools">
+     <div class="segment"><button id="motion" aria-pressed="true"><span data-icon="motion"></span>Motion</button><button id="plates" aria-pressed="false"><span data-icon="plate"></span>Plates</button><button id="pivots" aria-pressed="false">Pivots</button></div>
+     <div class="zoom"><button id="out" title="Zoom out" aria-label="Zoom out" data-icon="minus"></button><button id="in" title="Zoom in" aria-label="Zoom in" data-icon="plus"></button><span></span><button id="fit" title="Fit to view" aria-label="Fit to view" data-icon="fit"></button></div>
+    </div>
+    <div class="row options"><div id="scale"></div>
+     <div class="checks" id="layers"><label><input id="labels" type="checkbox" checked>Labels</label><label><input id="trail" type="checkbox" checked>Path</label><label><input id="dots" type="checkbox" checked>Grid</label></div>
+     <div id="plateNote" hidden>Shaded band reserved for pivots</div>
+    </div>
+   </div>
+   <div id="playbar">
+    <button id="play" aria-label="Play"></button>
+    <div><input type="range" min="0" max="90" step="0.1" value="45" id="scrub" aria-label="Door opening angle">
+     <div class="row ticks" id="ticks"></div></div>
+    <output id="angle" for="scrub"></output>
+   </div>
+   <div class="stats" id="stats"></div>
+  </div>
+  <details><summary>Printed assembly &amp; hardware</summary>
+   <img alt="OOBB hinge with two three-by-four plates and flush mounting screws at 45°" src="data:image/png;base64,__ASSEMBLY__">
+   <p id="buildNote"></p>
+   <p>Insert the nine captive nuts while printing the two bottom arms. Seat the other two in the underside recesses of the upper frame ears before inserting the links. Confirm free movement by hand. Excess torque can crush the printed seats.</p>
+  </details>
+  <details><summary>Geometry &amp; measurement notes</summary>
+   <p>Looking down the pivot axes, A and B are fixed. AC drives the two bent links BDE and CDG, which share D. EF closes the loop with the door FG. Angles refer to the door. The yellow dot tracks the outer corner at the hinge end.</p>
+   <p id="notes"></p>
+   <p>Door gap is horizontal distance from that corner to the frame plane. The solver samples the sweep every 0.5° or less. It compares same-layer arms and, for OOBB designs, lug outlines. Closed footprint includes both mounting plates. Unlettered screws clamp the two halves of each split arm against the printed spacers. Check tool access, the opposite jamb and printed fits on a prototype.</p>
+   <p>Based on <a id="reference" target="_blank" rel="noopener">ClearSwing 90° on Printables</a> by <span id="creator"></span>. Import a saved JSON to resume editing. CSV coordinates use A as origin, right and down positive, in mm.</p>
+  </details>
+ </section>
+ <aside class="card">
+  <div class="row"><h2>Geometry</h2><button id="reset" class="plain"><span data-icon="reset"></span>Reset</button></div>
+  <select id="preset" aria-label="Geometry preset"></select>
+  <p id="sourceInfo"></p>
+  <div class="tabs" id="tabs"><button>Linkage</button><button>Plates</button><button>Clearance</button><button>Pivots</button><button>Clamps</button></div>
+  <div id="fields"></div>
+  <div id="status" role="status"></div>
+ </aside>
+</main>
+<script>
+const cfg=__INPUT__;
+__LIBRARY__
+__APP__
+</script>
+</html>

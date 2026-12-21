@@ -23,7 +23,16 @@ def make_scad(**kwargs):
         kwargs["oomp_run"] = build_variables["oomp_run"]
     parts = get_parts(kwargs, oomp_mode)
     
-    kwargs["parts"] = parts
+    standard = []
+    for part in parts:
+        if part["oobb_details"].get("oobb_type") == "hinge":
+            if (kwargs.get("filter") or "") in part["id"]:
+                get_hinge(part, generate_stl=kwargs.get("generate_stl", typ == "all"))
+        else:
+            standard.append(part)
+    if not standard:
+        return
+    kwargs["parts"] = standard
 
     scad_help.make_parts(**kwargs)
 
@@ -80,6 +89,11 @@ def get_parts(kwargs, oomp_mode):
 
 
     return parts
+
+def get_hinge(thing, **kwargs):
+    from hinge.scad import build_hinge
+    build_hinge(thing, **kwargs)
+
 
 def get_base(thing, **kwargs):
 

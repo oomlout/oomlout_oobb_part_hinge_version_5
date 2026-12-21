@@ -1,6 +1,7 @@
 """Populate parts and run SCAD, SolidCraft and the existing project actions."""
 
 def main(**kwargs):
+    kwargs.setdefault("filter", "oobb_part_hinge_")
     kwargs["run_oomp_populate"] = True
 
     kwargs["run_oomp"] = True
@@ -24,6 +25,11 @@ def main(**kwargs):
 
     import working
     working.run(**kwargs)
+    import working_hinge
+    working_hinge.main(filter=kwargs["filter"], render=kwargs["render_blender"])
+    if kwargs["render_blender"]:
+        import working_lifestyle
+        working_lifestyle.main(filter=kwargs["filter"])
     from helper._framework.discovery import ROOT
     from helper._framework.documentation import generate_documentation
     generate_documentation(ROOT)
