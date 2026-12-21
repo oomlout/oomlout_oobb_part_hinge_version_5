@@ -30,6 +30,8 @@ def main(**kwargs):
     if kwargs["render_blender"]:
         import working_lifestyle
         working_lifestyle.main(filter=kwargs["filter"])
+        import working_assembly
+        working_assembly.main(filter=kwargs["filter"])
     from helper._framework.discovery import ROOT
     from helper._framework.documentation import generate_documentation
     generate_documentation(ROOT)

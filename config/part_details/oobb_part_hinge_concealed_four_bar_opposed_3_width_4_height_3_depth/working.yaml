@@ -28,6 +28,64 @@ hinge:
       ClearSwing 90 inspired the original six-bar project in this collection.
       FoldFlat uses a separate four-bar mechanism with opposing mounting plates.
       Its dimensions do not come from the ClearSwing files.
+  assembly_book:
+    subtitle: Opposed four-bar / 90 degrees / 3 x 4 OOBB
+    eye: [-1, 0.66, 0.82]
+    notes:
+      - "Print the two plates with their backs flat and print both links flat. No print pause is needed."
+      - "Clear support from the 4.6 mm slots, countersinks and inside nut pockets."
+      - "Use four M3 x 12 countersunk pivot screws and four M3 nuts. Screw length includes the head."
+      - "The mounting faces are 25 mm apart when closed. Allow 19 mm between the plate fronts."
+      - "A 12 mm door with 1.25 mm side gaps has just 0.28 mm minimum clearance near 8.6 degrees."
+      - "Try 1.75 mm side gaps for 0.78 mm nominal clearance. Check the actual door before drilling."
+    steps:
+      - title: Fasten the backing plate
+        action: "Set the wider AB plate against the fixed panel with fork A below B. Drive four flush mounting screws back through the outer-row countersinks."
+        add: [back_AB, mount_AB_*]
+        move: {mount_AB_*: [0, 14, 0]}
+      - title: Fasten the door plate
+        action: "Position the narrower FG plate on the rear of the door with F below G. Drive its four screws forward into the door. Support the door partly open so both pairs of forks face each other."
+        add: [door_FG, mount_FG_*]
+        move: {mount_FG_*: [-13.315, -4.326, 0]}
+      - title: Load the lower nuts
+        action: "From the open side of the lower forks at A and F, slide an M3 nut into each slot. Press both nuts down into the recesses in the thick ears."
+        add: [captive_A, captive_F]
+        move: {captive_A: [0, 7, 3.6], captive_F: [-6.657, -2.163, 3.6]}
+        eye: [-1, 0.66, 1.18]
+      - title: Fit the long link
+        action: "Slide the longer AF link between the lower ears. Align its holes with the seated nuts at A and F. Keep the panel supported."
+        add: [arm_AF]
+        move: {arm_AF: [-8, 4, 0]}
+      - title: Secure AF from below
+        action: "Look from underneath. Feed two M3 x 12 screws upwards through the countersinks and nuts, through AF and into the thin guides. Seat the heads without pinching the link."
+        add: [screw_A, screw_F]
+        move: {screw_*: [0, 0, -14]}
+        eye: [-1, 0.66, -0.93]
+      - title: Load the upper nuts
+        action: "Slide the remaining nuts into forks B and G. Press them upwards into the thick ears. Hold them in place with a small dab of removable putty if needed."
+        add: [captive_B, captive_G]
+        move: {captive_B: [-5, 4.5, -3.6], captive_G: [-5.5, 0, -3.6]}
+        eye: [-1, 0.75, -0.28]
+      - title: Fit the short link
+        action: "Slide the shorter BG link into the upper forks. Adjust the supported door until B and G line up without forcing the link."
+        add: [arm_BG]
+        move: {arm_BG: [-8, 4, 0]}
+      - title: Secure BG from above
+        action: "Insert the final two M3 x 12 screws down through B and G. Seat the heads against the thick ears. Move the supported door slowly between the stops and check both side gaps."
+        add: [screw_B, screw_G]
+        move: {screw_*: [0, 0, 14]}
+    hardware:
+      nut:
+        name: M3 hex nut
+        id: hardware_nut_m3
+        md5: 632d2f1cf592d38bafebf6dcced02499
+        bip_39_4_word_underscore: nasty_dog_guess_horse
+        source: oomlout_oomp_version_1_messy
+      short:
+        name: M3 x 12 countersunk hex
+        id: hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
+        md5: 2c6fb230ab08b4e2319686abe673d7e1
+        source: oomp_hardware_screw_version_5
   catalogue:
     label: FoldFlat 90
     lab: fold_flat_lab.html

@@ -1,0 +1,80 @@
+{
+  "pdf_sha256": "5287e67e20377ffb4d57d8f239cacdabcef033caee9f4fca36027b3bbd1c7772",
+  "items": 20,
+  "paper_mm": [
+    297,
+    210
+  ],
+  "parts_summary_page": 3,
+  "pages": [
+    {
+      "kind": "cover",
+      "file": "page_01.png",
+      "links": [
+        "https://github.com/oomlout/oomlout_oobb_part_hinge_version_5",
+        "https://github.com/oomlout/oomlout_oobb_part_hinge_version_5"
+      ]
+    },
+    {
+      "kind": "details",
+      "file": "page_02.png",
+      "links": [
+        "https://www.printables.com/model/1908262-clearswing-90-concealed-multi-link-hinge"
+      ]
+    },
+    {
+      "kind": "parts",
+      "file": "page_03.png",
+      "links": []
+    },
+    {
+      "kind": "instructions",
+      "group": 0,
+      "file": "page_04.png",
+      "links": []
+    },
+    {
+      "kind": "instructions",
+      "group": 1,
+      "file": "page_05.png",
+      "links": []
+    },
+    {
+      "kind": "summary",
+      "number": 9,
+      "file": "page_06.png",
+      "links": []
+    },
+    {
+      "kind": "spacer",
+      "title": "Build notes",
+      "ruling": "lines",
+      "file": "page_07.png",
+      "links": []
+    },
+    {
+      "kind": "back",
+      "file": "page_08.png",
+      "links": []
+    }
+  ],
+  "html_sha256": "be095ec2396be4670a625154fd0f1a4469534c11a250b1e82830302e519635e4",
+  "html_slides": 8,
+  "html_steps": 8,
+  "html_self_contained": true,
+  "html_layout": "a4-landscape-four-step",
+  "html_instruction_page_steps": [
+    [
+      1,
+      2,
+      3,
+      4
+    ],
+    [
+      5,
+      6,
+      7,
+      8
+    ]
+  ]
+}

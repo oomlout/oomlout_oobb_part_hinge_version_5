@@ -31,6 +31,35 @@ def get_opposed_pieces(**kwargs):
     return pieces
 
 
+def define_assembly_card_style(**kwargs):
+    kwargs.setdefault("page_mm", [297, 210])
+    kwargs.setdefault("margin_mm", 6)
+    kwargs.setdefault("gutter_mm", 4)
+    kwargs.setdefault("border_width_pt", 3)
+    kwargs.setdefault("component_border_width_pt", 1.1)
+    kwargs.setdefault("columns", 2)
+    kwargs.setdefault("rows", 2)
+    kwargs.setdefault("font_body_pt", 7)
+    kwargs.setdefault("quantity_pt", 5.8)
+    kwargs.setdefault("font_url_prefix_pt", 4.8)
+    kwargs.setdefault("font_code_pt", 6.4)
+    kwargs.setdefault("explode_factor", 1.35)
+    return kwargs
+
+
+def define_assembly_book(**kwargs):
+    # Keep the sequence, evidence and fit data editable in each part definition.
+    book = deepcopy(kwargs["source"]["hinge"]["assembly_book"])
+    book["style"] = define_assembly_card_style()
+    book["cover_title"] = kwargs["source"]["hinge"]["catalogue"]["label"]
+    book["project_url"] = "https://github.com/oomlout/oomlout_oobb_part_hinge_version_5"
+    book["viewer_start"] = "page-01"
+    book["viewer_layout"] = "a4-landscape-four-step"
+    book["summary_title"] = "Printed pieces"
+    book["hardware_title"] = "Hardware"
+    return book
+
+
 def get_part(**kwargs):
     source = kwargs["source"]
     item_specific = kwargs.get("item_specific", source["taxonomy_4"])
@@ -56,6 +85,7 @@ def get_part(**kwargs):
         "depth": depth,
         "plate_3dpr_contents": {piece["role"]: 1 for piece in pieces},
         "hinge_pieces": pieces,
+        "assembly_book": define_assembly_book(source=source),
     })
     if build_oomp_id(dict(part)) != build_oomp_id(dict(source)):
         raise ValueError("Hinge size and definition taxonomy disagree. Check plate width, height and depth.")

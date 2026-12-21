@@ -45,6 +45,14 @@ def inspiration(hinge):
             f"credits {c['guide_author']}. {plain(c['relation'])}")
 
 
+def guide_links(folder):
+    base = f"parts/{folder.name}/assembly/assembly_instructions"
+    web = "https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/"
+    raw = "https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/"
+    return (f"[Open guide]({web}{base}.html)", f"[Download PDF]({raw}{base}.pdf)",
+            f"[Offline HTML]({raw}{base}.html)")
+
+
 def catalogue(root, designs):
     from presentation.scripts.working_image_main import SOURCE, main_image_markdown
 
@@ -67,6 +75,7 @@ def catalogue(root, designs):
     sections.extend([ORIGIN, "## Choose a hinge"])
     rows = ["| Installed view | Mounting and clearance | Files |", "| --- | --- | --- |"]
     kits = []
+    guides = ["| Hinge and written steps | Browser | Print | Offline |", "| --- | --- | --- | --- |"]
     for folder, design in designs:
         detail = design["catalogue"]
         rel = folder.relative_to(root).as_posix()+"/"
@@ -74,7 +83,11 @@ def catalogue(root, designs):
         thumb = "installed.jpg" if (folder/"installed.jpg").exists() else "assembly.png"
         image = f'[<img src="{rel}{thumb}" width="200" alt="{label}">]({rel})' if (folder/thumb).exists() else ""
         files = links(root, [("Offline lab", detail["lab"]), ("Motion", rel+"oobb.svg"),
-                             ("OpenSCAD", rel+"animation.scad"), ("Assembly", rel+"README.md")])
+                             ("OpenSCAD", rel+"animation.scad")])
+        if (folder/"assembly/assembly_instructions.html").is_file():
+            online, pdf, offline = guide_links(folder)
+            files += f" · {online} · {pdf}"
+            guides.append(f"| [{label}]({rel}) | {online} | {pdf} | {offline} |")
         rows.append(f"| {image} | **[{label}]({rel})** · {plain(detail['fit'])} | {files} |")
         downloads = links(root, [("3MF", rel+"working.3mf"), ("STL", rel+"3dpr.stl"),
                                  ("Bed layout", rel+"plates.yaml")])
@@ -82,6 +95,9 @@ def catalogue(root, designs):
     sections.extend(["\n".join(rows), "## 3D Print",
                      "Each 3MF contains an unsliced set of meshes. **Add the six-bar pause manually in your slicer.**",
                      "\n".join(kits)])
+    if len(guides) > 2:
+        sections.extend(["## Assembly", "Each eight-page guide has a parts list on page 3, followed by four illustrated steps per sheet.",
+                         "\n".join(guides)])
     return sections
 
 
@@ -158,9 +174,24 @@ def part_pages(folder, source, data):
             rows.append(f"| {image} | {piece['index']}. {name} | `{role}.stl` |")
         human.extend([plain(hardware["print_notes"]), "## Parts", "\n".join(rows),
                       "## Assembly", plain(hardware["fasteners"])])
+        if (folder/"assembly/assembly_instructions.html").exists():
+            guide = " · ".join(guide_links(folder))
+            human.insert(human.index("## 3D Print"), guide)
+            human.extend([guide, "Gather the parts on page 3. Use the pictures below alongside the booklet. "
+                          "The small box in each picture shows what to add."])
+            for number, step in enumerate(hinge["assembly_book"]["steps"], 1):
+                panel = f"assembly/cards/step_{number:02d}.png"
+                title = plain(step["title"])
+                human.extend([f"### {number}. {title}", plain(step["action"]),
+                              f'[<img src="{panel}" width="410" alt="Step {number}. {title}">]({panel})'])
+            tech.extend(["## Assembly book", "[Manifest](assembly/assembly_manifest.json) · "
+                         "[Quantities](assembly/parts.csv) · [Page checks](assembly/validation.json) · "
+                         "[Contact sheet](assembly/contact_sheet.png) · [Editable assembly](assembly/render/raw/working.blend)",
+                         "Edit `hinge.assembly_book` in the source definition. Repopulate and run "
+                         "`python working_assembly.py` after the meshes and thumbnails are current. "
+                         "Refresh these pages with `python action_generate_readmes.py`."])
         if opposed:
-            human.extend([plain(hardware["assembly"]),
-                          "## Fit", plain(hardware["fit_notes"]), plain(hinge["results"]),
+            human.extend(["## Fit", plain(hardware["fit_notes"]), plain(hinge["results"]),
                           plain(hinge["assumptions"])])
             tech.extend(["## Opposed four-bar", plain(hinge["evidence"]),
                          f"[Original motion study](../../{hinge['concept']}) · "
@@ -171,18 +202,7 @@ def part_pages(folder, source, data):
                          "The SCAD test shows interference in red. The travel stops are checked by driving "
                          "the geometry one degree beyond each limit."])
         else:
-            human.extend([
-                          "1. Pair the EF cheeks around E on BDE and F on the door. Pair CDG around "
-                          "C on AC, D on BDE and G on the door. Align the plain M3 bores.\n"
-                          "2. Seat both upper arms on the four integral spacers. Install "
-                          "the four clamp screws into the buried nuts, then the five pivot screws. "
-                          "Tighten the clamps against the printed shoulders. Leave the pivots free to turn.\n"
-                          "3. Seat the remaining nuts in the underside pockets of the upper frame ears. "
-                          "Fit A and B between the ears. Pass each screw through its nut, "
-                          "the moving arm and into the lower guide. Avoid crushing the printed web.\n"
-                          "4. Test the full movement by hand before mounting. Check the M6 corner nuts "
-                          "and driver access. Neighbouring M3 and M6 positions may be alternatives.",
-                          plain(hardware["fit_notes"])])
+            human.extend(["## Fit", plain(hardware["fit_notes"])])
             tech.extend(["## Motion study",
                          plain(hardware["joints"]),
                          plain(hinge["evidence"]), plain(hinge["design_notes"]), plain(hinge["assumptions"]),

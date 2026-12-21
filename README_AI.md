@@ -12,6 +12,16 @@ The [ClearSwing animation](parts/oobb_part_hinge_concealed_six_bar_3_width_4_hei
 
 The upstream PDF and 3MF archives stay local. Normal builds use the measurements in the [six-bar definition](config/part_details/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/working.yaml). To repeat the measurement check, place the three downloads at the paths under `hinge.archives` and the guide at `hinge.guide`. Run `python hinge/measure.py` from this checkout. Check the original listing for current terms before reusing upstream files.
 
+## Assembly books
+
+Each kit has a generated `assembly/` folder. Use the [six-bar guide](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.pdf) or the [FoldFlat guide](parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/assembly/assembly_instructions.pdf). The printed booklet and offline viewer share the same eight landscape A4 pages. Print the logical pages directly or apply booklet imposition once.
+
+Edit `hinge.assembly_book` in the corresponding source YAML. Populate adds the page settings and resolves the part names. Each step introduces actual component names with `add`. The generator rejects missing or repeated items. The `move` offsets apply only to new items. The `stage_groups` offsets keep loose subassemblies clear while a nut is inserted. Offsets are in mm before the 1.35 illustration multiplier. The first two six-bar steps show a single print pause with the lower meshes cut at 4.4 mm. FoldFlat uses two underside views.
+
+[working_assembly.py](working_assembly.py) reuses the installed pose and the shared Blender worker. The cache checks the worker, mesh bytes and view settings. [The composer](hinge/book.py) uses the OOBB v5 [page plan and sheet layouts](https://github.com/oomlout/oomlout_oobb_version_5/tree/main/presentation/scripts), the official unshaded Oomlout symbol and the wave-drive viewer adapter. Inventory codes come from the parent print index and the corresponding OOMP hardware records. The early M3 nut record supplies its original four words. Identifiers are printed without individual part links. The links on the introductory sheets lead to this project and ClearSwing.
+
+Use Python with Pillow, ReportLab, svglib, PyMuPDF and the CAD dependencies below. Run `python working_assembly.py` on current populated records with the STLs, assembled SCAD and thumbnails in place. Then run `python action_generate_readmes.py`. A complete rebuild uses `python action_make_all.py`. The GitHub Pages workflow publishes the two standalone viewers when their HTML changes on main. The worksheets assume a supported door and illustrative M3 mounting screws. Select suitable threads for the substrate and check driver access before making a loaded installation.
+
 ## Installed views
 
 [Download the editable Blender scene](presentation/hinges.blend) and use the scene selector for **Six-bar corner mount** (54°) or **FoldFlat 90** (72°). Each shows the exported parts and the assembly hardware on a 12 mm door. The workshop, panel finishes and lighting are illustrative. A render does not establish screw holding strength, load capacity or real clearances.
@@ -49,6 +59,7 @@ python -c "import working_oomp; working_oomp.main(filter='oobb_part_hinge_', wai
 python -c "import working_scad; working_scad.main(typ='all', filter='oobb_part_hinge_')"
 python working_hinge.py
 python working_lifestyle.py
+python working_assembly.py
 python action_generate_readmes.py
 python -m unittest discover -s tests
 ```

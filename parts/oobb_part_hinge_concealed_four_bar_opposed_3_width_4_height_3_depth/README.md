@@ -15,6 +15,8 @@ AI-generated CAD images and instructions. Errors possible.
 
 [Project overview](../../README.md) · [Blender scenes](../../presentation/hinges.blend) · [AI notes](README_AI.md)
 
+[Open guide](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/assembly/assembly_instructions.html) · [Download PDF](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/assembly/assembly_instructions.pdf) · [Offline HTML](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/assembly/assembly_instructions.html)
+
 ## 3D Print
 
 [Offline configurator](hinge.html) · [Print set · 3MF](working.3mf) · [Print set · STL](3dpr.stl) · [Print layout · SCAD](3dpr.scad) · [Bed positions](plates.yaml) · [Assembly view](assembly.png) · [Assembled](assembled.scad) · [Exploded](exploded.scad) · [Animate](animation.scad) · [Interference test](test.scad) · [Corner access](clearance.scad) · [Assembly · GLB](assembly.glb) · [OOBB motion](oobb.svg) · [Plate outlines](plates.svg)
@@ -34,7 +36,57 @@ PETG proposed at 0.2 mm layers. Print the mounting faces down and arms flat as s
 
 Four M3×12 countersunk pivot screws including head and four M3 nuts (5.5 mm across flats, 2.4 mm thick). OOBB Ø3.6 running holes and 6 mm AF by 2.8 mm inside nut recesses with overhang relief. Pivot heads face out on opposite sides. Use the exposed M3 countersinks to mount both plates from the inside. The assembly shows four more M3×12 per plate at U=±7.5, V=±22.5 mm with 9 mm nominal penetration. Choose length and thread for the actual substrate. The M6 corner nuts in the clearance view are an alternative to adjacent M3 screws.
 
-Mount the two plates separately with the forks facing one another. Seat each M3 nut from the open side of its fork. Hold with a dab of removable putty if needed. Put the longer link between A and F and the shorter between B and G. Insert each screw from its outer countersink through the captive nut, the link and into the thin guide. Tighten against the thick ear only. Check that the door moves freely between stops without forcing the links.
+[Open guide](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/assembly/assembly_instructions.html) · [Download PDF](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/assembly/assembly_instructions.pdf) · [Offline HTML](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/assembly/assembly_instructions.html)
+
+Gather the parts on page 3. Use the pictures below alongside the booklet. The small box in each picture shows what to add.
+
+### 1. Fasten the backing plate
+
+Set the wider AB plate against the fixed panel with fork A below B. Drive four flush mounting screws back through the outer-row countersinks.
+
+[<img src="assembly/cards/step_01.png" width="410" alt="Step 1. Fasten the backing plate">](assembly/cards/step_01.png)
+
+### 2. Fasten the door plate
+
+Position the narrower FG plate on the rear of the door with F below G. Drive its four screws forward into the door. Support the door partly open so both pairs of forks face each other.
+
+[<img src="assembly/cards/step_02.png" width="410" alt="Step 2. Fasten the door plate">](assembly/cards/step_02.png)
+
+### 3. Load the lower nuts
+
+From the open side of the lower forks at A and F, slide an M3 nut into each slot. Press both nuts down into the recesses in the thick ears.
+
+[<img src="assembly/cards/step_03.png" width="410" alt="Step 3. Load the lower nuts">](assembly/cards/step_03.png)
+
+### 4. Fit the long link
+
+Slide the longer AF link between the lower ears. Align its holes with the seated nuts at A and F. Keep the panel supported.
+
+[<img src="assembly/cards/step_04.png" width="410" alt="Step 4. Fit the long link">](assembly/cards/step_04.png)
+
+### 5. Secure AF from below
+
+Look from underneath. Feed two M3 x 12 screws upwards through the countersinks and nuts, through AF and into the thin guides. Seat the heads without pinching the link.
+
+[<img src="assembly/cards/step_05.png" width="410" alt="Step 5. Secure AF from below">](assembly/cards/step_05.png)
+
+### 6. Load the upper nuts
+
+Slide the remaining nuts into forks B and G. Press them upwards into the thick ears. Hold them in place with a small dab of removable putty if needed.
+
+[<img src="assembly/cards/step_06.png" width="410" alt="Step 6. Load the upper nuts">](assembly/cards/step_06.png)
+
+### 7. Fit the short link
+
+Slide the shorter BG link into the upper forks. Adjust the supported door until B and G line up without forcing the link.
+
+[<img src="assembly/cards/step_07.png" width="410" alt="Step 7. Fit the short link">](assembly/cards/step_07.png)
+
+### 8. Secure BG from above
+
+Insert the final two M3 x 12 screws down through B and G. Seat the heads against the thick ears. Move the supported door slowly between the stops and check both side gaps.
+
+[<img src="assembly/cards/step_08.png" width="410" alt="Step 8. Secure BG from above">](assembly/cards/step_08.png)
 
 ## Fit
 

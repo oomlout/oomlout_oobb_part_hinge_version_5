@@ -1,0 +1,1210 @@
+{
+  "book": {
+    "cover_title": "Six-bar corner mount",
+    "eye": [
+      -1,
+      -0.54,
+      1.18
+    ],
+    "hardware": {
+      "long": {
+        "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length",
+        "md5": "c5188373a5b20a13a3b281d530b25c6a",
+        "name": "M3 x 20 countersunk hex",
+        "source": "oomp_hardware_screw_version_5"
+      },
+      "nut": {
+        "bip_39_4_word_underscore": "nasty_dog_guess_horse",
+        "id": "hardware_nut_m3",
+        "md5": "632d2f1cf592d38bafebf6dcced02499",
+        "name": "M3 hex nut",
+        "source": "oomlout_oomp_version_1_messy"
+      },
+      "short": {
+        "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length",
+        "md5": "2c6fb230ab08b4e2319686abe673d7e1",
+        "name": "M3 x 12 countersunk hex",
+        "source": "oomp_hardware_screw_version_5"
+      }
+    },
+    "hardware_title": "Hardware",
+    "notes": [
+      "Print both lower arms flat. Pause at Z = 4.4 mm before the first layer over the nut pockets.",
+      "Load all nine nuts during the same pause. Keep the four spacer posts intact.",
+      "Use eleven M3 x 20 countersunk screws and eleven M3 nuts for the mechanism.",
+      "Four screws clamp the printed shoulders. The other seven act as pivots in 3.6 mm bores.",
+      "The three 6.8 mm layers leave 0.2 mm on each side of the moving centre links.",
+      "With a 12 mm door, the smallest modelled gap is 1.25 mm at closure."
+    ],
+    "pause_mm": 4.4,
+    "project_url": "https://github.com/oomlout/oomlout_oobb_part_hinge_version_5",
+    "style": {
+      "border_width_pt": 3,
+      "columns": 2,
+      "component_border_width_pt": 1.1,
+      "explode_factor": 1.35,
+      "font_body_pt": 7,
+      "font_code_pt": 6.4,
+      "font_url_prefix_pt": 4.8,
+      "gutter_mm": 4,
+      "margin_mm": 6,
+      "page_mm": [
+        297,
+        210
+      ],
+      "quantity_pt": 5.8,
+      "rows": 2
+    },
+    "subtitle": "Corner mount / 90 degrees / 3 x 4 OOBB",
+    "summary_title": "Printed pieces",
+    "viewer_layout": "a4-landscape-four-step",
+    "viewer_start": "page-01"
+  },
+  "style": {
+    "border_width_pt": 3,
+    "columns": 2,
+    "component_border_width_pt": 1.1,
+    "explode_factor": 1.35,
+    "font_body_pt": 7,
+    "font_code_pt": 6.4,
+    "font_url_prefix_pt": 4.8,
+    "gutter_mm": 4,
+    "margin_mm": 6,
+    "page_mm": [
+      297,
+      210
+    ],
+    "quantity_pt": 5.8,
+    "rows": 2
+  },
+  "steps": [
+    {
+      "action": "Pause the print at Z = 4.4 mm before the pocket roofs. Press five M3 nuts flat into the longer lower arm. Leave the printer paused.",
+      "cut": [
+        "arm_CDG_bottom"
+      ],
+      "eye": [
+        -1,
+        -0.54,
+        1.75
+      ],
+      "title": "Load the five CDG nuts",
+      "number": 1,
+      "add": [
+        "arm_CDG_bottom",
+        "nut_C",
+        "nut_D",
+        "nut_G",
+        "nut_CDG_clamp_1",
+        "nut_CDG_clamp_2"
+      ],
+      "move": {
+        "nut_C": [
+          0.0,
+          0.0,
+          12.15
+        ],
+        "nut_D": [
+          0.0,
+          0.0,
+          12.15
+        ],
+        "nut_G": [
+          0.0,
+          0.0,
+          12.15
+        ],
+        "nut_CDG_clamp_1": [
+          0.0,
+          0.0,
+          12.15
+        ],
+        "nut_CDG_clamp_2": [
+          0.0,
+          0.0,
+          12.15
+        ]
+      },
+      "inventory": {
+        "arm_CDG_bottom": 1,
+        "nut": 5
+      },
+      "visible": [
+        "arm_CDG_bottom",
+        "nut_C",
+        "nut_D",
+        "nut_G",
+        "nut_CDG_clamp_1",
+        "nut_CDG_clamp_2"
+      ]
+    },
+    {
+      "action": "At the same pause, seat four M3 nuts in the shorter lower arm. Check that all nine sit below the nozzle path. Resume the print to close the pockets and finish the spacers.",
+      "cut": [
+        "arm_CDG_bottom",
+        "arm_EF_bottom"
+      ],
+      "eye": [
+        -1,
+        -0.54,
+        1.75
+      ],
+      "title": "Load the four EF nuts",
+      "number": 2,
+      "add": [
+        "arm_EF_bottom",
+        "nut_E",
+        "nut_F",
+        "nut_EF_clamp_1",
+        "nut_EF_clamp_2"
+      ],
+      "move": {
+        "nut_E": [
+          0.0,
+          0.0,
+          12.15
+        ],
+        "nut_F": [
+          0.0,
+          0.0,
+          12.15
+        ],
+        "nut_EF_clamp_1": [
+          0.0,
+          0.0,
+          12.15
+        ],
+        "nut_EF_clamp_2": [
+          0.0,
+          0.0,
+          12.15
+        ]
+      },
+      "inventory": {
+        "arm_EF_bottom": 1,
+        "nut": 4
+      },
+      "visible": [
+        "arm_CDG_bottom",
+        "nut_C",
+        "nut_D",
+        "nut_G",
+        "nut_CDG_clamp_1",
+        "nut_CDG_clamp_2",
+        "arm_EF_bottom",
+        "nut_E",
+        "nut_F",
+        "nut_EF_clamp_1",
+        "nut_EF_clamp_2"
+      ]
+    },
+    {
+      "action": "Keep the prints loose on the bench for a trial assembly. For installation, fasten AB to the cabinet side through the four outer-row countersinks. Put the thick ears above the slots.",
+      "title": "Mount the frame plate",
+      "number": 3,
+      "add": [
+        "frame_AB",
+        "mount_AB_1",
+        "mount_AB_2",
+        "mount_AB_3",
+        "mount_AB_4"
+      ],
+      "move": {
+        "mount_AB_1": [
+          -18.9,
+          0.0,
+          0.0
+        ],
+        "mount_AB_2": [
+          -18.9,
+          0.0,
+          0.0
+        ],
+        "mount_AB_3": [
+          -18.9,
+          0.0,
+          0.0
+        ],
+        "mount_AB_4": [
+          -18.9,
+          0.0,
+          0.0
+        ]
+      },
+      "inventory": {
+        "frame_AB": 1,
+        "short": 4
+      },
+      "visible": [
+        "arm_CDG_bottom",
+        "nut_C",
+        "nut_D",
+        "nut_G",
+        "nut_CDG_clamp_1",
+        "nut_CDG_clamp_2",
+        "arm_EF_bottom",
+        "nut_E",
+        "nut_F",
+        "nut_EF_clamp_1",
+        "nut_EF_clamp_2",
+        "frame_AB",
+        "mount_AB_1",
+        "mount_AB_2",
+        "mount_AB_3",
+        "mount_AB_4"
+      ]
+    },
+    {
+      "action": "Slide one M3 nut into each fork and press it up into the hex recess under the thick ear. Use removable putty to hold it while the links go in.",
+      "eye": [
+        -1,
+        -0.42,
+        -0.52
+      ],
+      "title": "Seat the two frame nuts",
+      "number": 4,
+      "add": [
+        "nut_A",
+        "nut_B"
+      ],
+      "move": {
+        "nut_A": [
+          -10.8,
+          0.0,
+          -4.86
+        ],
+        "nut_B": [
+          -10.8,
+          0.0,
+          -4.86
+        ],
+        "arm_CDG_bottom": [
+          0.0,
+          0.0,
+          -32.4
+        ],
+        "nut_C": [
+          0.0,
+          0.0,
+          -32.4
+        ],
+        "nut_D": [
+          0.0,
+          0.0,
+          -32.4
+        ],
+        "nut_G": [
+          0.0,
+          0.0,
+          -32.4
+        ],
+        "nut_CDG_clamp_1": [
+          0.0,
+          0.0,
+          -32.4
+        ],
+        "nut_CDG_clamp_2": [
+          0.0,
+          0.0,
+          -32.4
+        ],
+        "arm_EF_bottom": [
+          0.0,
+          0.0,
+          -32.4
+        ],
+        "nut_E": [
+          0.0,
+          0.0,
+          -32.4
+        ],
+        "nut_F": [
+          0.0,
+          0.0,
+          -32.4
+        ],
+        "nut_EF_clamp_1": [
+          0.0,
+          0.0,
+          -32.4
+        ],
+        "nut_EF_clamp_2": [
+          0.0,
+          0.0,
+          -32.4
+        ]
+      },
+      "inventory": {
+        "nut": 2
+      },
+      "visible": [
+        "arm_CDG_bottom",
+        "nut_C",
+        "nut_D",
+        "nut_G",
+        "nut_CDG_clamp_1",
+        "nut_CDG_clamp_2",
+        "arm_EF_bottom",
+        "nut_E",
+        "nut_F",
+        "nut_EF_clamp_1",
+        "nut_EF_clamp_2",
+        "frame_AB",
+        "mount_AB_1",
+        "mount_AB_2",
+        "mount_AB_3",
+        "mount_AB_4",
+        "nut_A",
+        "nut_B"
+      ]
+    },
+    {
+      "action": "Slip the two-hole link AC into fork A and the three-hole link BDE into fork B. Align C and D on the long CDG lower arm and E on EF. Keep the posts facing up.",
+      "title": "Fit the middle links",
+      "number": 5,
+      "add": [
+        "arm_AC",
+        "arm_BDE"
+      ],
+      "move": {
+        "arm_AC": [
+          -10.8,
+          0.0,
+          0.0
+        ],
+        "arm_BDE": [
+          -10.8,
+          0.0,
+          0.0
+        ],
+        "arm_CDG_bottom": [
+          0.0,
+          0.0,
+          -14.85
+        ],
+        "nut_C": [
+          0.0,
+          0.0,
+          -14.85
+        ],
+        "nut_D": [
+          0.0,
+          0.0,
+          -14.85
+        ],
+        "nut_G": [
+          0.0,
+          0.0,
+          -14.85
+        ],
+        "nut_CDG_clamp_1": [
+          0.0,
+          0.0,
+          -14.85
+        ],
+        "nut_CDG_clamp_2": [
+          0.0,
+          0.0,
+          -14.85
+        ],
+        "arm_EF_bottom": [
+          0.0,
+          0.0,
+          -14.85
+        ],
+        "nut_E": [
+          0.0,
+          0.0,
+          -14.85
+        ],
+        "nut_F": [
+          0.0,
+          0.0,
+          -14.85
+        ],
+        "nut_EF_clamp_1": [
+          0.0,
+          0.0,
+          -14.85
+        ],
+        "nut_EF_clamp_2": [
+          0.0,
+          0.0,
+          -14.85
+        ]
+      },
+      "inventory": {
+        "arm_AC": 1,
+        "arm_BDE": 1
+      },
+      "visible": [
+        "arm_CDG_bottom",
+        "nut_C",
+        "nut_D",
+        "nut_G",
+        "nut_CDG_clamp_1",
+        "nut_CDG_clamp_2",
+        "arm_EF_bottom",
+        "nut_E",
+        "nut_F",
+        "nut_EF_clamp_1",
+        "nut_EF_clamp_2",
+        "frame_AB",
+        "mount_AB_1",
+        "mount_AB_2",
+        "mount_AB_3",
+        "mount_AB_4",
+        "nut_A",
+        "nut_B",
+        "arm_AC",
+        "arm_BDE"
+      ]
+    },
+    {
+      "action": "Insert two M3 x 20 screws from above through the captive nuts. Guide their tips through the links into the thin lower ears. Lock each head against the thick ear and check both links swing freely.",
+      "title": "Set the frame pivots",
+      "number": 6,
+      "add": [
+        "screw_A",
+        "screw_B"
+      ],
+      "move": {
+        "screw_A": [
+          0.0,
+          0.0,
+          27.0
+        ],
+        "screw_B": [
+          0.0,
+          0.0,
+          27.0
+        ]
+      },
+      "inventory": {
+        "long": 2
+      },
+      "visible": [
+        "arm_CDG_bottom",
+        "nut_C",
+        "nut_D",
+        "nut_G",
+        "nut_CDG_clamp_1",
+        "nut_CDG_clamp_2",
+        "arm_EF_bottom",
+        "nut_E",
+        "nut_F",
+        "nut_EF_clamp_1",
+        "nut_EF_clamp_2",
+        "frame_AB",
+        "mount_AB_1",
+        "mount_AB_2",
+        "mount_AB_3",
+        "mount_AB_4",
+        "nut_A",
+        "nut_B",
+        "arm_AC",
+        "arm_BDE",
+        "screw_A",
+        "screw_B"
+      ]
+    },
+    {
+      "action": "Offer up FG with the flat back against the door. Line up the two tongues with F on EF and G on CDG. Mark the mounting holes while supporting the door.",
+      "title": "Orient the door plate",
+      "number": 7,
+      "add": [
+        "door_FG"
+      ],
+      "move": {
+        "door_FG": [
+          10.8,
+          7.8435,
+          0.0
+        ]
+      },
+      "inventory": {
+        "door_FG": 1
+      },
+      "visible": [
+        "arm_CDG_bottom",
+        "nut_C",
+        "nut_D",
+        "nut_G",
+        "nut_CDG_clamp_1",
+        "nut_CDG_clamp_2",
+        "arm_EF_bottom",
+        "nut_E",
+        "nut_F",
+        "nut_EF_clamp_1",
+        "nut_EF_clamp_2",
+        "frame_AB",
+        "mount_AB_1",
+        "mount_AB_2",
+        "mount_AB_3",
+        "mount_AB_4",
+        "nut_A",
+        "nut_B",
+        "arm_AC",
+        "arm_BDE",
+        "screw_A",
+        "screw_B",
+        "door_FG"
+      ]
+    },
+    {
+      "action": "Fasten FG through the four outer-row countersinks. Support the door and bring the tongues back onto the lower arms. Keep all four mounting heads flush.",
+      "title": "Fasten the door plate",
+      "number": 8,
+      "add": [
+        "mount_FG_1",
+        "mount_FG_2",
+        "mount_FG_3",
+        "mount_FG_4"
+      ],
+      "move": {
+        "mount_FG_1": [
+          -15.2901,
+          -11.10915,
+          0.0
+        ],
+        "mount_FG_2": [
+          -15.2901,
+          -11.10915,
+          0.0
+        ],
+        "mount_FG_3": [
+          -15.2901,
+          -11.10915,
+          0.0
+        ],
+        "mount_FG_4": [
+          -15.2901,
+          -11.10915,
+          0.0
+        ]
+      },
+      "inventory": {
+        "short": 4
+      },
+      "visible": [
+        "arm_CDG_bottom",
+        "nut_C",
+        "nut_D",
+        "nut_G",
+        "nut_CDG_clamp_1",
+        "nut_CDG_clamp_2",
+        "arm_EF_bottom",
+        "nut_E",
+        "nut_F",
+        "nut_EF_clamp_1",
+        "nut_EF_clamp_2",
+        "frame_AB",
+        "mount_AB_1",
+        "mount_AB_2",
+        "mount_AB_3",
+        "mount_AB_4",
+        "nut_A",
+        "nut_B",
+        "arm_AC",
+        "arm_BDE",
+        "screw_A",
+        "screw_B",
+        "door_FG",
+        "mount_FG_1",
+        "mount_FG_2",
+        "mount_FG_3",
+        "mount_FG_4"
+      ]
+    },
+    {
+      "action": "Lower the EF and CDG tops over the matching bottom halves with the countersinks facing up. Each top must rest on both of its printed posts.",
+      "title": "Close both arms",
+      "number": 9,
+      "add": [
+        "arm_EF_top",
+        "arm_CDG_top"
+      ],
+      "move": {
+        "arm_EF_top": [
+          0.0,
+          0.0,
+          16.2
+        ],
+        "arm_CDG_top": [
+          0.0,
+          0.0,
+          16.2
+        ]
+      },
+      "inventory": {
+        "arm_EF_top": 1,
+        "arm_CDG_top": 1
+      },
+      "visible": [
+        "arm_CDG_bottom",
+        "nut_C",
+        "nut_D",
+        "nut_G",
+        "nut_CDG_clamp_1",
+        "nut_CDG_clamp_2",
+        "arm_EF_bottom",
+        "nut_E",
+        "nut_F",
+        "nut_EF_clamp_1",
+        "nut_EF_clamp_2",
+        "frame_AB",
+        "mount_AB_1",
+        "mount_AB_2",
+        "mount_AB_3",
+        "mount_AB_4",
+        "nut_A",
+        "nut_B",
+        "arm_AC",
+        "arm_BDE",
+        "screw_A",
+        "screw_B",
+        "door_FG",
+        "mount_FG_1",
+        "mount_FG_2",
+        "mount_FG_3",
+        "mount_FG_4",
+        "arm_EF_top",
+        "arm_CDG_top"
+      ]
+    },
+    {
+      "action": "Use four M3 x 20 screws through the end and offset posts. Tighten evenly until the printed shoulders meet. Keep the centre links free.",
+      "title": "Tighten the four clamps",
+      "number": 10,
+      "add": [
+        "screw_EF_clamp_1",
+        "screw_EF_clamp_2",
+        "screw_CDG_clamp_1",
+        "screw_CDG_clamp_2"
+      ],
+      "move": {
+        "screw_EF_clamp_1": [
+          0.0,
+          0.0,
+          27.0
+        ],
+        "screw_EF_clamp_2": [
+          0.0,
+          0.0,
+          27.0
+        ],
+        "screw_CDG_clamp_1": [
+          0.0,
+          0.0,
+          27.0
+        ],
+        "screw_CDG_clamp_2": [
+          0.0,
+          0.0,
+          27.0
+        ]
+      },
+      "inventory": {
+        "long": 4
+      },
+      "visible": [
+        "arm_CDG_bottom",
+        "nut_C",
+        "nut_D",
+        "nut_G",
+        "nut_CDG_clamp_1",
+        "nut_CDG_clamp_2",
+        "arm_EF_bottom",
+        "nut_E",
+        "nut_F",
+        "nut_EF_clamp_1",
+        "nut_EF_clamp_2",
+        "frame_AB",
+        "mount_AB_1",
+        "mount_AB_2",
+        "mount_AB_3",
+        "mount_AB_4",
+        "nut_A",
+        "nut_B",
+        "arm_AC",
+        "arm_BDE",
+        "screw_A",
+        "screw_B",
+        "door_FG",
+        "mount_FG_1",
+        "mount_FG_2",
+        "mount_FG_3",
+        "mount_FG_4",
+        "arm_EF_top",
+        "arm_CDG_top",
+        "screw_EF_clamp_1",
+        "screw_EF_clamp_2",
+        "screw_CDG_clamp_1",
+        "screw_CDG_clamp_2"
+      ]
+    },
+    {
+      "action": "Run two M3 x 20 screws through E and F into the buried nuts. Check that BDE and the door tongue rotate freely.",
+      "title": "Pin the EF link",
+      "number": 11,
+      "add": [
+        "screw_E",
+        "screw_F"
+      ],
+      "move": {
+        "screw_E": [
+          0.0,
+          0.0,
+          27.0
+        ],
+        "screw_F": [
+          0.0,
+          0.0,
+          27.0
+        ]
+      },
+      "inventory": {
+        "long": 2
+      },
+      "visible": [
+        "arm_CDG_bottom",
+        "nut_C",
+        "nut_D",
+        "nut_G",
+        "nut_CDG_clamp_1",
+        "nut_CDG_clamp_2",
+        "arm_EF_bottom",
+        "nut_E",
+        "nut_F",
+        "nut_EF_clamp_1",
+        "nut_EF_clamp_2",
+        "frame_AB",
+        "mount_AB_1",
+        "mount_AB_2",
+        "mount_AB_3",
+        "mount_AB_4",
+        "nut_A",
+        "nut_B",
+        "arm_AC",
+        "arm_BDE",
+        "screw_A",
+        "screw_B",
+        "door_FG",
+        "mount_FG_1",
+        "mount_FG_2",
+        "mount_FG_3",
+        "mount_FG_4",
+        "arm_EF_top",
+        "arm_CDG_top",
+        "screw_EF_clamp_1",
+        "screw_EF_clamp_2",
+        "screw_CDG_clamp_1",
+        "screw_CDG_clamp_2",
+        "screw_E",
+        "screw_F"
+      ]
+    },
+    {
+      "action": "Fit the last three M3 x 20 screws at C, D and G. Check every head sits flush. Support the door through a slow 0 to 90 degree sweep and stop if any joint binds.",
+      "title": "Complete the CDG link",
+      "number": 12,
+      "add": [
+        "screw_C",
+        "screw_D",
+        "screw_G"
+      ],
+      "move": {
+        "screw_C": [
+          0.0,
+          0.0,
+          27.0
+        ],
+        "screw_D": [
+          0.0,
+          0.0,
+          27.0
+        ],
+        "screw_G": [
+          0.0,
+          0.0,
+          27.0
+        ]
+      },
+      "inventory": {
+        "long": 3
+      },
+      "visible": [
+        "arm_CDG_bottom",
+        "nut_C",
+        "nut_D",
+        "nut_G",
+        "nut_CDG_clamp_1",
+        "nut_CDG_clamp_2",
+        "arm_EF_bottom",
+        "nut_E",
+        "nut_F",
+        "nut_EF_clamp_1",
+        "nut_EF_clamp_2",
+        "frame_AB",
+        "mount_AB_1",
+        "mount_AB_2",
+        "mount_AB_3",
+        "mount_AB_4",
+        "nut_A",
+        "nut_B",
+        "arm_AC",
+        "arm_BDE",
+        "screw_A",
+        "screw_B",
+        "door_FG",
+        "mount_FG_1",
+        "mount_FG_2",
+        "mount_FG_3",
+        "mount_FG_4",
+        "arm_EF_top",
+        "arm_CDG_top",
+        "screw_EF_clamp_1",
+        "screw_EF_clamp_2",
+        "screw_CDG_clamp_1",
+        "screw_CDG_clamp_2",
+        "screw_E",
+        "screw_F",
+        "screw_C",
+        "screw_D",
+        "screw_G"
+      ]
+    }
+  ],
+  "parts": {
+    "frame_AB": {
+      "key": "frame_AB",
+      "id": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_1",
+      "name": "frame AB",
+      "source": "frame_AB.stl",
+      "md5": "37b79a86e743e9375556547a2db44f5c",
+      "md5_6_alpha": "269i2w_1",
+      "bip39": "dash_rubber_payment_soldier_1",
+      "index": 1,
+      "quantity": 1
+    },
+    "door_FG": {
+      "key": "door_FG",
+      "id": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_2",
+      "name": "door FG",
+      "source": "door_FG.stl",
+      "md5": "37b79a86e743e9375556547a2db44f5c",
+      "md5_6_alpha": "269i2w_2",
+      "bip39": "dash_rubber_payment_soldier_2",
+      "index": 2,
+      "quantity": 1
+    },
+    "arm_AC": {
+      "key": "arm_AC",
+      "id": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_3",
+      "name": "arm AC",
+      "source": "arm_AC.stl",
+      "md5": "37b79a86e743e9375556547a2db44f5c",
+      "md5_6_alpha": "269i2w_3",
+      "bip39": "dash_rubber_payment_soldier_3",
+      "index": 3,
+      "quantity": 1
+    },
+    "arm_BDE": {
+      "key": "arm_BDE",
+      "id": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_4",
+      "name": "arm BDE",
+      "source": "arm_BDE.stl",
+      "md5": "37b79a86e743e9375556547a2db44f5c",
+      "md5_6_alpha": "269i2w_4",
+      "bip39": "dash_rubber_payment_soldier_4",
+      "index": 4,
+      "quantity": 1
+    },
+    "arm_EF_top": {
+      "key": "arm_EF_top",
+      "id": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_5",
+      "name": "arm EF top",
+      "source": "arm_EF_top.stl",
+      "md5": "37b79a86e743e9375556547a2db44f5c",
+      "md5_6_alpha": "269i2w_5",
+      "bip39": "dash_rubber_payment_soldier_5",
+      "index": 5,
+      "quantity": 1
+    },
+    "arm_EF_bottom": {
+      "key": "arm_EF_bottom",
+      "id": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_6",
+      "name": "arm EF bottom",
+      "source": "arm_EF_bottom.stl",
+      "md5": "37b79a86e743e9375556547a2db44f5c",
+      "md5_6_alpha": "269i2w_6",
+      "bip39": "dash_rubber_payment_soldier_6",
+      "index": 6,
+      "quantity": 1
+    },
+    "arm_CDG_top": {
+      "key": "arm_CDG_top",
+      "id": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_7",
+      "name": "arm CDG top",
+      "source": "arm_CDG_top.stl",
+      "md5": "37b79a86e743e9375556547a2db44f5c",
+      "md5_6_alpha": "269i2w_7",
+      "bip39": "dash_rubber_payment_soldier_7",
+      "index": 7,
+      "quantity": 1
+    },
+    "arm_CDG_bottom": {
+      "key": "arm_CDG_bottom",
+      "id": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_8",
+      "name": "arm CDG bottom",
+      "source": "arm_CDG_bottom.stl",
+      "md5": "37b79a86e743e9375556547a2db44f5c",
+      "md5_6_alpha": "269i2w_8",
+      "bip39": "dash_rubber_payment_soldier_8",
+      "index": 8,
+      "quantity": 1
+    },
+    "long": {
+      "key": "long",
+      "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length",
+      "name": "M3 x 20 countersunk hex",
+      "source": "oomp_hardware_screw_version_5",
+      "md5": "c5188373a5b20a13a3b281d530b25c6a",
+      "md5_6_alpha": "7oupvw",
+      "bip39": "shallow_series_table_enter",
+      "quantity": 11
+    },
+    "nut": {
+      "key": "nut",
+      "id": "hardware_nut_m3",
+      "name": "M3 hex nut",
+      "source": "oomlout_oomp_version_1_messy",
+      "md5": "632d2f1cf592d38bafebf6dcced02499",
+      "md5_6_alpha": "3vb5bz",
+      "bip39": "nasty_dog_guess_horse",
+      "quantity": 11
+    },
+    "short": {
+      "key": "short",
+      "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length",
+      "name": "M3 x 12 countersunk hex",
+      "source": "oomp_hardware_screw_version_5",
+      "md5": "2c6fb230ab08b4e2319686abe673d7e1",
+      "md5_6_alpha": "1qf1ul",
+      "bip39": "cluster_laugh_method_figure",
+      "quantity": 8
+    }
+  },
+  "instances": {
+    "frame_AB": "frame_AB",
+    "door_FG": "door_FG",
+    "arm_AC": "arm_AC",
+    "arm_BDE": "arm_BDE",
+    "arm_EF_top": "arm_EF_top",
+    "arm_EF_bottom": "arm_EF_bottom",
+    "arm_CDG_top": "arm_CDG_top",
+    "arm_CDG_bottom": "arm_CDG_bottom",
+    "screw_A": "long",
+    "nut_A": "nut",
+    "screw_B": "long",
+    "nut_B": "nut",
+    "screw_C": "long",
+    "nut_C": "nut",
+    "screw_D": "long",
+    "nut_D": "nut",
+    "screw_E": "long",
+    "nut_E": "nut",
+    "screw_F": "long",
+    "nut_F": "nut",
+    "screw_G": "long",
+    "nut_G": "nut",
+    "screw_EF_clamp_1": "long",
+    "nut_EF_clamp_1": "nut",
+    "screw_EF_clamp_2": "long",
+    "nut_EF_clamp_2": "nut",
+    "screw_CDG_clamp_1": "long",
+    "nut_CDG_clamp_1": "nut",
+    "screw_CDG_clamp_2": "long",
+    "nut_CDG_clamp_2": "nut",
+    "mount_AB_1": "short",
+    "mount_AB_2": "short",
+    "mount_AB_3": "short",
+    "mount_AB_4": "short",
+    "mount_FG_1": "short",
+    "mount_FG_2": "short",
+    "mount_FG_3": "short",
+    "mount_FG_4": "short"
+  },
+  "configuration_title": "Six-bar corner mount",
+  "physical_item_count": 38,
+  "input_sha256": {
+    "assembled.scad": "54e985f81b39025bef5be6c6f8cc5e8ed57028477d18b49e63746fca61ca19df",
+    "working.yaml": "b7183c7b83c1b240509f55c6a8d02a24be5525f317ab2954d234a16d4f382cbe"
+  },
+  "angle": 54,
+  "credit": {
+    "attribution_evidence": "The supplied assembly guide credits ClearSwing 3D in its PDF metadata. The Printables listing indexed at https://www.3dfinder.io/model/printables/1908262-clearswing-90-concealed-multi-link-hinge identifies Cuplcompg. Obtain the original guide and files on Printables.\n",
+    "creator": "Cuplcompg",
+    "guide_author": "ClearSwing 3D",
+    "page": "https://www.printables.com/model/1908262-clearswing-90-concealed-multi-link-hinge",
+    "profile": "https://www.printables.com/@Cuplcompg",
+    "project": "ClearSwing 90 \u2013 Concealed Multi-Link Hinge",
+    "relation": "The six-bar design adapts the seven-pivot motion from ClearSwing 90. The original guide and Light, Middle and Hard 3MF files informed our measurements. The OOBB plates, split links, screw seats and nut recesses are new.\n"
+  },
+  "book_pages": [
+    {
+      "kind": "cover"
+    },
+    {
+      "kind": "details"
+    },
+    {
+      "kind": "parts"
+    },
+    {
+      "kind": "instructions",
+      "group": 0
+    },
+    {
+      "kind": "instructions",
+      "group": 1
+    },
+    {
+      "kind": "instructions",
+      "group": 2
+    },
+    {
+      "kind": "summary",
+      "number": 13
+    },
+    {
+      "kind": "back"
+    }
+  ],
+  "parts_summary_page": 3,
+  "summary_inventory": {
+    "printed": [
+      {
+        "key": "frame_AB",
+        "id": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_1",
+        "name": "frame AB",
+        "source": "frame_AB.stl",
+        "md5": "37b79a86e743e9375556547a2db44f5c",
+        "md5_6_alpha": "269i2w_1",
+        "bip39": "dash_rubber_payment_soldier_1",
+        "index": 1,
+        "quantity": 1
+      },
+      {
+        "key": "door_FG",
+        "id": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_2",
+        "name": "door FG",
+        "source": "door_FG.stl",
+        "md5": "37b79a86e743e9375556547a2db44f5c",
+        "md5_6_alpha": "269i2w_2",
+        "bip39": "dash_rubber_payment_soldier_2",
+        "index": 2,
+        "quantity": 1
+      },
+      {
+        "key": "arm_AC",
+        "id": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_3",
+        "name": "arm AC",
+        "source": "arm_AC.stl",
+        "md5": "37b79a86e743e9375556547a2db44f5c",
+        "md5_6_alpha": "269i2w_3",
+        "bip39": "dash_rubber_payment_soldier_3",
+        "index": 3,
+        "quantity": 1
+      },
+      {
+        "key": "arm_BDE",
+        "id": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_4",
+        "name": "arm BDE",
+        "source": "arm_BDE.stl",
+        "md5": "37b79a86e743e9375556547a2db44f5c",
+        "md5_6_alpha": "269i2w_4",
+        "bip39": "dash_rubber_payment_soldier_4",
+        "index": 4,
+        "quantity": 1
+      },
+      {
+        "key": "arm_EF_top",
+        "id": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_5",
+        "name": "arm EF top",
+        "source": "arm_EF_top.stl",
+        "md5": "37b79a86e743e9375556547a2db44f5c",
+        "md5_6_alpha": "269i2w_5",
+        "bip39": "dash_rubber_payment_soldier_5",
+        "index": 5,
+        "quantity": 1
+      },
+      {
+        "key": "arm_EF_bottom",
+        "id": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_6",
+        "name": "arm EF bottom",
+        "source": "arm_EF_bottom.stl",
+        "md5": "37b79a86e743e9375556547a2db44f5c",
+        "md5_6_alpha": "269i2w_6",
+        "bip39": "dash_rubber_payment_soldier_6",
+        "index": 6,
+        "quantity": 1
+      },
+      {
+        "key": "arm_CDG_top",
+        "id": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_7",
+        "name": "arm CDG top",
+        "source": "arm_CDG_top.stl",
+        "md5": "37b79a86e743e9375556547a2db44f5c",
+        "md5_6_alpha": "269i2w_7",
+        "bip39": "dash_rubber_payment_soldier_7",
+        "index": 7,
+        "quantity": 1
+      },
+      {
+        "key": "arm_CDG_bottom",
+        "id": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_8",
+        "name": "arm CDG bottom",
+        "source": "arm_CDG_bottom.stl",
+        "md5": "37b79a86e743e9375556547a2db44f5c",
+        "md5_6_alpha": "269i2w_8",
+        "bip39": "dash_rubber_payment_soldier_8",
+        "index": 8,
+        "quantity": 1
+      }
+    ],
+    "hardware": [
+      {
+        "key": "long",
+        "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length",
+        "name": "M3 x 20 countersunk hex",
+        "source": "oomp_hardware_screw_version_5",
+        "md5": "c5188373a5b20a13a3b281d530b25c6a",
+        "md5_6_alpha": "7oupvw",
+        "bip39": "shallow_series_table_enter",
+        "quantity": 11
+      },
+      {
+        "key": "nut",
+        "id": "hardware_nut_m3",
+        "name": "M3 hex nut",
+        "source": "oomlout_oomp_version_1_messy",
+        "md5": "632d2f1cf592d38bafebf6dcced02499",
+        "md5_6_alpha": "3vb5bz",
+        "bip39": "nasty_dog_guess_horse",
+        "quantity": 11
+      },
+      {
+        "key": "short",
+        "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length",
+        "name": "M3 x 12 countersunk hex",
+        "source": "oomp_hardware_screw_version_5",
+        "md5": "2c6fb230ab08b4e2319686abe673d7e1",
+        "md5_6_alpha": "1qf1ul",
+        "bip39": "cluster_laugh_method_figure",
+        "quantity": 8
+      }
+    ]
+  },
+  "logo_sha256": "72918ba326599a1e6ae495ae4cabb51cc7a462035d35ee30de984229e30d9d67"
+}

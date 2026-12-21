@@ -15,6 +15,8 @@ AI-generated CAD images and instructions. Errors possible.
 
 [Project overview](../../README.md) · [Blender scenes](../../presentation/hinges.blend) · [AI notes](README_AI.md)
 
+[Open guide](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.html) · [Download PDF](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.pdf) · [Offline HTML](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.html)
+
 ## 3D Print
 
 [Offline configurator](hinge.html) · [Print set · 3MF](working.3mf) · [Print set · STL](3dpr.stl) · [Print layout · SCAD](3dpr.scad) · [Bed positions](plates.yaml) · [Assembly view](assembly.png) · [Assembled](assembled.scad) · [Exploded](exploded.scad) · [Animate](animation.scad) · [Interference test](test.scad) · [Corner access](clearance.scad) · [Assembly · GLB](assembly.glb) · [Pivot sections](pivots.svg) · [Reference motion](clearswing.svg) · [OOBB motion](oobb.svg) · [Plate outlines](plates.svg) · [Measured centres](measured_centres.csv)
@@ -40,10 +42,83 @@ Print one of each piece. Use the supplied orientations with the plate backs flat
 
 Use four M3 countersunk mounting screws per plate, driven from the hinge side into the frame or door. The model shows M3×12 with 9 mm penetration through a 3 mm plate. Select the actual thread and length for the substrate. The clearance view shows the alternative M6 corner hardware. The linkage uses eleven M3×20 countersunk screws measured including the head and eleven DIN 934 M3 nuts. The rotating parts have plain Ø3.6 OOBB M3 holes. The screws themselves act as axles. No pins or sleeves are required. Stock OOBB M3 countersunk primitives define the Ø3.6 printed bore, Ø7.2 × 1.9 cutter and Ø5.8 × 1.7 nominal head. Locate each cutter so the nominal screw seats flush at the bore transition. Use a 6 AF pocket 2.8 deep. Check actual screws and a printed seat before assembly. Head profiles and printer tolerances affect flushness.
 
-1. Pair the EF cheeks around E on BDE and F on the door. Pair CDG around C on AC, D on BDE and G on the door. Align the plain M3 bores.
-2. Seat both upper arms on the four integral spacers. Install the four clamp screws into the buried nuts, then the five pivot screws. Tighten the clamps against the printed shoulders. Leave the pivots free to turn.
-3. Seat the remaining nuts in the underside pockets of the upper frame ears. Fit A and B between the ears. Pass each screw through its nut, the moving arm and into the lower guide. Avoid crushing the printed web.
-4. Test the full movement by hand before mounting. Check the M6 corner nuts and driver access. Neighbouring M3 and M6 positions may be alternatives.
+[Open guide](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.html) · [Download PDF](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.pdf) · [Offline HTML](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.html)
+
+Gather the parts on page 3. Use the pictures below alongside the booklet. The small box in each picture shows what to add.
+
+### 1. Load the five CDG nuts
+
+Pause the print at Z = 4.4 mm before the pocket roofs. Press five M3 nuts flat into the longer lower arm. Leave the printer paused.
+
+[<img src="assembly/cards/step_01.png" width="410" alt="Step 1. Load the five CDG nuts">](assembly/cards/step_01.png)
+
+### 2. Load the four EF nuts
+
+At the same pause, seat four M3 nuts in the shorter lower arm. Check that all nine sit below the nozzle path. Resume the print to close the pockets and finish the spacers.
+
+[<img src="assembly/cards/step_02.png" width="410" alt="Step 2. Load the four EF nuts">](assembly/cards/step_02.png)
+
+### 3. Mount the frame plate
+
+Keep the prints loose on the bench for a trial assembly. For installation, fasten AB to the cabinet side through the four outer-row countersinks. Put the thick ears above the slots.
+
+[<img src="assembly/cards/step_03.png" width="410" alt="Step 3. Mount the frame plate">](assembly/cards/step_03.png)
+
+### 4. Seat the two frame nuts
+
+Slide one M3 nut into each fork and press it up into the hex recess under the thick ear. Use removable putty to hold it while the links go in.
+
+[<img src="assembly/cards/step_04.png" width="410" alt="Step 4. Seat the two frame nuts">](assembly/cards/step_04.png)
+
+### 5. Fit the middle links
+
+Slip the two-hole link AC into fork A and the three-hole link BDE into fork B. Align C and D on the long CDG lower arm and E on EF. Keep the posts facing up.
+
+[<img src="assembly/cards/step_05.png" width="410" alt="Step 5. Fit the middle links">](assembly/cards/step_05.png)
+
+### 6. Set the frame pivots
+
+Insert two M3 x 20 screws from above through the captive nuts. Guide their tips through the links into the thin lower ears. Lock each head against the thick ear and check both links swing freely.
+
+[<img src="assembly/cards/step_06.png" width="410" alt="Step 6. Set the frame pivots">](assembly/cards/step_06.png)
+
+### 7. Orient the door plate
+
+Offer up FG with the flat back against the door. Line up the two tongues with F on EF and G on CDG. Mark the mounting holes while supporting the door.
+
+[<img src="assembly/cards/step_07.png" width="410" alt="Step 7. Orient the door plate">](assembly/cards/step_07.png)
+
+### 8. Fasten the door plate
+
+Fasten FG through the four outer-row countersinks. Support the door and bring the tongues back onto the lower arms. Keep all four mounting heads flush.
+
+[<img src="assembly/cards/step_08.png" width="410" alt="Step 8. Fasten the door plate">](assembly/cards/step_08.png)
+
+### 9. Close both arms
+
+Lower the EF and CDG tops over the matching bottom halves with the countersinks facing up. Each top must rest on both of its printed posts.
+
+[<img src="assembly/cards/step_09.png" width="410" alt="Step 9. Close both arms">](assembly/cards/step_09.png)
+
+### 10. Tighten the four clamps
+
+Use four M3 x 20 screws through the end and offset posts. Tighten evenly until the printed shoulders meet. Keep the centre links free.
+
+[<img src="assembly/cards/step_10.png" width="410" alt="Step 10. Tighten the four clamps">](assembly/cards/step_10.png)
+
+### 11. Pin the EF link
+
+Run two M3 x 20 screws through E and F into the buried nuts. Check that BDE and the door tongue rotate freely.
+
+[<img src="assembly/cards/step_11.png" width="410" alt="Step 11. Pin the EF link">](assembly/cards/step_11.png)
+
+### 12. Complete the CDG link
+
+Fit the last three M3 x 20 screws at C, D and G. Check every head sits flush. Support the door through a slow 0 to 90 degree sweep and stop if any joint binds.
+
+[<img src="assembly/cards/step_12.png" width="410" alt="Step 12. Complete the CDG link">](assembly/cards/step_12.png)
+
+## Fit
 
 The moving stack is 20.8 mm. Nominal screw tip recess is 0.8 mm in the paired arms and 1 mm in the frame guides. Check seating, wear from the threaded shafts, print tolerance, clamp torque and load capacity on a prototype. Defer the tighter 3×3 version. The eight prints occupy 55.876 × 57.470 mm in plan at 0 degrees. This reduces the previous rectangular area by 8.78%. For a 12 mm panel, 17.5 mm frame offset, 10.5 mm door offset and 16.17 mm from G to the door edge, the closed and minimum gaps are both 1.252 mm. Across 181 half-degree samples the smallest EF to CDG gap is 0.782 mm closed. The smallest spacer to link gap is 0.817 mm at 90 degrees. The Ø15 corner paths clear the opposite mount envelopes by at least 0.922 mm. Values are nominal geometric estimates. Verify on printed parts.
 <!-- oomp:readme:end -->

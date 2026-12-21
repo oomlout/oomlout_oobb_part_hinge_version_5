@@ -28,6 +28,90 @@ hinge:
       The six-bar design adapts the seven-pivot motion from ClearSwing 90.
       The original guide and Light, Middle and Hard 3MF files informed our measurements.
       The OOBB plates, split links, screw seats and nut recesses are new.
+  assembly_book:
+    subtitle: Corner mount / 90 degrees / 3 x 4 OOBB
+    eye: [-1, -0.54, 1.18]
+    pause_mm: 4.4
+    notes:
+      - "Print both lower arms flat. Pause at Z = 4.4 mm before the first layer over the nut pockets."
+      - "Load all nine nuts during the same pause. Keep the four spacer posts intact."
+      - "Use eleven M3 x 20 countersunk screws and eleven M3 nuts for the mechanism."
+      - "Four screws clamp the printed shoulders. The other seven act as pivots in 3.6 mm bores."
+      - "The three 6.8 mm layers leave 0.2 mm on each side of the moving centre links."
+      - "With a 12 mm door, the smallest modelled gap is 1.25 mm at closure."
+    steps:
+      - title: Load the five CDG nuts
+        action: "Pause the print at Z = 4.4 mm before the pocket roofs. Press five M3 nuts flat into the longer lower arm. Leave the printer paused."
+        add: [arm_CDG_bottom, nut_C, nut_D, nut_G, nut_CDG_clamp_1, nut_CDG_clamp_2]
+        move: {nut_*: [0, 0, 9]}
+        cut: [arm_CDG_bottom]
+        eye: [-1, -0.54, 1.75]
+      - title: Load the four EF nuts
+        action: "At the same pause, seat four M3 nuts in the shorter lower arm. Check that all nine sit below the nozzle path. Resume the print to close the pockets and finish the spacers."
+        add: [arm_EF_bottom, nut_E, nut_F, nut_EF_clamp_1, nut_EF_clamp_2]
+        move: {nut_*: [0, 0, 9]}
+        cut: [arm_CDG_bottom, arm_EF_bottom]
+        eye: [-1, -0.54, 1.75]
+      - title: Mount the frame plate
+        action: "Keep the prints loose on the bench for a trial assembly. For installation, fasten AB to the cabinet side through the four outer-row countersinks. Put the thick ears above the slots."
+        add: [frame_AB, mount_AB_*]
+        move: {mount_AB_*: [-14, 0, 0]}
+      - title: Seat the two frame nuts
+        action: "Slide one M3 nut into each fork and press it up into the hex recess under the thick ear. Use removable putty to hold it while the links go in."
+        add: [nut_A, nut_B]
+        move: {nut_*: [-8, 0, -3.6]}
+        eye: [-1, -0.42, -0.52]
+        stage_groups: {1: [0, 0, -24], 2: [0, 0, -24]}
+      - title: Fit the middle links
+        action: "Slip the two-hole link AC into fork A and the three-hole link BDE into fork B. Align C and D on the long CDG lower arm and E on EF. Keep the posts facing up."
+        add: [arm_AC, arm_BDE]
+        move: {arm_AC: [-8, 0, 0], arm_BDE: [-8, 0, 0]}
+        stage_groups: {1: [0, 0, -11], 2: [0, 0, -11]}
+      - title: Set the frame pivots
+        action: "Insert two M3 x 20 screws from above through the captive nuts. Guide their tips through the links into the thin lower ears. Lock each head against the thick ear and check both links swing freely."
+        add: [screw_A, screw_B]
+        move: {screw_*: [0, 0, 20]}
+      - title: Orient the door plate
+        action: "Offer up FG with the flat back against the door. Line up the two tongues with F on EF and G on CDG. Mark the mounting holes while supporting the door."
+        add: [door_FG]
+        move: {door_FG: [8, 5.81, 0]}
+      - title: Fasten the door plate
+        action: "Fasten FG through the four outer-row countersinks. Support the door and bring the tongues back onto the lower arms. Keep all four mounting heads flush."
+        add: [mount_FG_*]
+        move: {mount_FG_*: [-11.326, -8.229, 0]}
+      - title: Close both arms
+        action: "Lower the EF and CDG tops over the matching bottom halves with the countersinks facing up. Each top must rest on both of its printed posts."
+        add: [arm_EF_top, arm_CDG_top]
+        move: {arm_*: [0, 0, 12]}
+      - title: Tighten the four clamps
+        action: "Use four M3 x 20 screws through the end and offset posts. Tighten evenly until the printed shoulders meet. Keep the centre links free."
+        add: [screw_EF_clamp_1, screw_EF_clamp_2, screw_CDG_clamp_1, screw_CDG_clamp_2]
+        move: {screw_*: [0, 0, 20]}
+      - title: Pin the EF link
+        action: "Run two M3 x 20 screws through E and F into the buried nuts. Check that BDE and the door tongue rotate freely."
+        add: [screw_E, screw_F]
+        move: {screw_*: [0, 0, 20]}
+      - title: Complete the CDG link
+        action: "Fit the last three M3 x 20 screws at C, D and G. Check every head sits flush. Support the door through a slow 0 to 90 degree sweep and stop if any joint binds."
+        add: [screw_C, screw_D, screw_G]
+        move: {screw_*: [0, 0, 20]}
+    hardware:
+      nut:
+        name: M3 hex nut
+        id: hardware_nut_m3
+        md5: 632d2f1cf592d38bafebf6dcced02499
+        bip_39_4_word_underscore: nasty_dog_guess_horse
+        source: oomlout_oomp_version_1_messy
+      short:
+        name: M3 x 12 countersunk hex
+        id: hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
+        md5: 2c6fb230ab08b4e2319686abe673d7e1
+        source: oomp_hardware_screw_version_5
+      long:
+        name: M3 x 20 countersunk hex
+        id: hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length
+        md5: c5188373a5b20a13a3b281d530b25c6a
+        source: oomp_hardware_screw_version_5
   catalogue:
     label: Six-bar corner mount
     lab: hinge_lab.html

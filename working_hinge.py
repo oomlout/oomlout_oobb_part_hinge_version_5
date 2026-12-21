@@ -39,6 +39,7 @@ def get_design(data, **kwargs):
     folder = root/"hinge"
     details = data["oobb_details"]
     cfg = dict(details["hinge"], colors=palette(root))
+    cfg.pop("assembly_book", None)  # Keep the offline motion lab independent of the print guide.
     cfg["defaults"] = dict(cfg["defaults"], columns=details["width"], rows=details["height"], plate=details["depth"])
     cfg["fabrication"] = dict(cfg["fabrication"], pieces={x["role"]: x for x in details["hinge_pieces"]})
     inputs = json.dumps(cfg, ensure_ascii=True, separators=(",", ":")).replace("<", r"\u003c")

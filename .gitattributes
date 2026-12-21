@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Keep checksums stable for published guides and the upstream vector.
+parts/*/assembly/assembly_instructions.html text eol=lf
+presentation/assets/oomlout-LOGO-unshaded-vector.svg binary
+parts/*/assembly/assembly_instructions.pdf binary

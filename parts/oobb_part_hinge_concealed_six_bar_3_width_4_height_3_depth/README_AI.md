@@ -21,6 +21,12 @@ Open **Six-bar corner mount** at 54° in the [Blender file](../../presentation/h
 
 Run `python working_lifestyle.py` after generating the meshes. Then run `python action_generate_readmes.py`.
 
+## Assembly book
+
+[Manifest](assembly/assembly_manifest.json) · [Quantities](assembly/parts.csv) · [Page checks](assembly/validation.json) · [Contact sheet](assembly/contact_sheet.png) · [Editable assembly](assembly/render/raw/working.blend)
+
+Edit `hinge.assembly_book` in the source definition. Repopulate and run `python working_assembly.py` after the meshes and thumbnails are current. Refresh these pages with `python action_generate_readmes.py`.
+
 ## Motion study
 
 A/B lock to the 8 mm upper ear with a recessed nut on its underside. The shaft enters the 5.4 mm lower guide by 4.4 mm. Tighten each pair of arm halves against the two integral Ø6.4 × 7.2 mm printed spacers on its lower half. E and C have negative insets extending past the inner pivots. From E along EF the clamp is at (-8.4,0). From C along CD it is at (-8.34,+1.02). The plate-side clamps lie on side tabs at (-6.34,+5.5) from F along EF and (-7.12,+4.45) from G along DG. Positive transverse offsets point left in local XY coordinates. The webs take independent midpoint offsets along the same normals, including -1.85 on DE, +5.8 on DG and +4.5 on EF. All three beam layers are 6.8 mm thick. The 7.2 mm spacers leave the centre links and FG tabs 0.4 mm total axial play. There is 0.8 mm at the frame fork. All rotating holes have 0.6 mm nominal diametral clearance.

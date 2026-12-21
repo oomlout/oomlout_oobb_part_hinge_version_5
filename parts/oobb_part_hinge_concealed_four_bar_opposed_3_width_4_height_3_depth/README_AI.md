@@ -21,6 +21,12 @@ Open **FoldFlat 90** at 72° in the [Blender file](../../presentation/hinges.ble
 
 Run `python working_lifestyle.py` after generating the meshes. Then run `python action_generate_readmes.py`.
 
+## Assembly book
+
+[Manifest](assembly/assembly_manifest.json) · [Quantities](assembly/parts.csv) · [Page checks](assembly/validation.json) · [Contact sheet](assembly/contact_sheet.png) · [Editable assembly](assembly/render/raw/working.blend)
+
+Edit `hinge.assembly_book` in the source definition. Repopulate and run `python working_assembly.py` after the meshes and thumbnails are current. Refresh these pages with `python action_generate_readmes.py`.
+
 ## Opposed four-bar
 
 The approved FoldFlat 90 side-view study defines the four pivot centres and nominal plate limits. The general four-bar hood hinge reference illustrates a similar two-link topology. Dimensions here were developed for OOBB independently.

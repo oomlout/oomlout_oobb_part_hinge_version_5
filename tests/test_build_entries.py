@@ -26,7 +26,7 @@ def run_entry(filename, **kwargs):
         return SimpleNamespace(main=lambda **options: calls.append((name, options)))
     modules = {name: record(name) for name in BACKENDS}
     modules["working"] = load("working.py")
-    for name in ("working_hinge", "working_lifestyle", "action_generate_readmes",
+    for name in ("working_hinge", "working_lifestyle", "working_assembly", "action_generate_readmes",
                  "helper._framework.documentation"):
         modules[name] = MagicMock()
     with patch.dict(sys.modules, modules):
@@ -37,8 +37,10 @@ def run_entry(filename, **kwargs):
             modules["working_hinge"].main.assert_called_once_with(filter=selected, render=render)
             if render:
                 modules["working_lifestyle"].main.assert_called_once_with(filter=selected)
+                modules["working_assembly"].main.assert_called_once_with(filter=selected)
             else:
                 modules["working_lifestyle"].main.assert_not_called()
+                modules["working_assembly"].main.assert_not_called()
             modules["action_generate_readmes"].generate.assert_called_once()
     return calls
 
