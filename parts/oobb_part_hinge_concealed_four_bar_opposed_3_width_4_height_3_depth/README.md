@@ -2,7 +2,7 @@
 # FoldFlat 90
 
 <!-- workshop:start -->
-[Offline assembly guide (HTML)](assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Print project](working.3mf) · [Print layout](3dpr.stl)
+[Open assembly guide](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Print project](working.3mf) · [Print layout](3dpr.stl)
 
 [Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
 <!-- workshop:end -->

@@ -3,7 +3,7 @@
 <!-- workshop:start -->
 Open a cabinet through 90° while keeping the linkage inside. Compare the corner mount and the folding mount by the position of the closed door.
 
-[Example design](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/) · [Print project](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/working.3mf) · [Print layout](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/3dpr.stl) · [Offline guide](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.html) · [Assembly PDF](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.pdf) · [Browse sizes](navigation_oobb/)
+[Example design](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/) · [Print project](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/working.3mf) · [Print layout](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/3dpr.stl) · [Open assembly guide](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.html) · [Assembly PDF](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.pdf) · [Browse sizes](navigation_oobb/)
 
 [![a cabinet hinge in motion](showcase/in-use.jpg)](presentation/hinges.blend)
 
