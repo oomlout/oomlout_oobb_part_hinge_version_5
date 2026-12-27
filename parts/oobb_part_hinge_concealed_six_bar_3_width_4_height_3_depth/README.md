@@ -2,6 +2,10 @@
 # Six-bar corner mount
 
 <!-- workshop:start -->
+[Offline assembly guide (HTML)](assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Print project](working.3mf) · [Print layout](3dpr.stl)
+
+**Before you print** — The example uses a 12 mm door and a calculated 1.25 mm minimum gap at closure. Check the actual edge clearance before drilling.
+
 [Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
 <!-- workshop:end -->
 
