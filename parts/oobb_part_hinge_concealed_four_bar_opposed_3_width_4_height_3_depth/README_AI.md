@@ -13,17 +13,17 @@ Input | Value
 `width` | `3`
 `height` | `4`
 `depth` | `3`
-`joins_components` | `True`
-`cut_stock` | `False`
-`print_project.supports` | `True`
-`print_project.notes` | `No pause. Remove support from the fork slots and clear the nut pockets before inserting the four pivot nuts.`
-`print_project.filament_preset` | `PLA`
-`hinge.credit.creator` | `Cuplcompg`
-`hinge.credit.profile` | `https://www.printables.com/@Cuplcompg`
-`hinge.credit.project` | `ClearSwing 90 – Concealed Multi-Link Hinge`
-`hinge.credit.page` | `https://www.printables.com/model/1908262-clearswing-90-concealed-multi-link-hinge`
-`hinge.credit.guide_author` | `ClearSwing 3D`
-`hinge.assembly_book.subtitle` | `Opposed four-bar / 90 degrees / 3 x 4 OOBB`
+`hinge.initial_angle` | `45` degrees
+`hinge.layout.pitch` | `15` mm
+`hinge.layout.faceGap` | `25` mm
+`hinge.layout.slideWidth` | `41` mm
+`hinge.layout.limit` | `90` degrees
+`hinge.layout.A` | `[5, 15.5]` mm
+`hinge.layout.B` | `[20, 8]` mm
+`hinge.layout.F` | `[32.5, -8]` mm
+`hinge.layout.G` | `[39.5, -14]` mm
+`hinge.layout.doorDepth` | `12` mm
+`hinge.layout.reveal` | `1.25` mm
 
 Run from the repository root with Python 3.12 and OpenSCAD on PATH. The output goes to `build/recreate/` under this ID. This exports the committed geometry. Use the source workflow below after changing parameters.
 

@@ -49,13 +49,24 @@ def refresh(path, body, check, title=None, remove=None):
 
 
 def parameters(data):
+    # Lead with the loaded linkage dimensions. The separate credit block owns attribution.
+    if "hinge" in data:
+        hinge = data["hinge"]
+        fields = {k: data[k] for k in ("width", "height", "depth") if k in data}
+        fields["hinge.initial_angle"] = hinge["initial_angle"]
+        if "defaults" in hinge:
+            fields.update({f"hinge.defaults.{k}": v for k, v in hinge["defaults"].items()})
+        elif "layout" in hinge:
+            for k in ("pitch", "faceGap", "slideWidth", "limit", "A", "B", "F", "G", "doorDepth", "reveal"):
+                fields[f"hinge.layout.{k}"] = hinge["layout"][k]
+        return fields
     result = {}
     def walk(d, prefix=""):
         for key, val in d.items():
             if not isinstance(key, str) or key.startswith("taxonomy") or key in (
                     "id","order","oobb_type","run_scad","run_solidcraft","printed_pieces",
                     "url","title","display_name","name","file","sha256","quantity","catalogue_plate",
-                    "unit","units","evidence","open_checks","build_note","reference","image"):
+                    "unit","units","credit","evidence","open_checks","build_note","reference","image"):
                 continue
             if isinstance(val, dict) and prefix.count(".") < 2:
                 walk(val, prefix + key + ".")
@@ -70,6 +81,8 @@ def fact_table(data, values):
     rows = ["Input | Value", "---|---"]
     for k,v in values.items():
         unit = (data.get("units") or {}).get(k, "") if isinstance(data.get("units"),dict) else ""
+        if k.startswith("hinge."):
+            unit = "degrees" if k in ("hinge.initial_angle", "hinge.layout.limit") else "mm"
         rows.append(f"`{k}` | `{v}` {unit}".rstrip().replace("\n"," "))
     return "\n".join(rows) if len(rows)>2 else ""
 

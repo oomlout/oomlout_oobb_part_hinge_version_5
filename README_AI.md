@@ -12,17 +12,14 @@ Input | Value
 `width` | `3`
 `height` | `4`
 `depth` | `3`
-`variant` | `Eight-piece 3×4 OOBB hinge prototype with seven M3 screw pivots and four beam clamps. Dry-fit hardware before loading.`
-`joins_components` | `True`
-`cut_stock` | `False`
-`print_project.supports` | `False`
-`print_project.filament_preset` | `PLA`
-`hinge.credit.creator` | `Cuplcompg`
-`hinge.credit.profile` | `https://www.printables.com/@Cuplcompg`
-`hinge.credit.project` | `ClearSwing 90 – Concealed Multi-Link Hinge`
-`hinge.credit.page` | `https://www.printables.com/model/1908262-clearswing-90-concealed-multi-link-hinge`
-`hinge.credit.guide_author` | `ClearSwing 3D`
-`hinge.assembly_book.subtitle` | `Corner mount / 90 degrees / 3 x 4 OOBB`
+`hinge.initial_angle` | `45` degrees
+`hinge.defaults.frame` | `17.5` mm
+`hinge.defaults.door` | `10.5` mm
+`hinge.defaults.edge` | `16.17` mm
+`hinge.defaults.panel` | `12` mm
+`hinge.defaults.layer` | `6.8` mm
+`hinge.defaults.pin` | `3` mm
+`hinge.defaults.margin` | `0.5` mm
 
 Run from the repository root with Python 3.12 and OpenSCAD on PATH. The output goes to `build/recreate/` under this ID. This exports the committed geometry. Use the source workflow below after changing parameters.
 
