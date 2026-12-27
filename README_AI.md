@@ -1,5 +1,76 @@
 # OOBB concealed hinge lab · AI guide
 
+<!-- workshop:start -->
+## Recreate the featured design
+
+[Design](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/README.md) · [Part notes](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/README_AI.md) · [Edit inputs](config/part_details/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/working.yaml) · [Resolved record](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/working.yaml) · [Populated record](parts_source/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/working.yaml)
+
+Full ID `oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth`
+
+Input | Value
+---|---
+`width` | `3`
+`height` | `4`
+`depth` | `3`
+`variant` | `Eight-piece 3×4 OOBB hinge prototype with seven M3 screw pivots and four beam clamps. Dry-fit hardware before loading.`
+`joins_components` | `True`
+`cut_stock` | `False`
+`print_project.supports` | `False`
+`print_project.filament_preset` | `PLA`
+`hinge.credit.creator` | `Cuplcompg`
+`hinge.credit.profile` | `https://www.printables.com/@Cuplcompg`
+`hinge.credit.project` | `ClearSwing 90 – Concealed Multi-Link Hinge`
+`hinge.credit.page` | `https://www.printables.com/model/1908262-clearswing-90-concealed-multi-link-hinge`
+`hinge.credit.guide_author` | `ClearSwing 3D`
+`hinge.assembly_book.subtitle` | `Corner mount / 90 degrees / 3 x 4 OOBB`
+
+Run from the repository root with Python 3.12 and OpenSCAD on PATH. The output goes to `build/recreate/` under this ID. This exports the committed geometry. Use the source workflow below after changing parameters.
+
+```python
+from pathlib import Path
+import subprocess
+import shutil
+
+part = Path("parts") / "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth"
+output = Path("build") / "recreate" / part.name
+output.mkdir(parents=True, exist_ok=True)
+cad = shutil.which("openscad")
+if not cad:
+    raise FileNotFoundError("OpenSCAD")
+files = [
+    '3dpr.scad',
+    'part_1/3dpr.scad',
+    'part_2/3dpr.scad',
+    'part_3/3dpr.scad',
+    'part_4/3dpr.scad',
+    'part_5/3dpr.scad',
+    'part_6/3dpr.scad',
+    'part_7/3dpr.scad',
+    'part_8/3dpr.scad',
+]
+for name in files:
+    dst = output / Path(name).with_suffix(".stl")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([cad, "-o", str(dst), str(part / name)], check=True)
+    assert dst.stat().st_size > 84, dst
+```
+
+After editing the definition, run this in the project Python environment. A selected build can also refresh shared outputs.
+
+~~~python
+from action_make_all import main
+main(filter='oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth')
+~~~
+
+**Check the result** — Run the travel and interference checks for this linkage. Confirm both end stops, the pivot labels and screw access on a dry assembly.
+
+[Layout SCAD](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/3dpr.scad) · [Layout STL](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/3dpr.stl) · [Printer project](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/working.3mf) · [Plate assignments](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/plates.yaml) · [Assembly PDF](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.pdf) · [First of 8 indexed pieces](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/part_1/)
+
+## Rebuild the documentation
+
+Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy. Each design has its own `parts/<full-id>/README_AI.md`. Run `python working_showcase.py` to refresh the workshop sections and `python working_showcase.py --check` to detect drift. Run `python working_showcase.py --render` to rebuild the [Blender scene](presentation/hinges.blend).
+<!-- workshop:end -->
+
 [Overview](README.md) · [Part definitions](config/part_details/README.md) · [CAD options](CAD_BUILDING.md) · [Helper gallery](helper/README.md)
 
 This project is largely AI-generated and intended for reuse by AI assistants and their users. Check each design against its actual application and record what remains uncertain.

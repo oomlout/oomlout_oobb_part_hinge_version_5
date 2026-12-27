@@ -1,6 +1,63 @@
 <!-- oomp:readme:start -->
 # FoldFlat 90 · AI notes
 
+<!-- workshop:start -->
+## Recreate this design
+
+[Design](README.md) · [Edit inputs](../../config/part_details/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/working.yaml) · [Resolved record](working.yaml) · [Populated record](../../parts_source/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/working.yaml) · [Project workflow](../../README_AI.md)
+
+Full ID `oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth`
+
+Input | Value
+---|---
+`width` | `3`
+`height` | `4`
+`depth` | `3`
+`joins_components` | `True`
+`cut_stock` | `False`
+`print_project.supports` | `True`
+`print_project.notes` | `No pause. Remove support from the fork slots and clear the nut pockets before inserting the four pivot nuts.`
+`print_project.filament_preset` | `PLA`
+`hinge.credit.creator` | `Cuplcompg`
+`hinge.credit.profile` | `https://www.printables.com/@Cuplcompg`
+`hinge.credit.project` | `ClearSwing 90 – Concealed Multi-Link Hinge`
+`hinge.credit.page` | `https://www.printables.com/model/1908262-clearswing-90-concealed-multi-link-hinge`
+`hinge.credit.guide_author` | `ClearSwing 3D`
+`hinge.assembly_book.subtitle` | `Opposed four-bar / 90 degrees / 3 x 4 OOBB`
+
+Run from the repository root with Python 3.12 and OpenSCAD on PATH. The output goes to `build/recreate/` under this ID. This exports the committed geometry. Use the source workflow below after changing parameters.
+
+```python
+from pathlib import Path
+import subprocess
+import shutil
+
+part = Path("parts") / "oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth"
+output = Path("build") / "recreate" / part.name
+output.mkdir(parents=True, exist_ok=True)
+cad = shutil.which("openscad")
+if not cad:
+    raise FileNotFoundError("OpenSCAD")
+files = ['3dpr.scad', 'part_1/3dpr.scad', 'part_2/3dpr.scad', 'part_3/3dpr.scad', 'part_4/3dpr.scad']
+for name in files:
+    dst = output / Path(name).with_suffix(".stl")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([cad, "-o", str(dst), str(part / name)], check=True)
+    assert dst.stat().st_size > 84, dst
+```
+
+After editing the definition, run this in the project Python environment. A selected build can also refresh shared outputs.
+
+~~~python
+from action_make_all import main
+main(filter='oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth')
+~~~
+
+**Check the result** — Run the travel and interference checks for this linkage. Confirm both end stops, the pivot labels and screw access on a dry assembly.
+
+[Layout SCAD](3dpr.scad) · [Layout STL](3dpr.stl) · [Printer project](working.3mf) · [Plate assignments](plates.yaml) · [Assembly PDF](assembly/assembly_instructions.pdf) · [First of 4 indexed pieces](part_1/)
+<!-- workshop:end -->
+
 Part ID `oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth`
 
 [Part overview](README.md) · [Project workflow](../../README_AI.md)

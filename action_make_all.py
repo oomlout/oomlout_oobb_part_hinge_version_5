@@ -43,3 +43,5 @@ def main(**kwargs):
 if __name__ == '__main__':
     kwargs = {}
     main(**kwargs)
+    import working_showcase
+    working_showcase.main(render=True)

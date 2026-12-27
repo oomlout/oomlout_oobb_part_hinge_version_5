@@ -321,3 +321,5 @@ def generate(root=ROOT, only=None):
 
 if __name__ == "__main__":
     generate()
+    import working_showcase
+    working_showcase.main()

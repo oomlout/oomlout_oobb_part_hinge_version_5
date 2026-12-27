@@ -1,0 +1,60 @@
+{
+  "home": "README.md",
+  "id": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth",
+  "example": "a cabinet hinge in motion",
+  "purpose": "Open a cabinet through 90° while keeping the linkage inside. Compare the corner mount and the folding mount by the position of the closed door.",
+  "caption": "The six-bar linkage connects the fixed panel to the moving door. The two mounting faces explain why the arms have different pivot positions.",
+  "check": "The example uses a 12 mm door and a calculated 1.25 mm minimum gap at closure. Check the actual edge clearance before drilling.",
+  "verify": "Run the travel and interference checks for this linkage. Confirm both end stops, the pivot labels and screw access on a dry assembly.",
+  "edit": "Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy.",
+  "source": "After editing the definition, run this in the project Python environment. A selected build can also refresh shared outputs.\n\n~~~python\nfrom action_make_all import main\nmain(filter='{id}')\n~~~",
+  "photo": "",
+  "photo_path": null,
+  "links": [
+    [
+      "parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/",
+      "Example design"
+    ],
+    [
+      "parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/working.3mf",
+      "Print project"
+    ],
+    [
+      "parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/3dpr.stl",
+      "Print layout"
+    ],
+    [
+      "parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.html",
+      "Offline guide"
+    ],
+    [
+      "parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.pdf",
+      "Assembly PDF"
+    ],
+    [
+      "navigation_oobb/",
+      "Browse sizes"
+    ]
+  ],
+  "mode": "design",
+  "image": "showcase/in-use.jpg",
+  "scene": "presentation/hinges.blend",
+  "render": [
+    "blender",
+    "-b",
+    "--factory-startup",
+    "--disable-autoexec",
+    "presentation/hinges.blend",
+    "--python-exit-code",
+    "1",
+    "-t",
+    "8",
+    "-P",
+    "showcase/render.py"
+  ],
+  "credit": "[OOBB system](https://github.com/oomlout/oomlout_oobb_version_5) · AI-generated CAD illustration. Check physical fit before use.",
+  "extra": [],
+  "exclude": [
+    "oobb_part_holder_electronic_wire_shortener_inline_oobb_type"
+  ]
+}

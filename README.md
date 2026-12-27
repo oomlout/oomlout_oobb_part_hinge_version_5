@@ -1,5 +1,19 @@
 # OOBB concealed hinges
 
+<!-- workshop:start -->
+Open a cabinet through 90° while keeping the linkage inside. Compare the corner mount and the folding mount by the position of the closed door.
+
+[Example design](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/) · [Print project](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/working.3mf) · [Print layout](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/3dpr.stl) · [Offline guide](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.html) · [Assembly PDF](parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.pdf) · [Browse sizes](navigation_oobb/)
+
+[![a cabinet hinge in motion](showcase/in-use.jpg)](presentation/hinges.blend)
+
+*The six-bar linkage connects the fixed panel to the moving door. The two mounting faces explain why the arms have different pivot positions.* [Open the Blender scene](presentation/hinges.blend) · [Rebuild this example](README_AI.md)
+
+**Before you print** — The example uses a 12 mm door and a calculated 1.25 mm minimum gap at closure. Check the actual edge clearance before drilling.
+
+[OOBB system](https://github.com/oomlout/oomlout_oobb_version_5) · AI-generated CAD illustration. Check physical fit before use.
+<!-- workshop:end -->
+
 Two printable hinges open a cabinet door through 90°. Both use 3 × 4 OOBB mounting plates on a 15 mm grid. [Open the hinge labs](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/) to watch the motion and try different clearances in your browser.
 
 <!-- oomp:readme:start -->

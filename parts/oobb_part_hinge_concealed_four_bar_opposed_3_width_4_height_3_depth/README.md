@@ -1,6 +1,10 @@
 <!-- oomp:readme:start -->
 # FoldFlat 90
 
+<!-- workshop:start -->
+[Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
+<!-- workshop:end -->
+
 Two facing 3×4 plates and two separate links. The fixed screws go back into the backing and the moving screws go forward into the door. Prototype for fit testing.
 
 **Inspiration** · [ClearSwing 90 – Concealed Multi-Link Hinge](https://www.printables.com/model/1908262-clearswing-90-concealed-multi-link-hinge) by Cuplcompg on Printables. The original assembly guide credits ClearSwing 3D. ClearSwing 90 inspired the original six-bar project in this collection. FoldFlat uses a separate four-bar mechanism with opposing mounting plates. Its dimensions do not come from the ClearSwing files.

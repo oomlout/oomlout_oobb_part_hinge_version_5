@@ -1,0 +1,17 @@
+{
+  "scene": "presentation/hinges.blend",
+  "image": "showcase/in-use.jpg",
+  "render": [
+    "blender",
+    "-b",
+    "--factory-startup",
+    "--disable-autoexec",
+    "presentation/hinges.blend",
+    "--python-exit-code",
+    "1",
+    "-t",
+    "8",
+    "-P",
+    "showcase/render.py"
+  ]
+}
