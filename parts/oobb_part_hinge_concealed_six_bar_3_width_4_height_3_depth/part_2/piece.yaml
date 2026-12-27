@@ -1,0 +1,19 @@
+parent: oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth
+index: 2
+role: door_FG
+name: Door FG
+folder: part_2
+plate: 1
+links:
+  a: https://oom.lt/a/269i2w_2
+  bip: https://oom.lt/bip/dash_rubber_payment_soldier_2
+  md5: https://oom.lt/md5/37b79a_2
+  oomp: https://oom.lt/oomp/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_2
+quantity: 1
+source: door_FG
+origin_mm:
+- 93.0
+- 35.5
+- 0
+slot: 1
+stl_sha256: 040fd3bc80bac059f8b34eff3f5b537e24f672d2e0139c9a506a919db9d5c502

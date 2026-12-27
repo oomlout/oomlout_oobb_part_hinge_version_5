@@ -1,0 +1,19 @@
+parent: oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
+index: 4
+role: arm_BG
+name: Arm BG
+folder: part_4
+plate: 1
+links:
+  a: https://oom.lt/a/427b9r_4
+  bip: https://oom.lt/bip/gym_promote_hard_security_4
+  md5: https://oom.lt/md5/681585_4
+  oomp: https://oom.lt/oomp/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth_4
+quantity: 1
+source: arm_BG
+origin_mm:
+- 50.04087870784082
+- 74.5
+- 0
+slot: 1
+stl_sha256: dfdf1448d70d2a0b25d6ca2c9f9abca3a7bb4c97bf9b8ec4dbe04b28aacbb908

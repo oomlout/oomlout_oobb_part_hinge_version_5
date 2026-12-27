@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent
 
 def digest(path):
     raw = path.read_bytes()
-    if path.suffix in {".yaml", ".scad"}:
+    if path.suffix in {".yaml", ".scad", ".json"}:
         raw = raw.replace(b"\r\n", b"\n")
     return sha256(raw).hexdigest()
 
@@ -32,13 +32,14 @@ def inventory(record, setup, folder, raw):
         index = piece["index"]
         label, phrase = printed_codes(record)
         parts[key] = dict(key=key, id=f"{folder.name}_{index}", name=key.replace("_", " "),
+                          identity_source=f"{book['project_url']}/tree/main/parts/{folder.name}/part_{index}",
                           source=key+".stl", md5=record["md5"], md5_6_alpha=f"{label}_{index}",
                           bip39=f"{phrase}_{index}", index=index)
         shutil.copyfile(folder/(key+".png"), raw/f"part_{key}.png")
     for key, hardware in book["hardware"].items():
         label, phrase = printed_codes(hardware)
         parts[key] = dict(key=key, id=hardware["id"], name=hardware["name"], source=hardware["source"],
-                          md5=hardware["md5"], md5_6_alpha=label, bip39=phrase)
+                          identity_source=hardware["identity_source"], md5=hardware["md5"], md5_6_alpha=label, bip39=phrase)
     for name in setup["objects"]:
         if name in parts:
             key = name
@@ -96,11 +97,17 @@ def prepare(folder, **kwargs):
     setup = installation(record, folder, stage)
     parts, instances = inventory(record, setup, folder, raw)
     steps = expand(book, instances)
-    inputs = [folder/(k+".stl") for k in parts if "index" in parts]
+    inputs = [folder/(k+".stl") for k in parts if "index" in parts[k]]
+    inputs.append(folder / "pieces.json")
+    for item in record["printed_pieces"]:
+        indexed = folder / f"part_{item['index']}" / "3dpr.stl"
+        if digest(indexed) != digest(folder / (item["role"] + ".stl")):
+            raise ValueError(f"Refresh the indexed piece {indexed} before generating instructions")
+        inputs.append(indexed)
     inputs.extend([folder/"assembled.scad", folder/"working.yaml"])
     data = dict(book=book, style=book["style"], steps=steps, parts=parts, instances=instances,
                 configuration_title=book["cover_title"], physical_item_count=len(instances),
-                input_sha256={p.name:digest(p) for p in inputs}, angle=setup["angle"])
+                input_sha256={p.relative_to(folder).as_posix():digest(p) for p in inputs}, angle=setup["angle"])
     book.pop("steps")
     jobs = []
     def render(name, objects, eye, size, save=False):

@@ -5,6 +5,8 @@ Eight-piece 3×4 OOBB hinge prototype with seven M3 screw pivots and four beam c
 
 **Inspiration** · [ClearSwing 90 – Concealed Multi-Link Hinge](https://www.printables.com/model/1908262-clearswing-90-concealed-multi-link-hinge) by Cuplcompg on Printables. The original assembly guide credits ClearSwing 3D. The six-bar design adapts the seven-pivot motion from ClearSwing 90. The original guide and Light, Middle and Hard 3MF files informed our measurements. The OOBB plates, split links, screw seats and nut recesses are new.
 
+[Open guide](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.html) · [Full assembly guide (PDF)](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.pdf) · [Offline assembly guide (HTML)](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.html)
+
 [![Blender render of Six-bar corner mount](installed.jpg)](installed.jpg)
 
 [Open lab](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/labs/six-bar/) · [Watch motion](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/motion/six-bar/) · [ClearSwing motion](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/motion/clearswing/)
@@ -17,34 +19,32 @@ AI-generated CAD images and instructions. Errors possible.
 
 [Project overview](../../README.md) · [Blender scenes](../../presentation/hinges.blend) · [AI notes](README_AI.md)
 
-[Open guide](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.html) · [Download PDF](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.pdf) · [Offline HTML](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.html)
-
 ## 3D Print
 
-[Print set · 3MF](working.3mf) · [Print set · STL](3dpr.stl) · [Print layout · SCAD](3dpr.scad) · [Bed positions](plates.yaml) · [Assembly view](assembly.png) · [Assembled](assembled.scad) · [Exploded](exploded.scad) · [Animate](animation.scad) · [Interference test](test.scad) · [Corner access](clearance.scad) · [Assembly · GLB](assembly.glb) · [Pivot sections](pivots.svg) · [Plate outlines](plates.svg) · [Measured centres](measured_centres.csv)
+[P1S project](p1s/working.3mf) · [Piece index](pieces.json) · [Geometry only · 3MF](working.3mf) · [Print set · STL](3dpr.stl) · [Print layout · SCAD](3dpr.scad) · [Bed positions](plates.yaml) · [Assembly view](assembly.png) · [Assembled](assembled.scad) · [Exploded](exploded.scad) · [Animate](animation.scad) · [Interference test](test.scad) · [Corner access](clearance.scad) · [Assembly · GLB](assembly.glb) · [Pivot sections](pivots.svg) · [Plate outlines](plates.svg) · [Measured centres](measured_centres.csv)
 
-**Set the slicer pause before printing the lower arms.**
+The P1S project uses PLA for a fit check. Change the profile and slice again for PETG. Pause after 4.4 mm. Seat five M3 nuts in CDG bottom and four in EF bottom below the nozzle path. Keep supports out of the pockets. Inspect the bridges before use.
 
-Print one of each piece. Use the supplied orientations with the plate backs flat. Review supports on the horizontal lug bores and countersinks. Keep supports out of the buried nut cavities. The 3MF contains meshes only. Set a manual pause in the slicer after printing up to 4.4 mm and before the first roof layer. Insert five M3 nuts into arm_CDG_bottom and four into arm_EF_bottom. Verify that each nut sits below the nozzle path. Resume to enclose them. Leave the four printed spacers on the lower arms intact. Check free rotation at all seven pivots.
+Print one of each piece. Use the supplied orientations with the plate backs flat. Review supports on the horizontal lug bores and countersinks. Keep supports out of the buried nut cavities. The P1S project includes the pause. For the geometry-only working.3mf or STL, set a manual pause in the slicer after printing up to 4.4 mm and before the first roof layer. Insert five M3 nuts into arm_CDG_bottom and four into arm_EF_bottom. Verify that each nut sits below the nozzle path. Resume to enclose them. Leave the four printed spacers on the lower arms intact. Check free rotation at all seven pivots.
 
 ## Parts
 
-| View | Piece | File name in this folder |
+| View | Piece | Named export and individual files |
 | --- | --- | --- |
-| <img src="frame_AB.png" alt="frame AB" width="84"> | 1. frame AB | `frame_AB.stl` |
-| <img src="door_FG.png" alt="door FG" width="84"> | 2. door FG | `door_FG.stl` |
-| <img src="arm_AC.png" alt="arm AC" width="84"> | 3. arm AC | `arm_AC.stl` |
-| <img src="arm_BDE.png" alt="arm BDE" width="84"> | 4. arm BDE | `arm_BDE.stl` |
-| <img src="arm_EF_top.png" alt="arm EF top" width="84"> | 5. arm EF top | `arm_EF_top.stl` |
-| <img src="arm_EF_bottom.png" alt="arm EF bottom" width="84"> | 6. arm EF bottom | `arm_EF_bottom.stl` |
-| <img src="arm_CDG_top.png" alt="arm CDG top" width="84"> | 7. arm CDG top | `arm_CDG_top.stl` |
-| <img src="arm_CDG_bottom.png" alt="arm CDG bottom" width="84"> | 8. arm CDG bottom | `arm_CDG_bottom.stl` |
+| <img src="frame_AB.png" alt="frame AB" width="84"> | [1. frame AB](part_1/) | `frame_AB.stl` · [STL](part_1/3dpr.stl) · [SCAD](part_1/3dpr.scad) |
+| <img src="door_FG.png" alt="door FG" width="84"> | [2. door FG](part_2/) | `door_FG.stl` · [STL](part_2/3dpr.stl) · [SCAD](part_2/3dpr.scad) |
+| <img src="arm_AC.png" alt="arm AC" width="84"> | [3. arm AC](part_3/) | `arm_AC.stl` · [STL](part_3/3dpr.stl) · [SCAD](part_3/3dpr.scad) |
+| <img src="arm_BDE.png" alt="arm BDE" width="84"> | [4. arm BDE](part_4/) | `arm_BDE.stl` · [STL](part_4/3dpr.stl) · [SCAD](part_4/3dpr.scad) |
+| <img src="arm_EF_top.png" alt="arm EF top" width="84"> | [5. arm EF top](part_5/) | `arm_EF_top.stl` · [STL](part_5/3dpr.stl) · [SCAD](part_5/3dpr.scad) |
+| <img src="arm_EF_bottom.png" alt="arm EF bottom" width="84"> | [6. arm EF bottom](part_6/) | `arm_EF_bottom.stl` · [STL](part_6/3dpr.stl) · [SCAD](part_6/3dpr.scad) |
+| <img src="arm_CDG_top.png" alt="arm CDG top" width="84"> | [7. arm CDG top](part_7/) | `arm_CDG_top.stl` · [STL](part_7/3dpr.stl) · [SCAD](part_7/3dpr.scad) |
+| <img src="arm_CDG_bottom.png" alt="arm CDG bottom" width="84"> | [8. arm CDG bottom](part_8/) | `arm_CDG_bottom.stl` · [STL](part_8/3dpr.stl) · [SCAD](part_8/3dpr.scad) |
 
 ## Assembly
 
 Use four M3 countersunk mounting screws per plate, driven from the hinge side into the frame or door. The model shows M3×12 with 9 mm penetration through a 3 mm plate. Select the actual thread and length for the substrate. The clearance view shows the alternative M6 corner hardware. The linkage uses eleven M3×20 countersunk screws measured including the head and eleven DIN 934 M3 nuts. The rotating parts have plain Ø3.6 OOBB M3 holes. The screws themselves act as axles. No pins or sleeves are required. Stock OOBB M3 countersunk primitives define the Ø3.6 printed bore, Ø7.2 × 1.9 cutter and Ø5.8 × 1.7 nominal head. Locate each cutter so the nominal screw seats flush at the bore transition. Use a 6 AF pocket 2.8 deep. Check actual screws and a printed seat before assembly. Head profiles and printer tolerances affect flushness.
 
-[Open guide](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.html) · [Download PDF](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.pdf) · [Offline HTML](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.html)
+[Open guide](https://oomlout.github.io/oomlout_oobb_part_hinge_version_5/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.html) · [Full assembly guide (PDF)](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.pdf) · [Offline assembly guide (HTML)](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/assembly/assembly_instructions.html)
 
 Gather the parts on page 3. Use the pictures below alongside the booklet. The small box in each picture shows what to add.
 

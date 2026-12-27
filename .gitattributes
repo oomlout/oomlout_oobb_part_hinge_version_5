@@ -5,3 +5,5 @@
 parts/*/assembly/assembly_instructions.html text eol=lf
 presentation/assets/oomlout-LOGO-unshaded-vector.svg binary
 parts/*/assembly/assembly_instructions.pdf binary
+parts/*/assembly/parts.csv text eol=lf
+parts/*/pieces.json text eol=lf

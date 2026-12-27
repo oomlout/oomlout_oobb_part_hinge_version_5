@@ -6,31 +6,6 @@ from oomp_populate_helper import build_oomp_id, write_extras
 from part_details import load_definitions
 
 
-def get_hinge_pieces(**kwargs):
-    """Permanent order within the parent. Each pair is two physical prints."""
-    pieces = []
-    pieces.append({"role": "frame_AB", "body": "AB", "side": "fork"})
-    pieces.append({"role": "door_FG", "body": "FG", "side": "tongue"})
-    pieces.append({"role": "arm_AC", "body": "AC", "side": "middle"})
-    pieces.append({"role": "arm_BDE", "body": "BDE", "side": "middle"})
-    pieces.append({"role": "arm_EF_top", "body": "EF", "side": "upper"})
-    pieces.append({"role": "arm_EF_bottom", "body": "EF", "side": "lower"})
-    pieces.append({"role": "arm_CDG_top", "body": "CDG", "side": "upper"})
-    pieces.append({"role": "arm_CDG_bottom", "body": "CDG", "side": "lower"})
-    for index, piece in enumerate(pieces, 1):
-        piece["index"] = index
-    return pieces
-
-
-def get_opposed_pieces(**kwargs):
-    pieces = []
-    pieces.append({"index": 1, "role": "back_AB", "body": "AB"})
-    pieces.append({"index": 2, "role": "door_FG", "body": "FG"})
-    pieces.append({"index": 3, "role": "arm_AF", "body": "AF"})
-    pieces.append({"index": 4, "role": "arm_BG", "body": "BG"})
-    return pieces
-
-
 def define_assembly_card_style(**kwargs):
     kwargs.setdefault("page_mm", [297, 210])
     kwargs.setdefault("margin_mm", 6)
@@ -66,8 +41,12 @@ def get_part(**kwargs):
     width = kwargs.get("width", source["width"])
     height = kwargs.get("height", source["height"])
     depth = kwargs.get("depth", source["depth"])  # Mounting plate thickness in mm.
-    opposed = source["hinge"].get("mechanism") == "opposed_four_bar"
-    pieces = get_opposed_pieces() if opposed else get_hinge_pieces()
+    pieces = []
+    for index, spec in enumerate(source["printed_pieces"], 1):
+        if (index != spec["index"] or spec["quantity"] != 1 or spec["plate"] != 1
+                or spec["source"] != spec["role"]):
+            raise ValueError(f"Check the print order and named export for {spec['role']}")
+        pieces.append({key: spec[key] for key in ("index", "role", "body", "side") if key in spec})
 
     part = deepcopy(source)
     part.update({

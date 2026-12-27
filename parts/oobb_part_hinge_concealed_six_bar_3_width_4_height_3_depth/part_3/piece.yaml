@@ -1,0 +1,19 @@
+parent: oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth
+index: 3
+role: arm_AC
+name: Arm AC
+folder: part_3
+plate: 1
+links:
+  a: https://oom.lt/a/269i2w_3
+  bip: https://oom.lt/bip/dash_rubber_payment_soldier_3
+  md5: https://oom.lt/md5/37b79a_3
+  oomp: https://oom.lt/oomp/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_3
+quantity: 1
+source: arm_AC
+origin_mm:
+- 9.5
+- 74.5
+- 0
+slot: 1
+stl_sha256: cd03ce04837b850a4ff615bfe6c5484137c64bfbbe33a58883f4125d60872cec

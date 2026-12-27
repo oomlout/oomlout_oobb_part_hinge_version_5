@@ -1,0 +1,65 @@
+project: FoldFlat 90
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 1
+files:
+- file: working.3mf
+  sha256: ad67f5d5c2c02a49cc60c23d832f8e9380e301bfe80c6bb2d1225bd3ca63ac9b
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
+    name: FoldFlat 90
+    source_stls:
+    - parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/part_1/3dpr.stl
+    - parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/part_2/3dpr.stl
+    - parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/part_3/3dpr.stl
+    - parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth/part_4/3dpr.stl
+    source_sha256:
+    - ebde503d58f1045c9e60d9d576c4f1b2c08351633f31d0ba65c99c1c29c52d01
+    - 771032279f900ddd7a175207280d184ea407cf42ec378c36bfa698542012dfaa
+    - 12a650ffb976f9805ba486838ac1b4e527b780ad03f0f20c6f0db45a04474dc3
+    - dfdf1448d70d2a0b25d6ca2c9f9abca3a7bb4c97bf9b8ec4dbe04b28aacbb908
+    objects:
+    - name: back_AB
+      filament: 1
+    - name: door_FG
+      filament: 1
+    - name: arm_AF
+      filament: 1
+    - name: arm_BG
+      filament: 1
+    printed_pieces: 4
+    notes: No pause. Remove support from the fork slots and clear the nut pockets
+      before inserting the four pivot nuts.
+    supports_enabled: true
+print_setup:
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 1
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#000000'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 2
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: true
+    support_type: tree(auto)
+slice_validation:
+- file: working.3mf
+  sha256: ad67f5d5c2c02a49cc60c23d832f8e9380e301bfe80c6bb2d1225bd3ca63ac9b
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 4
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 2857922
+    warnings: ''
+    pause_after_mm: []

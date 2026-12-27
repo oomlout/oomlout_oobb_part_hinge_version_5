@@ -1,5 +1,5 @@
 {
-  "pdf_sha256": "faf76393eaf7dd1f26fcc392ad8f410dcc54e446589f62bb08a6a1460bf0630b",
+  "pdf_sha256": "fb6d987d404383cd28e68702035c32fc80bd620a1be881e2b1a9b09ad975ae30",
   "items": 38,
   "paper_mm": [
     297,
@@ -25,7 +25,19 @@
     {
       "kind": "parts",
       "file": "page_03.png",
-      "links": []
+      "links": [
+        "https://github.com/oomlout/oomlout_oobb_part_hinge_version_5/tree/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/part_1",
+        "https://github.com/oomlout/oomlout_oobb_part_hinge_version_5/tree/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/part_2",
+        "https://github.com/oomlout/oomlout_oobb_part_hinge_version_5/tree/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/part_3",
+        "https://github.com/oomlout/oomlout_oobb_part_hinge_version_5/tree/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/part_4",
+        "https://github.com/oomlout/oomlout_oobb_part_hinge_version_5/tree/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/part_5",
+        "https://github.com/oomlout/oomlout_oobb_part_hinge_version_5/tree/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/part_6",
+        "https://github.com/oomlout/oomlout_oobb_part_hinge_version_5/tree/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/part_7",
+        "https://github.com/oomlout/oomlout_oobb_part_hinge_version_5/tree/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth/part_8",
+        "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length",
+        "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3",
+        "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length"
+      ]
     },
     {
       "kind": "instructions",
@@ -57,7 +69,7 @@
       "links": []
     }
   ],
-  "html_sha256": "0943dd24c6381143a71a918cd49953aed32e45032671ae8959649883764506f8",
+  "html_sha256": "71927aedf2ba8abf1bea2353769d7983ece5ab11431400ddfa6e02632ef24fe9",
   "html_slides": 8,
   "html_steps": 12,
   "html_self_contained": true,

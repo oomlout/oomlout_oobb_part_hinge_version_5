@@ -1,0 +1,19 @@
+parent: oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
+index: 2
+role: door_FG
+name: Door FG
+folder: part_2
+plate: 1
+links:
+  a: https://oom.lt/a/427b9r_2
+  bip: https://oom.lt/bip/gym_promote_hard_security_2
+  md5: https://oom.lt/md5/681585_2
+  oomp: https://oom.lt/oomp/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth_2
+quantity: 1
+source: door_FG
+origin_mm:
+- 76.5
+- 35.5
+- 0
+slot: 1
+stl_sha256: 771032279f900ddd7a175207280d184ea407cf42ec378c36bfa698542012dfaa

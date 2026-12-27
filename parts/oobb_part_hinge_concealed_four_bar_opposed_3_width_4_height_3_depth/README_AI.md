@@ -15,6 +15,12 @@ Edit the [source definition](../../config/part_details/oobb_part_hinge_concealed
 
 See `hinge.credit.attribution_evidence` in the source definition for the credit check.
 
+## Printed pieces
+
+[Piece index](pieces.json) · [P1S plate record](p1s/plates.yaml)
+
+Keep each index tied to its named export. Run `python working_3mf.py --slice` after the hinge build, then rebuild the assembly guides. Verify the material, supports and nut clearances on a test print.
+
 ## Installation render
 
 Open **FoldFlat 90** at 72° in the [Blender file](../../presentation/hinges.blend). An open 12 mm panel in front of a fixed birch backing. Dimensions in mm and angle in degrees. Illustrative installation only.

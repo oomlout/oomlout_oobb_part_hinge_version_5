@@ -1,0 +1,19 @@
+parent: oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
+index: 3
+role: arm_AF
+name: Arm AF
+folder: part_3
+plate: 1
+links:
+  a: https://oom.lt/a/427b9r_3
+  bip: https://oom.lt/bip/gym_promote_hard_security_3
+  md5: https://oom.lt/md5/681585_3
+  oomp: https://oom.lt/oomp/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth_3
+quantity: 1
+source: arm_AF
+origin_mm:
+- 9.5
+- 74.5
+- 0
+slot: 1
+stl_sha256: 12a650ffb976f9805ba486838ac1b4e527b780ad03f0f20c6f0db45a04474dc3

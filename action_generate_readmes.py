@@ -49,8 +49,8 @@ def inspiration(hinge):
 def guide_links(folder):
     base = f"parts/{folder.name}/assembly/assembly_instructions"
     raw = "https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_hinge_version_5/main/"
-    return (f"[Open guide]({PAGES}{base}.html)", f"[Download PDF]({raw}{base}.pdf)",
-            f"[Offline HTML]({raw}{base}.html)")
+    return (f"[Open guide]({PAGES}{base}.html)", f"[Full assembly guide (PDF)]({raw}{base}.pdf)",
+            f"[Offline assembly guide (HTML)]({raw}{base}.html)")
 
 
 def demo_links(hinge):
@@ -68,6 +68,11 @@ def catalogue(root, designs):
         p = primary.relative_to(root).as_posix()
         sections.append(f"Compare the [ClearSwing motion]({PAGES}motion/clearswing/) with "
                         f"[the OOBB six-bar]({PAGES}motion/{slug(hinge)}/) or inspect the [measured pivots]({p}/measured_centres.csv).")
+    for folder, design in designs:
+        if (folder/"assembly/assembly_instructions.html").exists():
+            sections.append(f"**{design['catalogue']['label']}** · " + " · ".join(guide_links(folder)))
+    if (root/"output/main/working.3mf").exists():
+        sections.append("[Both hinges · P1S project](output/main/working.3mf) · [Plate index](output/main/README.md)")
     photo = (root/SOURCE).is_file()
     src = SOURCE if photo else primary.relative_to(root)/"installed.jpg"
     alt = "Workshop photo" if photo else f"Blender render of the {hinge['catalogue']['label']} on an open door"
@@ -80,7 +85,7 @@ def catalogue(root, designs):
     sections.extend([ORIGIN, "## Choose a hinge"])
     rows = ["| Installed view | Mounting and clearance | Try it and build it |", "| --- | --- | --- |"]
     kits = []
-    guides = ["| Hinge and written steps | Browser | Print | Offline |", "| --- | --- | --- | --- |"]
+
     for folder, design in designs:
         detail = design["catalogue"]
         rel = folder.relative_to(root).as_posix()+"/"
@@ -93,17 +98,14 @@ def catalogue(root, designs):
         if (folder/"assembly/assembly_instructions.html").is_file():
             online, pdf, offline = guide_links(folder)
             files += f" · {online} · {pdf}"
-            guides.append(f"| [{label}]({rel}) | {online} | {pdf} | {offline} |")
+
         rows.append(f"| {image} | **[{label}]({rel})** · {plain(detail['fit'])} | {files} |")
-        downloads = links(root, [("3MF", rel+"working.3mf"), ("STL", rel+"3dpr.stl"),
+        downloads = links(root, [("P1S", rel+"p1s/working.3mf"), ("Geometry only", rel+"working.3mf"), ("STL", rel+"3dpr.stl"),
                                  ("Bed layout", rel+"plates.yaml")])
         kits.append(f"- **[{label}]({rel})** · {downloads}<br>{plain(detail['printing'])}")
     sections.extend(["\n".join(rows), "## 3D Print",
-                     "Each 3MF contains an unsliced set of meshes. **Add the six-bar pause manually in your slicer.**",
+                     "The P1S projects use PLA at 0.2 mm for a fit check. For the proposed PETG build, change the filament profile and slice again. Check the preview before printing. The six-bar project pauses after 4.4 mm for nine M3 nuts. **Add this pause yourself when using the geometry-only files.**",
                      "\n".join(kits)])
-    if len(guides) > 2:
-        sections.extend(["## Assembly", "Each eight-page guide has a parts list on page 3, followed by four illustrated steps per sheet.",
-                         "\n".join(guides)])
     return sections
 
 
@@ -142,6 +144,12 @@ def part_pages(folder, source, data):
         tech[0] = f"# {title} · AI notes"
         tech.extend(["## Design credit", inspiration(hinge),
                      "See `hinge.credit.attribution_evidence` in the source definition for the credit check."])
+        if (folder/"assembly/assembly_instructions.html").exists():
+            human.append(" · ".join(guide_links(folder)))
+        tech.extend(["## Printed pieces", "[Piece index](pieces.json) · [P1S plate record](p1s/plates.yaml)",
+                     "Keep each index tied to its named export. Run `python working_3mf.py --slice` after "
+                     "the hinge build, then rebuild the assembly guides. Verify the material, supports and "
+                     "nut clearances on a test print."])
         hero = "installed.jpg" if (folder/"installed.jpg").exists() else hero
         if hero:
             human.append(f"[![Blender render of {title}]({hero})]({hero})")
@@ -156,7 +164,8 @@ def part_pages(folder, source, data):
                      f"[Blender file](../../presentation/hinges.blend). {plain(shot['note'])}",
                      "Run `python working_lifestyle.py` after generating the meshes. "
                      "Then run `python action_generate_readmes.py`."])
-        human.append(links(folder, [("Print set · 3MF", "working.3mf"),
+        human.append(links(folder, [("P1S project", "p1s/working.3mf"), ("Piece index", "pieces.json"),
+                                    ("Geometry only · 3MF", "working.3mf"),
                                     ("Print set · STL", "3dpr.stl"),
                                     ("Print layout · SCAD", "3dpr.scad"),
                                     ("Bed positions", "plates.yaml"),
@@ -171,19 +180,20 @@ def part_pages(folder, source, data):
                                     ("Plate outlines", "plates.svg"),
                                     ("Measured centres", "measured_centres.csv")]))
         opposed = hinge.get("mechanism") == "opposed_four_bar"
-        if not opposed:
-            human.append("**Set the slicer pause before printing the lower arms.**")
-        rows = ["| View | Piece | File name in this folder |", "| --- | --- | --- |"]
+        human.append(f"The P1S project uses {data['print_project']['filament_preset']} for a fit check. "
+                     "Change the profile and slice again for PETG. " + data["print_project"]["notes"])
+        rows = ["| View | Piece | Named export and individual files |", "| --- | --- | --- |"]
         for piece in sorted(pieces, key=lambda item: item["index"]):
             role = piece["role"]
             name = role.replace("_", " ")
             image = f'<img src="{role}.png" alt="{name}" width="84">' if (folder/(role+".png")).exists() else ""
-            rows.append(f"| {image} | {piece['index']}. {name} | `{role}.stl` |")
+            leaf = f"part_{piece['index']}"
+            rows.append(f"| {image} | [{piece['index']}. {name}]({leaf}/) | `{role}.stl` · "
+                        f"[STL]({leaf}/3dpr.stl) · [SCAD]({leaf}/3dpr.scad) |")
         human.extend([plain(hardware["print_notes"]), "## Parts", "\n".join(rows),
                       "## Assembly", plain(hardware["fasteners"])])
         if (folder/"assembly/assembly_instructions.html").exists():
             guide = " · ".join(guide_links(folder))
-            human.insert(human.index("## 3D Print"), guide)
             human.extend([guide, "Gather the parts on page 3. Use the pictures below alongside the booklet. "
                           "The small box in each picture shows what to add."])
             for number, step in enumerate(hinge["assembly_book"]["steps"], 1):

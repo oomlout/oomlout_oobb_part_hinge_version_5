@@ -1,0 +1,19 @@
+parent: oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
+index: 1
+role: back_AB
+name: Back AB
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/427b9r_1
+  bip: https://oom.lt/bip/gym_promote_hard_security_1
+  md5: https://oom.lt/md5/681585_1
+  oomp: https://oom.lt/oomp/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth_1
+quantity: 1
+source: back_AB
+origin_mm:
+- 28.0
+- 35.5
+- 0
+slot: 1
+stl_sha256: ebde503d58f1045c9e60d9d576c4f1b2c08351633f31d0ba65c99c1c29c52d01

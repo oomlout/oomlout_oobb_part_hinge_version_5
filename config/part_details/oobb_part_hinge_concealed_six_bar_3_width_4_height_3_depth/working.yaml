@@ -13,6 +13,89 @@ variant: Eight-piece 3×4 OOBB hinge prototype with seven M3 screw pivots and fo
 oobb_type: hinge
 run_scad: true
 run_solidcraft: false
+joins_components: true
+cut_stock: false
+printed_pieces:
+- index: 1
+  role: frame_AB
+  name: Frame AB
+  source: frame_AB
+  quantity: 1
+  plate: 1
+  slot: 1
+  body: AB
+  side: fork
+- index: 2
+  role: door_FG
+  name: Door FG
+  source: door_FG
+  quantity: 1
+  plate: 1
+  slot: 1
+  body: FG
+  side: tongue
+- index: 3
+  role: arm_AC
+  name: Arm AC
+  source: arm_AC
+  quantity: 1
+  plate: 1
+  slot: 1
+  body: AC
+  side: middle
+- index: 4
+  role: arm_BDE
+  name: Arm BDE
+  source: arm_BDE
+  quantity: 1
+  plate: 1
+  slot: 1
+  body: BDE
+  side: middle
+- index: 5
+  role: arm_EF_top
+  name: Arm EF top
+  source: arm_EF_top
+  quantity: 1
+  plate: 1
+  slot: 1
+  body: EF
+  side: upper
+- index: 6
+  role: arm_EF_bottom
+  name: Arm EF bottom
+  source: arm_EF_bottom
+  quantity: 1
+  plate: 1
+  slot: 1
+  body: EF
+  side: lower
+- index: 7
+  role: arm_CDG_top
+  name: Arm CDG top
+  source: arm_CDG_top
+  quantity: 1
+  plate: 1
+  slot: 1
+  body: CDG
+  side: upper
+- index: 8
+  role: arm_CDG_bottom
+  name: Arm CDG bottom
+  source: arm_CDG_bottom
+  quantity: 1
+  plate: 1
+  slot: 1
+  body: CDG
+  side: lower
+print_project:
+  catalogue_plate: 1
+  supports: false
+  notes: Pause after 4.4 mm. Seat five M3 nuts in CDG bottom and four in EF bottom below the nozzle path.
+    Keep supports out of the pockets. Inspect the bridges before use.
+  filament_preset: PLA
+  evidence: Existing hinge piece order, named exports and assembly instructions. P1S support settings are
+    a starting point for a prototype print.
 hinge:
   credit:
     creator: Cuplcompg
@@ -99,17 +182,20 @@ hinge:
       nut:
         name: M3 hex nut
         id: hardware_nut_m3
+        identity_source: https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3
         md5: 632d2f1cf592d38bafebf6dcced02499
         bip_39_4_word_underscore: nasty_dog_guess_horse
         source: oomlout_oomp_version_1_messy
       short:
         name: M3 x 12 countersunk hex
         id: hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
+        identity_source: https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
         md5: 2c6fb230ab08b4e2319686abe673d7e1
         source: oomp_hardware_screw_version_5
       long:
         name: M3 x 20 countersunk hex
         id: hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length
+        identity_source: https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length
         md5: c5188373a5b20a13a3b281d530b25c6a
         source: oomp_hardware_screw_version_5
   catalogue:
@@ -269,7 +355,7 @@ hinge:
     print_notes: >
       Print one of each piece. Use the supplied orientations with the plate backs flat.
       Review supports on the horizontal lug bores and countersinks. Keep supports out of
-      the buried nut cavities. The 3MF contains meshes only. Set a manual pause in the
+      the buried nut cavities. The P1S project includes the pause. For the geometry-only working.3mf or STL, set a manual pause in the
       slicer after printing up to 4.4 mm and before the first roof layer. Insert five
       M3 nuts into arm_CDG_bottom and four into arm_EF_bottom. Verify that each nut
       sits below the nozzle path. Resume to enclose them. Leave the four printed

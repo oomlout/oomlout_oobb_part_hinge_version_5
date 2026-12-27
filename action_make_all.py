@@ -6,8 +6,7 @@ def main(**kwargs):
 
     kwargs["run_oomp"] = True
 
-    kwargs["run_action"] = True
-    #kwargs["run_action"] = False
+    kwargs.setdefault("run_action", True)
 
     kwargs["run_scad"] = True
     # True: native recipe; False: off; "working_scad": share SCAD definitions.
@@ -23,11 +22,14 @@ def main(**kwargs):
     kwargs["export_stl"] = kwargs.get("export_stl", True)
     kwargs["verify_solidcraft"] = kwargs.get("verify_solidcraft", False)
 
+    slice_projects = kwargs.pop("slice_projects", False)
     import working
     working.run(**kwargs)
     import working_hinge
     working_hinge.main(filter=kwargs["filter"], render=kwargs["render_blender"])
     if kwargs["render_blender"]:
+        import working_3mf
+        working_3mf.main(slice_projects=slice_projects)
         import working_lifestyle
         working_lifestyle.main(filter=kwargs["filter"])
         import working_assembly

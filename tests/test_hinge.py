@@ -59,7 +59,8 @@ class HingeTests(unittest.TestCase):
         for obj in packed:
             self.assertTrue(any(abs(piece.bounds-obj.bounds).max()<.0001 for piece in scene.geometry.values()))
         self.assertEqual(len(trimesh.load_scene(FOLDER/"assembly.glb").geometry), 38)
-        self.assertFalse(list(FOLDER.glob("part_*/piece.yaml")))
+        self.assertEqual({yaml.safe_load(p.read_bytes())["role"] for p in FOLDER.glob("part_*/piece.yaml")},
+                         set(scene.geometry))
         for role, piece in scene.geometry.items():
             self.assertTrue((FOLDER/(role+".scad")).is_file())
             obj = trimesh.load_mesh(FOLDER/(role+".stl"))

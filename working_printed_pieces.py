@@ -205,6 +205,9 @@ def main(**kwargs):
         if b"printed_pieces:" not in contents:
             continue
         data = yaml.safe_load(contents)
+        # Hinge meshes are generated later by working_hinge and indexed by working_3mf.
+        if "hinge" in data:
+            continue
         pieces = (data.get("oobb_details") or {}).get("printed_pieces")
         if pieces:
             publish(path.parent, pieces, **kwargs)

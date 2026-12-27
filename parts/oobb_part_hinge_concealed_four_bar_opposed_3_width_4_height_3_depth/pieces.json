@@ -1,0 +1,94 @@
+[
+  {
+    "parent": "oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth",
+    "index": 1,
+    "role": "back_AB",
+    "name": "Back AB",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/427b9r_1",
+      "bip": "https://oom.lt/bip/gym_promote_hard_security_1",
+      "md5": "https://oom.lt/md5/681585_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth_1"
+    },
+    "quantity": 1,
+    "source": "back_AB",
+    "origin_mm": [
+      28.0,
+      35.5,
+      0
+    ],
+    "slot": 1,
+    "stl_sha256": "ebde503d58f1045c9e60d9d576c4f1b2c08351633f31d0ba65c99c1c29c52d01"
+  },
+  {
+    "parent": "oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth",
+    "index": 2,
+    "role": "door_FG",
+    "name": "Door FG",
+    "folder": "part_2",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/427b9r_2",
+      "bip": "https://oom.lt/bip/gym_promote_hard_security_2",
+      "md5": "https://oom.lt/md5/681585_2",
+      "oomp": "https://oom.lt/oomp/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth_2"
+    },
+    "quantity": 1,
+    "source": "door_FG",
+    "origin_mm": [
+      76.5,
+      35.5,
+      0
+    ],
+    "slot": 1,
+    "stl_sha256": "771032279f900ddd7a175207280d184ea407cf42ec378c36bfa698542012dfaa"
+  },
+  {
+    "parent": "oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth",
+    "index": 3,
+    "role": "arm_AF",
+    "name": "Arm AF",
+    "folder": "part_3",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/427b9r_3",
+      "bip": "https://oom.lt/bip/gym_promote_hard_security_3",
+      "md5": "https://oom.lt/md5/681585_3",
+      "oomp": "https://oom.lt/oomp/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth_3"
+    },
+    "quantity": 1,
+    "source": "arm_AF",
+    "origin_mm": [
+      9.5,
+      74.5,
+      0
+    ],
+    "slot": 1,
+    "stl_sha256": "12a650ffb976f9805ba486838ac1b4e527b780ad03f0f20c6f0db45a04474dc3"
+  },
+  {
+    "parent": "oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth",
+    "index": 4,
+    "role": "arm_BG",
+    "name": "Arm BG",
+    "folder": "part_4",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/427b9r_4",
+      "bip": "https://oom.lt/bip/gym_promote_hard_security_4",
+      "md5": "https://oom.lt/md5/681585_4",
+      "oomp": "https://oom.lt/oomp/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth_4"
+    },
+    "quantity": 1,
+    "source": "arm_BG",
+    "origin_mm": [
+      50.04087870784082,
+      74.5,
+      0
+    ],
+    "slot": 1,
+    "stl_sha256": "dfdf1448d70d2a0b25d6ca2c9f9abca3a7bb4c97bf9b8ec4dbe04b28aacbb908"
+  }
+]

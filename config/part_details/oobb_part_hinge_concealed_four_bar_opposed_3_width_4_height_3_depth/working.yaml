@@ -13,6 +13,49 @@ variant: Two facing 3×4 plates and two separate links. The fixed screws go back
 oobb_type: hinge
 run_scad: true
 run_solidcraft: false
+joins_components: true
+cut_stock: false
+printed_pieces:
+- index: 1
+  role: back_AB
+  name: Back AB
+  source: back_AB
+  quantity: 1
+  plate: 1
+  slot: 1
+  body: AB
+- index: 2
+  role: door_FG
+  name: Door FG
+  source: door_FG
+  quantity: 1
+  plate: 1
+  slot: 1
+  body: FG
+- index: 3
+  role: arm_AF
+  name: Arm AF
+  source: arm_AF
+  quantity: 1
+  plate: 1
+  slot: 1
+  body: AF
+- index: 4
+  role: arm_BG
+  name: Arm BG
+  source: arm_BG
+  quantity: 1
+  plate: 1
+  slot: 1
+  body: BG
+print_project:
+  catalogue_plate: 2
+  supports: true
+  notes: No pause. Remove support from the fork slots and clear the nut pockets before inserting the four
+    pivot nuts.
+  filament_preset: PLA
+  evidence: Existing hinge piece order, named exports and assembly instructions. P1S support settings are
+    a starting point for a prototype print.
 hinge:
   credit:
     creator: Cuplcompg
@@ -78,12 +121,14 @@ hinge:
       nut:
         name: M3 hex nut
         id: hardware_nut_m3
+        identity_source: https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3
         md5: 632d2f1cf592d38bafebf6dcced02499
         bip_39_4_word_underscore: nasty_dog_guess_horse
         source: oomlout_oomp_version_1_messy
       short:
         name: M3 x 12 countersunk hex
         id: hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
+        identity_source: https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
         md5: 2c6fb230ab08b4e2319686abe673d7e1
         source: oomp_hardware_screw_version_5
   catalogue:

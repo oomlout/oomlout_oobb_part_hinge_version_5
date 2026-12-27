@@ -8,11 +8,13 @@ assembly_book: &id001
     nut:
       bip_39_4_word_underscore: nasty_dog_guess_horse
       id: hardware_nut_m3
+      identity_source: https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3
       md5: 632d2f1cf592d38bafebf6dcced02499
       name: M3 hex nut
       source: oomlout_oomp_version_1_messy
     short:
       id: hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
+      identity_source: https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
       md5: 2c6fb230ab08b4e2319686abe673d7e1
       name: M3 x 12 countersunk hex
       source: oomp_hardware_screw_version_5
@@ -159,6 +161,7 @@ assembly_book: &id001
   summary_title: Printed pieces
   viewer_layout: a4-landscape-four-step
   viewer_start: page-01
+cut_stock: false
 depth: 3
 height: 4
 hinge: &id002
@@ -171,11 +174,13 @@ hinge: &id002
       nut:
         bip_39_4_word_underscore: nasty_dog_guess_horse
         id: hardware_nut_m3
+        identity_source: https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3
         md5: 632d2f1cf592d38bafebf6dcced02499
         name: M3 hex nut
         source: oomlout_oomp_version_1_messy
       short:
         id: hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
+        identity_source: https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
         md5: 2c6fb230ab08b4e2319686abe673d7e1
         name: M3 x 12 countersunk hex
         source: oomp_hardware_screw_version_5
@@ -503,12 +508,15 @@ hinge_pieces: &id003
 - body: BG
   index: 4
   role: arm_BG
+joins_components: true
 oobb_details:
   assembly_book: *id001
+  cut_stock: false
   depth: 3
   height: 4
   hinge: *id002
   hinge_pieces: *id003
+  joins_components: true
   oobb_name: concealed_four_bar_opposed
   oobb_type: hinge
   plate_3dpr_contents: &id004
@@ -516,6 +524,47 @@ oobb_details:
     arm_BG: 1
     back_AB: 1
     door_FG: 1
+  print_project: &id005
+    catalogue_plate: 2
+    evidence: Existing hinge piece order, named exports and assembly instructions.
+      P1S support settings are a starting point for a prototype print.
+    filament_preset: PLA
+    notes: No pause. Remove support from the fork slots and clear the nut pockets
+      before inserting the four pivot nuts.
+    supports: true
+  printed_pieces: &id006
+  - body: AB
+    index: 1
+    name: Back AB
+    plate: 1
+    quantity: 1
+    role: back_AB
+    slot: 1
+    source: back_AB
+  - body: FG
+    index: 2
+    name: Door FG
+    plate: 1
+    quantity: 1
+    role: door_FG
+    slot: 1
+    source: door_FG
+  - body: AF
+    index: 3
+    name: Arm AF
+    plate: 1
+    quantity: 1
+    role: arm_AF
+    slot: 1
+    source: arm_AF
+  - body: BG
+    index: 4
+    name: Arm BG
+    plate: 1
+    quantity: 1
+    role: arm_BG
+    slot: 1
+    source: arm_BG
   run_scad: true
   run_solidcraft: false
   taxonomy_1: oobb
@@ -533,6 +582,8 @@ oobb_details:
 oobb_name: concealed_four_bar_opposed
 oobb_type: hinge
 plate_3dpr_contents: *id004
+print_project: *id005
+printed_pieces: *id006
 run_scad: true
 run_solidcraft: false
 taxonomy_1: oobb

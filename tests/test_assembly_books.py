@@ -27,7 +27,7 @@ class BookTests(unittest.TestCase):
                              yaml.safe_load((folder/"working.yaml").read_bytes())["oobb_details"]["assembly_book"]["steps"])
             for name, digest in manifest["input_sha256"].items():
                 raw = (folder/name).read_bytes()
-                if name.endswith((".yaml", ".scad")):
+                if name.endswith((".yaml", ".scad", ".json")):
                     raw = raw.replace(b"\r\n", b"\n")
                 self.assertEqual(sha256(raw).hexdigest(), digest)
             six = "six_bar" in folder.name
@@ -45,6 +45,9 @@ class BookTests(unittest.TestCase):
                              {key:p["quantity"] for key,p in manifest["parts"].items()})
             html = (dest/"assembly_instructions.html").read_text("utf8")
             payload = json.loads(re.search(r'application/json">(.+?)</script>', html).group(1))
+            self.assertEqual([item["name"] for item in payload["downloads"]], ["assembly_instructions.pdf", "parts.csv"])
+            for item in payload["downloads"]:
+                self.assertEqual(b64decode(item["base64"]), (dest/item["name"]).read_bytes())
             self.assertEqual(payload["start"], "page-01")
             self.assertEqual(sha256(html.encode()).hexdigest(), report["html_sha256"])
             with fitz.open(dest/"assembly_instructions.pdf") as pdf:

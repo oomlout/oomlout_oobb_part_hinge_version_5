@@ -239,7 +239,7 @@ def publish(output, data):
         group = "printed" if "index" in part else "hardware"
         data["summary_inventory"][group].append(part)
     with (output/"parts.csv").open("w", encoding="utf8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=["key","name","quantity","index","id","md5","md5_6_alpha","bip39","source"])
+        writer = csv.DictWriter(stream, fieldnames=["key","name","quantity","index","id","md5","md5_6_alpha","bip39","source","identity_source"], lineterminator="\n")
         writer.writeheader()
         writer.writerows(data["parts"].values())
     compose(output, data)

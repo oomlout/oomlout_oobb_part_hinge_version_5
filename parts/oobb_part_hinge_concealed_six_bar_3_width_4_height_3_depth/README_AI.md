@@ -15,6 +15,12 @@ Edit the [source definition](../../config/part_details/oobb_part_hinge_concealed
 
 See `hinge.credit.attribution_evidence` in the source definition for the credit check.
 
+## Printed pieces
+
+[Piece index](pieces.json) · [P1S plate record](p1s/plates.yaml)
+
+Keep each index tied to its named export. Run `python working_3mf.py --slice` after the hinge build, then rebuild the assembly guides. Verify the material, supports and nut clearances on a test print.
+
 ## Installation render
 
 Open **Six-bar corner mount** at 54° in the [Blender file](../../presentation/hinges.blend). An open birch plywood cabinet with a 12 mm door. Dimensions in mm and angle in degrees. Illustrative installation only.

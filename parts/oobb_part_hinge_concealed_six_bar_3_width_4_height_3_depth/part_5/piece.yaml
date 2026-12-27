@@ -1,0 +1,19 @@
+parent: oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth
+index: 5
+role: arm_EF_top
+name: Arm EF top
+folder: part_5
+plate: 1
+links:
+  a: https://oom.lt/a/269i2w_5
+  bip: https://oom.lt/bip/dash_rubber_payment_soldier_5
+  md5: https://oom.lt/md5/37b79a_5
+  oomp: https://oom.lt/oomp/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_5
+quantity: 1
+source: arm_EF_top
+origin_mm:
+- 18.9
+- 95.69801277719549
+- 0
+slot: 1
+stl_sha256: 9ebbaaa439b09880693996fc71f7c28924a735a645f5341efda83e08fb97482b

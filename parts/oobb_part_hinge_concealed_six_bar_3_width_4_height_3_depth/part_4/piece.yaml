@@ -1,0 +1,19 @@
+parent: oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth
+index: 4
+role: arm_BDE
+name: Arm BDE
+folder: part_4
+plate: 1
+links:
+  a: https://oom.lt/a/269i2w_4
+  bip: https://oom.lt/bip/dash_rubber_payment_soldier_4
+  md5: https://oom.lt/md5/37b79a_4
+  oomp: https://oom.lt/oomp/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_4
+quantity: 1
+source: arm_BDE
+origin_mm:
+- 40.8
+- 81.69801277719549
+- 0
+slot: 1
+stl_sha256: c4fd904f3a88446487b24127c61ae919d8ced7c5fc8c4ae9b7f74585a74bae50

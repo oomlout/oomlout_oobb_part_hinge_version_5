@@ -1,0 +1,186 @@
+[
+  {
+    "parent": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth",
+    "index": 1,
+    "role": "frame_AB",
+    "name": "Frame AB",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/269i2w_1",
+      "bip": "https://oom.lt/bip/dash_rubber_payment_soldier_1",
+      "md5": "https://oom.lt/md5/37b79a_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_1"
+    },
+    "quantity": 1,
+    "source": "frame_AB",
+    "origin_mm": [
+      35.5,
+      28.0,
+      0
+    ],
+    "slot": 1,
+    "stl_sha256": "e4e132351409048f93c093f1436830073239e55199494e4059e2af3520b90c31"
+  },
+  {
+    "parent": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth",
+    "index": 2,
+    "role": "door_FG",
+    "name": "Door FG",
+    "folder": "part_2",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/269i2w_2",
+      "bip": "https://oom.lt/bip/dash_rubber_payment_soldier_2",
+      "md5": "https://oom.lt/md5/37b79a_2",
+      "oomp": "https://oom.lt/oomp/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_2"
+    },
+    "quantity": 1,
+    "source": "door_FG",
+    "origin_mm": [
+      93.0,
+      35.5,
+      0
+    ],
+    "slot": 1,
+    "stl_sha256": "040fd3bc80bac059f8b34eff3f5b537e24f672d2e0139c9a506a919db9d5c502"
+  },
+  {
+    "parent": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth",
+    "index": 3,
+    "role": "arm_AC",
+    "name": "Arm AC",
+    "folder": "part_3",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/269i2w_3",
+      "bip": "https://oom.lt/bip/dash_rubber_payment_soldier_3",
+      "md5": "https://oom.lt/md5/37b79a_3",
+      "oomp": "https://oom.lt/oomp/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_3"
+    },
+    "quantity": 1,
+    "source": "arm_AC",
+    "origin_mm": [
+      9.5,
+      74.5,
+      0
+    ],
+    "slot": 1,
+    "stl_sha256": "cd03ce04837b850a4ff615bfe6c5484137c64bfbbe33a58883f4125d60872cec"
+  },
+  {
+    "parent": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth",
+    "index": 4,
+    "role": "arm_BDE",
+    "name": "Arm BDE",
+    "folder": "part_4",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/269i2w_4",
+      "bip": "https://oom.lt/bip/dash_rubber_payment_soldier_4",
+      "md5": "https://oom.lt/md5/37b79a_4",
+      "oomp": "https://oom.lt/oomp/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_4"
+    },
+    "quantity": 1,
+    "source": "arm_BDE",
+    "origin_mm": [
+      40.8,
+      81.69801277719549,
+      0
+    ],
+    "slot": 1,
+    "stl_sha256": "c4fd904f3a88446487b24127c61ae919d8ced7c5fc8c4ae9b7f74585a74bae50"
+  },
+  {
+    "parent": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth",
+    "index": 5,
+    "role": "arm_EF_top",
+    "name": "Arm EF top",
+    "folder": "part_5",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/269i2w_5",
+      "bip": "https://oom.lt/bip/dash_rubber_payment_soldier_5",
+      "md5": "https://oom.lt/md5/37b79a_5",
+      "oomp": "https://oom.lt/oomp/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_5"
+    },
+    "quantity": 1,
+    "source": "arm_EF_top",
+    "origin_mm": [
+      18.9,
+      95.69801277719549,
+      0
+    ],
+    "slot": 1,
+    "stl_sha256": "9ebbaaa439b09880693996fc71f7c28924a735a645f5341efda83e08fb97482b"
+  },
+  {
+    "parent": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth",
+    "index": 6,
+    "role": "arm_EF_bottom",
+    "name": "Arm EF bottom",
+    "folder": "part_6",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/269i2w_6",
+      "bip": "https://oom.lt/bip/dash_rubber_payment_soldier_6",
+      "md5": "https://oom.lt/md5/37b79a_6",
+      "oomp": "https://oom.lt/oomp/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_6"
+    },
+    "quantity": 1,
+    "source": "arm_EF_bottom",
+    "origin_mm": [
+      73.60000000000001,
+      95.69801277719549,
+      0
+    ],
+    "slot": 1,
+    "stl_sha256": "ed3b75df5c6e18a705f01b1c452193a6ddcef38d44048eb7cddca6fd63179235"
+  },
+  {
+    "parent": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth",
+    "index": 7,
+    "role": "arm_CDG_top",
+    "name": "Arm CDG top",
+    "folder": "part_7",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/269i2w_7",
+      "bip": "https://oom.lt/bip/dash_rubber_payment_soldier_7",
+      "md5": "https://oom.lt/md5/37b79a_7",
+      "oomp": "https://oom.lt/oomp/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_7"
+    },
+    "quantity": 1,
+    "source": "arm_CDG_top",
+    "origin_mm": [
+      18.84,
+      116.19801277719549,
+      0
+    ],
+    "slot": 1,
+    "stl_sha256": "ae660df8d012e0a147670d6a6e4d1ae6221262c9910804bccfb5b69872e9c866"
+  },
+  {
+    "parent": "oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth",
+    "index": 8,
+    "role": "arm_CDG_bottom",
+    "name": "Arm CDG bottom",
+    "folder": "part_8",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/269i2w_8",
+      "bip": "https://oom.lt/bip/dash_rubber_payment_soldier_8",
+      "md5": "https://oom.lt/md5/37b79a_8",
+      "oomp": "https://oom.lt/oomp/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_8"
+    },
+    "quantity": 1,
+    "source": "arm_CDG_bottom",
+    "origin_mm": [
+      77.2876966725146,
+      116.19801277719549,
+      0
+    ],
+    "slot": 1,
+    "stl_sha256": "c1bbf805c57dca2a079f86b578199e02a78e27b5d27a102f0614a263327b3b1d"
+  }
+]

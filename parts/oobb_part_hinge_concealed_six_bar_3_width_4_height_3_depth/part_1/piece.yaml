@@ -1,0 +1,19 @@
+parent: oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth
+index: 1
+role: frame_AB
+name: Frame AB
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/269i2w_1
+  bip: https://oom.lt/bip/dash_rubber_payment_soldier_1
+  md5: https://oom.lt/md5/37b79a_1
+  oomp: https://oom.lt/oomp/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth_1
+quantity: 1
+source: frame_AB
+origin_mm:
+- 35.5
+- 28.0
+- 0
+slot: 1
+stl_sha256: e4e132351409048f93c093f1436830073239e55199494e4059e2af3520b90c31

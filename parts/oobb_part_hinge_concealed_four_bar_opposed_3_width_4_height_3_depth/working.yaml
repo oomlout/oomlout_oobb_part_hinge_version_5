@@ -8,11 +8,13 @@ assembly_book: &id001
         nut:
             bip_39_4_word_underscore: nasty_dog_guess_horse
             id: hardware_nut_m3
+            identity_source: https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3
             md5: 632d2f1cf592d38bafebf6dcced02499
             name: M3 hex nut
             source: oomlout_oomp_version_1_messy
         short:
             id: hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
+            identity_source: https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
             md5: 2c6fb230ab08b4e2319686abe673d7e1
             name: M3 x 12 countersunk hex
             source: oomp_hardware_screw_version_5
@@ -198,6 +200,7 @@ bip_39_full_no_space: gympromotehardsecurityleafsoulareasubmiteyeelevatordaydire
 bip_39_full_space: gym promote hard security leaf soul area submit eye elevator day
     direct
 bip_39_full_underscore: gym_promote_hard_security_leaf_soul_area_submit_eye_elevator_day_direct
+cut_stock: false
 depth: 3
 directory: parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
 filter: oobb_part_hinge_
@@ -212,11 +215,13 @@ hinge: &id002
             nut:
                 bip_39_4_word_underscore: nasty_dog_guess_horse
                 id: hardware_nut_m3
+                identity_source: https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3
                 md5: 632d2f1cf592d38bafebf6dcced02499
                 name: M3 hex nut
                 source: oomlout_oomp_version_1_messy
             short:
                 id: hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
+                identity_source: https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
                 md5: 2c6fb230ab08b4e2319686abe673d7e1
                 name: M3 x 12 countersunk hex
                 source: oomp_hardware_screw_version_5
@@ -545,6 +550,7 @@ id: oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
 id_no_class: oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
 id_no_size: oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
 id_no_type: oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
+joins_components: true
 link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
 link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
 link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
@@ -567,17 +573,60 @@ name_space: oobb part hinge concealed four bar opposed 3 width 4 height 3 depth
 name_upper: OOBB PART HINGE CONCEALED FOUR BAR OPPOSED 3 WIDTH 4 HEIGHT 3 DEPTH
 oobb_details:
     assembly_book: *id001
+    cut_stock: false
     depth: 3
     height: 4
     hinge: *id002
     hinge_pieces: *id003
+    joins_components: true
     oobb_name: concealed_four_bar_opposed
     oobb_type: hinge
-    plate_3dpr_contents: &id008
+    plate_3dpr_contents: &id010
         arm_AF: 1
         arm_BG: 1
         back_AB: 1
         door_FG: 1
+    print_project: &id011
+        catalogue_plate: 2
+        evidence: Existing hinge piece order, named exports and assembly instructions.
+            P1S support settings are a starting point for a prototype print.
+        filament_preset: PLA
+        notes: No pause. Remove support from the fork slots and clear the nut pockets
+            before inserting the four pivot nuts.
+        supports: true
+    printed_pieces: &id012
+    -   body: AB
+        index: 1
+        name: Back AB
+        plate: 1
+        quantity: 1
+        role: back_AB
+        slot: 1
+        source: back_AB
+    -   body: FG
+        index: 2
+        name: Door FG
+        plate: 1
+        quantity: 1
+        role: door_FG
+        slot: 1
+        source: door_FG
+    -   body: AF
+        index: 3
+        name: Arm AF
+        plate: 1
+        quantity: 1
+        role: arm_AF
+        slot: 1
+        source: arm_AF
+    -   body: BG
+        index: 4
+        name: Arm BG
+        plate: 1
+        quantity: 1
+        role: arm_BG
+        slot: 1
+        source: arm_BG
     run_scad: true
     run_solidcraft: false
     taxonomy_1: oobb
@@ -611,11 +660,13 @@ oomlout_ai_roboclick_1:
                     nut:
                         bip_39_4_word_underscore: nasty_dog_guess_horse
                         id: hardware_nut_m3
+                        identity_source: https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3
                         md5: 632d2f1cf592d38bafebf6dcced02499
                         name: M3 hex nut
                         source: oomlout_oomp_version_1_messy
                     short:
                         id: hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
+                        identity_source: https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
                         md5: 2c6fb230ab08b4e2319686abe673d7e1
                         name: M3 x 12 countersunk hex
                         source: oomp_hardware_screw_version_5
@@ -771,6 +822,7 @@ oomlout_ai_roboclick_1:
                 viewer_start: page-01
             bip_39_4_word_space: gym promote hard security
             bip_39_4_word_underscore: gym_promote_hard_security
+            cut_stock: false
             depth: 3
             directory: parts\oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
             height: 4
@@ -784,11 +836,13 @@ oomlout_ai_roboclick_1:
                         nut:
                             bip_39_4_word_underscore: nasty_dog_guess_horse
                             id: hardware_nut_m3
+                            identity_source: https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3
                             md5: 632d2f1cf592d38bafebf6dcced02499
                             name: M3 hex nut
                             source: oomlout_oomp_version_1_messy
                         short:
                             id: hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
+                            identity_source: https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
                             md5: 2c6fb230ab08b4e2319686abe673d7e1
                             name: M3 x 12 countersunk hex
                             source: oomp_hardware_screw_version_5
@@ -1135,6 +1189,7 @@ oomlout_ai_roboclick_1:
             -   body: BG
                 index: 4
                 role: arm_BG
+            joins_components: true
             md5: 681585a4e167eb9f42d6c05128fce01f
             md5_6_alpha: 427b9r
             md5_6_alpha_legacy: 427b9
@@ -1148,10 +1203,12 @@ oomlout_ai_roboclick_1:
                 3 DEPTH
             oobb_details:
                 assembly_book: *id004
+                cut_stock: false
                 depth: 3
                 height: 4
                 hinge: *id005
                 hinge_pieces: *id006
+                joins_components: true
                 oobb_name: concealed_four_bar_opposed
                 oobb_type: hinge
                 plate_3dpr_contents: &id007
@@ -1159,6 +1216,48 @@ oomlout_ai_roboclick_1:
                     arm_BG: 1
                     back_AB: 1
                     door_FG: 1
+                print_project: &id008
+                    catalogue_plate: 2
+                    evidence: Existing hinge piece order, named exports and assembly
+                        instructions. P1S support settings are a starting point for
+                        a prototype print.
+                    filament_preset: PLA
+                    notes: No pause. Remove support from the fork slots and clear
+                        the nut pockets before inserting the four pivot nuts.
+                    supports: true
+                printed_pieces: &id009
+                -   body: AB
+                    index: 1
+                    name: Back AB
+                    plate: 1
+                    quantity: 1
+                    role: back_AB
+                    slot: 1
+                    source: back_AB
+                -   body: FG
+                    index: 2
+                    name: Door FG
+                    plate: 1
+                    quantity: 1
+                    role: door_FG
+                    slot: 1
+                    source: door_FG
+                -   body: AF
+                    index: 3
+                    name: Arm AF
+                    plate: 1
+                    quantity: 1
+                    role: arm_AF
+                    slot: 1
+                    source: arm_AF
+                -   body: BG
+                    index: 4
+                    name: Arm BG
+                    plate: 1
+                    quantity: 1
+                    role: arm_BG
+                    slot: 1
+                    source: arm_BG
                 run_scad: true
                 run_solidcraft: false
                 taxonomy_1: oobb
@@ -1176,6 +1275,8 @@ oomlout_ai_roboclick_1:
             oobb_name: concealed_four_bar_opposed
             oobb_type: hinge
             plate_3dpr_contents: *id007
+            print_project: *id008
+            printed_pieces: *id009
             run_scad: true
             run_solidcraft: false
             taxonomy_1: oobb
@@ -1207,7 +1308,9 @@ oomlout_ai_roboclick_1:
     file_test: label_oomp.pdf
     retries_until_complete: 0
 oomp_key: oomp_oobb_part_hinge_concealed_four_bar_opposed_3_width_4_height_3_depth
-plate_3dpr_contents: *id008
+plate_3dpr_contents: *id010
+print_project: *id011
+printed_pieces: *id012
 run_scad: true
 run_solidcraft: false
 taxonomy_1: oobb

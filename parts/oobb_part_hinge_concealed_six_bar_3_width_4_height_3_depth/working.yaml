@@ -7,17 +7,20 @@ assembly_book: &id001
     hardware:
         long:
             id: hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length
+            identity_source: https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length
             md5: c5188373a5b20a13a3b281d530b25c6a
             name: M3 x 20 countersunk hex
             source: oomp_hardware_screw_version_5
         nut:
             bip_39_4_word_underscore: nasty_dog_guess_horse
             id: hardware_nut_m3
+            identity_source: https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3
             md5: 632d2f1cf592d38bafebf6dcced02499
             name: M3 hex nut
             source: oomlout_oomp_version_1_messy
         short:
             id: hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
+            identity_source: https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
             md5: 2c6fb230ab08b4e2319686abe673d7e1
             name: M3 x 12 countersunk hex
             source: oomp_hardware_screw_version_5
@@ -278,6 +281,7 @@ bip_39_full_no_space: dashrubberpaymentsoldierdirectoptionfetchskinkickhorrorbec
 bip_39_full_space: dash rubber payment soldier direct option fetch skin kick horror
     because rib
 bip_39_full_underscore: dash_rubber_payment_soldier_direct_option_fetch_skin_kick_horror_because_rib
+cut_stock: false
 depth: 3
 directory: parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth
 filter: oobb_part_hinge_
@@ -295,17 +299,20 @@ hinge: &id002
         hardware:
             long:
                 id: hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length
+                identity_source: https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length
                 md5: c5188373a5b20a13a3b281d530b25c6a
                 name: M3 x 20 countersunk hex
                 source: oomp_hardware_screw_version_5
             nut:
                 bip_39_4_word_underscore: nasty_dog_guess_horse
                 id: hardware_nut_m3
+                identity_source: https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3
                 md5: 632d2f1cf592d38bafebf6dcced02499
                 name: M3 hex nut
                 source: oomlout_oomp_version_1_messy
             short:
                 id: hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
+                identity_source: https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
                 md5: 2c6fb230ab08b4e2319686abe673d7e1
                 name: M3 x 12 countersunk hex
                 source: oomp_hardware_screw_version_5
@@ -728,12 +735,13 @@ hinge: &id002
         - 54.421
         print_notes: 'Print one of each piece. Use the supplied orientations with
             the plate backs flat. Review supports on the horizontal lug bores and
-            countersinks. Keep supports out of the buried nut cavities. The 3MF contains
-            meshes only. Set a manual pause in the slicer after printing up to 4.4
-            mm and before the first roof layer. Insert five M3 nuts into arm_CDG_bottom
-            and four into arm_EF_bottom. Verify that each nut sits below the nozzle
-            path. Resume to enclose them. Leave the four printed spacers on the lower
-            arms intact. Check free rotation at all seven pivots.
+            countersinks. Keep supports out of the buried nut cavities. The P1S project
+            includes the pause. For the geometry-only working.3mf or STL, set a manual
+            pause in the slicer after printing up to 4.4 mm and before the first roof
+            layer. Insert five M3 nuts into arm_CDG_bottom and four into arm_EF_bottom.
+            Verify that each nut sits below the nozzle path. Resume to enclose them.
+            Leave the four printed spacers on the lower arms intact. Check free rotation
+            at all seven pivots.
 
             '
         print_spacing_mm: 6
@@ -1507,6 +1515,7 @@ id: oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth
 id_no_class: oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth
 id_no_size: oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth
 id_no_type: oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth
+joins_components: true
 link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth
 link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth
 link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth
@@ -1529,13 +1538,15 @@ name_space: oobb part hinge concealed six bar 3 width 4 height 3 depth
 name_upper: OOBB PART HINGE CONCEALED SIX BAR 3 WIDTH 4 HEIGHT 3 DEPTH
 oobb_details:
     assembly_book: *id001
+    cut_stock: false
     depth: 3
     height: 4
     hinge: *id002
     hinge_pieces: *id003
+    joins_components: true
     oobb_name: concealed_six_bar
     oobb_type: hinge
-    plate_3dpr_contents: &id008
+    plate_3dpr_contents: &id010
         arm_AC: 1
         arm_BDE: 1
         arm_CDG_bottom: 1
@@ -1544,6 +1555,88 @@ oobb_details:
         arm_EF_top: 1
         door_FG: 1
         frame_AB: 1
+    print_project: &id011
+        catalogue_plate: 1
+        evidence: Existing hinge piece order, named exports and assembly instructions.
+            P1S support settings are a starting point for a prototype print.
+        filament_preset: PLA
+        notes: Pause after 4.4 mm. Seat five M3 nuts in CDG bottom and four in EF
+            bottom below the nozzle path. Keep supports out of the pockets. Inspect
+            the bridges before use.
+        supports: false
+    printed_pieces: &id012
+    -   body: AB
+        index: 1
+        name: Frame AB
+        plate: 1
+        quantity: 1
+        role: frame_AB
+        side: fork
+        slot: 1
+        source: frame_AB
+    -   body: FG
+        index: 2
+        name: Door FG
+        plate: 1
+        quantity: 1
+        role: door_FG
+        side: tongue
+        slot: 1
+        source: door_FG
+    -   body: AC
+        index: 3
+        name: Arm AC
+        plate: 1
+        quantity: 1
+        role: arm_AC
+        side: middle
+        slot: 1
+        source: arm_AC
+    -   body: BDE
+        index: 4
+        name: Arm BDE
+        plate: 1
+        quantity: 1
+        role: arm_BDE
+        side: middle
+        slot: 1
+        source: arm_BDE
+    -   body: EF
+        index: 5
+        name: Arm EF top
+        plate: 1
+        quantity: 1
+        role: arm_EF_top
+        side: upper
+        slot: 1
+        source: arm_EF_top
+    -   body: EF
+        index: 6
+        name: Arm EF bottom
+        plate: 1
+        quantity: 1
+        role: arm_EF_bottom
+        side: lower
+        slot: 1
+        source: arm_EF_bottom
+    -   body: CDG
+        index: 7
+        name: Arm CDG top
+        plate: 1
+        quantity: 1
+        role: arm_CDG_top
+        side: upper
+        slot: 1
+        source: arm_CDG_top
+    -   body: CDG
+        index: 8
+        name: Arm CDG bottom
+        plate: 1
+        quantity: 1
+        role: arm_CDG_bottom
+        side: lower
+        slot: 1
+        source: arm_CDG_bottom
     run_scad: true
     run_solidcraft: false
     taxonomy_1: oobb
@@ -1575,17 +1668,20 @@ oomlout_ai_roboclick_1:
                 hardware:
                     long:
                         id: hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length
+                        identity_source: https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length
                         md5: c5188373a5b20a13a3b281d530b25c6a
                         name: M3 x 20 countersunk hex
                         source: oomp_hardware_screw_version_5
                     nut:
                         bip_39_4_word_underscore: nasty_dog_guess_horse
                         id: hardware_nut_m3
+                        identity_source: https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3
                         md5: 632d2f1cf592d38bafebf6dcced02499
                         name: M3 hex nut
                         source: oomlout_oomp_version_1_messy
                     short:
                         id: hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
+                        identity_source: https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
                         md5: 2c6fb230ab08b4e2319686abe673d7e1
                         name: M3 x 12 countersunk hex
                         source: oomp_hardware_screw_version_5
@@ -1818,6 +1914,7 @@ oomlout_ai_roboclick_1:
                 viewer_start: page-01
             bip_39_4_word_space: dash rubber payment soldier
             bip_39_4_word_underscore: dash_rubber_payment_soldier
+            cut_stock: false
             depth: 3
             directory: parts\oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth
             height: 4
@@ -1834,17 +1931,20 @@ oomlout_ai_roboclick_1:
                     hardware:
                         long:
                             id: hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length
+                            identity_source: https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length
                             md5: c5188373a5b20a13a3b281d530b25c6a
                             name: M3 x 20 countersunk hex
                             source: oomp_hardware_screw_version_5
                         nut:
                             bip_39_4_word_underscore: nasty_dog_guess_horse
                             id: hardware_nut_m3
+                            identity_source: https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3
                             md5: 632d2f1cf592d38bafebf6dcced02499
                             name: M3 hex nut
                             source: oomlout_oomp_version_1_messy
                         short:
                             id: hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
+                            identity_source: https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length
                             md5: 2c6fb230ab08b4e2319686abe673d7e1
                             name: M3 x 12 countersunk hex
                             source: oomp_hardware_screw_version_5
@@ -2293,10 +2393,11 @@ oomlout_ai_roboclick_1:
                     print_notes: 'Print one of each piece. Use the supplied orientations
                         with the plate backs flat. Review supports on the horizontal
                         lug bores and countersinks. Keep supports out of the buried
-                        nut cavities. The 3MF contains meshes only. Set a manual pause
-                        in the slicer after printing up to 4.4 mm and before the first
-                        roof layer. Insert five M3 nuts into arm_CDG_bottom and four
-                        into arm_EF_bottom. Verify that each nut sits below the nozzle
+                        nut cavities. The P1S project includes the pause. For the
+                        geometry-only working.3mf or STL, set a manual pause in the
+                        slicer after printing up to 4.4 mm and before the first roof
+                        layer. Insert five M3 nuts into arm_CDG_bottom and four into
+                        arm_EF_bottom. Verify that each nut sits below the nozzle
                         path. Resume to enclose them. Leave the four printed spacers
                         on the lower arms intact. Check free rotation at all seven
                         pivots.
@@ -3071,6 +3172,7 @@ oomlout_ai_roboclick_1:
                 index: 8
                 role: arm_CDG_bottom
                 side: lower
+            joins_components: true
             md5: 37b79a86e743e9375556547a2db44f5c
             md5_6_alpha: 269i2w
             md5_6_alpha_legacy: 269i2
@@ -3081,10 +3183,12 @@ oomlout_ai_roboclick_1:
             name_upper: OOBB PART HINGE CONCEALED SIX BAR 3 WIDTH 4 HEIGHT 3 DEPTH
             oobb_details:
                 assembly_book: *id004
+                cut_stock: false
                 depth: 3
                 height: 4
                 hinge: *id005
                 hinge_pieces: *id006
+                joins_components: true
                 oobb_name: concealed_six_bar
                 oobb_type: hinge
                 plate_3dpr_contents: &id007
@@ -3096,6 +3200,89 @@ oomlout_ai_roboclick_1:
                     arm_EF_top: 1
                     door_FG: 1
                     frame_AB: 1
+                print_project: &id008
+                    catalogue_plate: 1
+                    evidence: Existing hinge piece order, named exports and assembly
+                        instructions. P1S support settings are a starting point for
+                        a prototype print.
+                    filament_preset: PLA
+                    notes: Pause after 4.4 mm. Seat five M3 nuts in CDG bottom and
+                        four in EF bottom below the nozzle path. Keep supports out
+                        of the pockets. Inspect the bridges before use.
+                    supports: false
+                printed_pieces: &id009
+                -   body: AB
+                    index: 1
+                    name: Frame AB
+                    plate: 1
+                    quantity: 1
+                    role: frame_AB
+                    side: fork
+                    slot: 1
+                    source: frame_AB
+                -   body: FG
+                    index: 2
+                    name: Door FG
+                    plate: 1
+                    quantity: 1
+                    role: door_FG
+                    side: tongue
+                    slot: 1
+                    source: door_FG
+                -   body: AC
+                    index: 3
+                    name: Arm AC
+                    plate: 1
+                    quantity: 1
+                    role: arm_AC
+                    side: middle
+                    slot: 1
+                    source: arm_AC
+                -   body: BDE
+                    index: 4
+                    name: Arm BDE
+                    plate: 1
+                    quantity: 1
+                    role: arm_BDE
+                    side: middle
+                    slot: 1
+                    source: arm_BDE
+                -   body: EF
+                    index: 5
+                    name: Arm EF top
+                    plate: 1
+                    quantity: 1
+                    role: arm_EF_top
+                    side: upper
+                    slot: 1
+                    source: arm_EF_top
+                -   body: EF
+                    index: 6
+                    name: Arm EF bottom
+                    plate: 1
+                    quantity: 1
+                    role: arm_EF_bottom
+                    side: lower
+                    slot: 1
+                    source: arm_EF_bottom
+                -   body: CDG
+                    index: 7
+                    name: Arm CDG top
+                    plate: 1
+                    quantity: 1
+                    role: arm_CDG_top
+                    side: upper
+                    slot: 1
+                    source: arm_CDG_top
+                -   body: CDG
+                    index: 8
+                    name: Arm CDG bottom
+                    plate: 1
+                    quantity: 1
+                    role: arm_CDG_bottom
+                    side: lower
+                    slot: 1
+                    source: arm_CDG_bottom
                 run_scad: true
                 run_solidcraft: false
                 taxonomy_1: oobb
@@ -3112,6 +3299,8 @@ oomlout_ai_roboclick_1:
             oobb_name: concealed_six_bar
             oobb_type: hinge
             plate_3dpr_contents: *id007
+            print_project: *id008
+            printed_pieces: *id009
             run_scad: true
             run_solidcraft: false
             taxonomy_1: oobb
@@ -3142,7 +3331,9 @@ oomlout_ai_roboclick_1:
     file_test: label_oomp.pdf
     retries_until_complete: 0
 oomp_key: oomp_oobb_part_hinge_concealed_six_bar_3_width_4_height_3_depth
-plate_3dpr_contents: *id008
+plate_3dpr_contents: *id010
+print_project: *id011
+printed_pieces: *id012
 run_scad: true
 run_solidcraft: false
 taxonomy_1: oobb
